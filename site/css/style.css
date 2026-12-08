@@ -531,13 +531,7 @@ h3 { font-size: clamp(1.35rem, 1.9vw, 1.65rem); }
 .js .nh:not(.is-lit) .nl { opacity: .13; }
 .nh .w { overflow: visible !important; }
 
-/* fotók: párás üvegként érkeznek, és egy puha mozdulattal balról jobbra letörlődnek (nem függöny, nem alulról felfelé) */
 .ph .cur { display: none; }
-.haze { position: absolute; top: -2%; bottom: -2%; left: -62%; width: 162%; z-index: 2; pointer-events: none; will-change: transform;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, var(--haze) 38%, var(--haze) 100%); }
-.haze { --haze: rgba(196, 208, 232, .8); }
-[data-cur="light"] .haze { --haze: rgba(241, 236, 226, .86); }
-.haze::after { content: ''; position: absolute; inset: 0 0 0 38%; background: radial-gradient(60% 50% at 30% 60%, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0)); }
 
 /* bemutatkozás: előbb a pult fotója jön egyedül, aztán félrehúzódik, és mellette megjelenik a szöveg */
 .intro { padding: clamp(90px, 12vw, 160px) var(--gut); }
@@ -785,16 +779,14 @@ button.fl { background: none; border: 0; border-radius: 0; cursor: pointer; font
   .ask { grid-template-columns: 1fr; }
 }
 
-/* oldalváltás: a képernyő bepárásodik, az új oldalon a közepétől kifelé tisztul ki */
-@property --pr { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
-.pt-in body::after, .pt-out body::after { content: ''; position: fixed; inset: -2px; z-index: 300; pointer-events: none; background: url(../img/para.webp?v=15) center / cover no-repeat rgba(176, 188, 206, .3); }
-@media (hover: hover) and (pointer: fine) {
-  .pt-in body::after, .pt-out body::after { -webkit-backdrop-filter: blur(16px) saturate(.75); backdrop-filter: blur(16px) saturate(.75); }
-}
-.pt-out body::after { animation: ptOut .42s cubic-bezier(.33, 0, .2, 1) both; }
-.pt-clear body::after { animation: ptClear .8s cubic-bezier(.3, .1, .25, 1) both; -webkit-mask-image: radial-gradient(circle at 50% 46%, transparent var(--pr), #000 calc(var(--pr) + 34%)); mask-image: radial-gradient(circle at 50% 46%, transparent var(--pr), #000 calc(var(--pr) + 34%)); }
-@keyframes ptOut { from { opacity: 0; } to { opacity: 1; } }
-@keyframes ptClear { 0% { --pr: -34%; opacity: 1; } 75% { opacity: 1; } 100% { --pr: 110%; opacity: 0; } }
+/* oldalváltás: lekapcsol a villany, csak a menüsor cégére ég tovább (a sötét a menüsor alatt van); az új oldalon felgyullad a neon */
+.pt-in body::after, .pt-out body::after { content: ''; position: fixed; inset: 0; z-index: 39; pointer-events: none; background: var(--night); }
+.pt-out body::after { animation: ptDim .34s cubic-bezier(.4, 0, .2, 1) both; }
+.pt-lift body::after { animation: ptLift .6s cubic-bezier(.3, .1, .25, 1) both; }
+@keyframes ptDim { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ptLift { from { opacity: 1; } to { opacity: 0; } }
+.pt-dark .hero__fog { opacity: 0 !important; }
+.pt-home .hero__fog { transition: opacity 1.2s ease-out; }
 @media print {
   .nav, .msearch, .msearch__n, .ep__idx, .ep__photo, .ec__ph, .grid-lines, .hours, .foot__sign, .skip { display: none !important; }
   body, .ep, .ep-top { background: #fff !important; color: #000 !important; }
