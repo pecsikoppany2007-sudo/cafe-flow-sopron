@@ -35,7 +35,7 @@
       'rev.q3': 'Freundlicher Service, super Auswahl! Wir sind beim Stadtbummel vorbeigekommen und am nächsten Tag gleich noch einmal, so gut war es!',
       'rev.note': 'Auf Ungarisch geschrieben, hier übersetzt.', 'rev.ask': 'Warst du bei uns? Schreib uns, wie es war.', 'rev.write': 'Bewertung schreiben', 'rev.next': 'Nächste Bewertung', 'idx.rev': 'Bewertungen',
       'skip': 'Zum Inhalt',
-      'nav.menu': 'Speisekarte', 'nav.coffee': 'Kaffee', 'nav.upstairs': 'Obergeschoss', 'nav.hours': 'Öffnungszeiten', 'nav.open': 'Menü',
+      'nav.menu': 'Speisekarte', 'nav.coffee': 'Kaffee', 'nav.upstairs': 'Obergeschoss', 'nav.hours': 'Öffnungszeiten', 'nav.open': 'Menü', 'open.sign': 'geöffnet',
       'hero.title': 'Café an der Grabenrunde in Sopron', 'hero.addr': 'Várkerület 53.', 'hero.menu': 'Speisekarte', 'hero.route': 'Route planen',
       'intro.title': 'Seit 2018 an der Grabenrunde',
       'intro.p1': '2018 haben wir hier eröffnet und fünf Jahre lang als Partner von Cafe Frei gearbeitet. Seit wir selbstständig sind, heißen wir Cafe Flow und stellen die Getränkekarte selbst zusammen.',
@@ -69,7 +69,7 @@
       'now.open': 'Jetzt geöffnet, bis {c}.', 'now.before': 'Jetzt geschlossen, heute öffnen wir um {o}.', 'now.after': 'Jetzt geschlossen, morgen öffnen wir um {o}.',
       'tour.title': 'Rundgang', 'tour.p': 'Wir beginnen auf der Terrasse und gehen über die Wendeltreppe ins Obergeschoss.', 'tour.c5': 'Der Fuß der Wendeltreppe mit der Leopardenfigur', 'tour.c6': 'Der Raum im Obergeschoss', 'alt.leopard': 'Die Leopardenfigur und die Bananenstaude am Fuß der Wendeltreppe', 'alt.emelet2': 'Gepolsterte Bank und runde Tische im Raum oben',
       'tour.c1': 'Die Vitrine an der Theke', 'tour.c2': 'Blaue Samtbänke vor den bemalten Wandpaneelen', 'tour.c3': 'Sessel im Obergeschoss', 'tour.c4': 'Terrasse an der Grabenrunde, ab dem Frühling',
-      'alt.vitrin': 'Die Glasvitrine an der Theke', 'alt.sarok': 'Sessel an einem runden Tisch im Obergeschoss', 'alt.ajto': 'Der Eingang am Abend, mit dem leuchtenden Cafe-FLOW-Schild',
+      'alt.vitrin': 'Die Glasvitrine an der Theke', 'alt.sarok': 'Sessel an einem runden Tisch im Obergeschoss',
       'idx.about': 'Über uns', 'idx.shop': 'Für zu Hause', 'edge.open': 'Geöffnet bis {c}', 'edge.closed': 'Geschlossen, öffnet {o}',
       'meta.title': 'Cafe Flow, Café an der Grabenrunde in Sopron',
       'meta.desc': 'Café und Frühstück in Sopron, Várkerület 53. Kaffee aus dunkler und heller Röstung, Frühstück, Kuchen, Raum für Feiern im Obergeschoss. Täglich geöffnet.'
@@ -82,7 +82,7 @@
       'rev.q3': 'Friendly service, great selection! We popped in while sightseeing and came back again the next day, it was that good!',
       'rev.note': 'Written in Hungarian, translated here.', 'rev.ask': 'Been to see us? Tell us how it was.', 'rev.write': 'Write a review', 'idx.rev': 'Reviews',
       'skip': 'Skip to content',
-      'nav.menu': 'Menu', 'nav.coffee': 'Coffee', 'nav.upstairs': 'Upstairs', 'nav.hours': 'Opening hours', 'nav.open': 'Menu',
+      'nav.menu': 'Menu', 'nav.coffee': 'Coffee', 'nav.upstairs': 'Upstairs', 'nav.hours': 'Opening hours', 'nav.open': 'Menu', 'open.sign': 'open',
       'hero.title': 'Café on Várkerület in Sopron', 'hero.addr': 'Várkerület 53.', 'hero.menu': 'Menu', 'hero.route': 'Directions',
       'intro.title': 'On Várkerület since 2018',
       'intro.p1': 'We opened here in 2018 and spent five years as a Cafe Frei partner. Since going independent we have been called Cafe Flow, and we put the drinks list together ourselves.',
@@ -116,7 +116,7 @@
       'now.open': 'Open now, until {c}.', 'now.before': 'Closed now, we open today at {o}.', 'now.after': 'Closed now, we open tomorrow at {o}.',
       'tour.title': 'Look around', 'tour.p': 'We start on the terrace and take the spiral staircase upstairs.', 'tour.c5': 'The foot of the spiral staircase, with the leopard statue', 'tour.c6': 'The room upstairs', 'alt.leopard': 'The leopard statue and the banana plant at the foot of the spiral staircase', 'alt.emelet2': 'Upholstered bench and round tables in the room upstairs',
       'tour.c1': 'The display case at the counter', 'tour.c2': 'Blue velvet benches by the painted wall panels', 'tour.c3': 'Armchairs upstairs', 'tour.c4': 'The terrace on Várkerület, from early spring',
-      'alt.vitrin': 'The glass display case at the counter', 'alt.sarok': 'Armchairs at a round table upstairs', 'alt.ajto': 'The entrance in the evening, with the lit Cafe FLOW sign',
+      'alt.vitrin': 'The glass display case at the counter', 'alt.sarok': 'Armchairs at a round table upstairs',
       'idx.about': 'About', 'idx.shop': 'To take home', 'edge.open': 'Open until {c}', 'edge.closed': 'Closed, opens {o}',
       'meta.title': 'Cafe Flow, café on Várkerület in Sopron',
       'meta.desc': 'Café and breakfast in Sopron, Várkerület 53. Coffee from a dark and a light roast, breakfast, cakes, an upstairs room for events. Open every day.'
@@ -129,7 +129,7 @@
       'roast.1': 'Világos pörkölés: egyetlen eredetből, ami időnként változik. Kérdezd meg a pultnál, épp melyik van.',
       'up.subject': 'Rendezvény az emeleten',
       'today': 'Ma {h}', 'closedToday': 'Ma zárva',
-      'idx.about': 'Rólunk', 'idx.shop': 'Kávé haza', 'edge.open': 'Nyitva {c}-ig', 'edge.closed': 'Zárva, nyitás {o}',
+      'open.sign': 'nyitva',
       'now.open': 'Most nyitva vagyunk, {c}-ig.', 'now.before': 'Most zárva vagyunk, ma {o}-kor nyitunk.', 'now.after': 'Most zárva vagyunk, holnap {o}-kor nyitunk.'
     }
   };
@@ -482,8 +482,8 @@
   }
   function setPhoto(tb, animate) {
     var s = IMG[tb.img];
-    var src = 'img/' + tb.img + '-' + s[s.length - 1] + '.webp?v=13';
-    var srcset = s.map(function (w) { return 'img/' + tb.img + '-' + w + '.webp?v=13 ' + w + 'w'; }).join(', ');
+    var src = 'img/' + tb.img + '-' + s[s.length - 1] + '.webp?v=14';
+    var srcset = s.map(function (w) { return 'img/' + tb.img + '-' + w + '.webp?v=14 ' + w + 'w'; }).join(', ');
     var cap = L(tb.cap);
     if (!animate) { photoImg.srcset = srcset; photoImg.sizes = '(max-width: 1023px) 0px, 40vw'; photoImg.src = src; photoImg.alt = cap; capEl.textContent = cap; return; }
     var pre = new Image(); pre.sizes = '40vw'; pre.srcset = srcset; pre.src = src;
@@ -617,6 +617,25 @@
     else if (n.m < h[0]) line = t('now.before').replace('{o}', hm(h[0]));
     else line = t('now.after').replace('{o}', hm(HOURS[(n.d + 1) % 7][0]));
     $('#nowLine').textContent = line;
+    openSign(n.m >= h[0] && n.m < h[1], line);
+  }
+  // fejléc: a kis „nyitva” neon csak nyitvatartás alatt ég; ha közben nyit vagy zár, a cső felvillan vagy kialszik
+  var navOpen = $('#navOpen'), openOn = navOpen && $('.nav__open-on', navOpen), openState = null;
+  function openSign(open, label) {
+    if (!navOpen) return;
+    navOpen.setAttribute('aria-label', label);
+    $$('span', navOpen).forEach(function (sp) { sp.setAttribute('data-t', t('open.sign')); });
+    if (open === openState) return;
+    var first = openState === null; openState = open;
+    var go = function () {
+      if (reduced) { openOn.style.opacity = open ? 1 : 0; return; }
+      if (open) gsap.to(openOn, { keyframes: [{ opacity: .8, duration: .04 }, { opacity: .05, duration: .07 }, { opacity: .7, duration: .03 }, { opacity: .12, duration: .1 }, { opacity: 1, duration: .05 }, { opacity: .55, duration: .04, delay: .3 }, { opacity: 1, duration: .06 }], overwrite: true });
+      else gsap.to(openOn, { keyframes: [{ opacity: .3, duration: .05 }, { opacity: .85, duration: .05 }, { opacity: 0, duration: .25 }], overwrite: true });
+    };
+    if (!first || !open) { go(); return; }
+    // betöltéskor a nyitány után gyullad fel, hogy ne vesszen el a kapu és a nyitókép mozgásában
+    var tries = 0, wait = function () { if (html.classList.contains('intro-done') || ++tries > 60) setTimeout(go, 900); else setTimeout(wait, 250); };
+    wait();
   }
   setInterval(renderHours, 60000);
 
@@ -824,7 +843,7 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src);
     }
-    var im = heroOn, dep = new Image(); dep.decoding = 'async'; dep.src = 'img/hero-depth.webp?v=13';
+    var im = heroOn, dep = new Image(); dep.decoding = 'async'; dep.src = 'img/hero-depth.webp?v=14';
     var lastW = 0, lastH = 0;
     function size() {
       var w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -880,29 +899,144 @@
   /* ------------------------------------------------------------------ párás kirakat: az üvegtáblákon pára, egérrel/ujjal letörölhető, lassan visszapárásodik, néha lecsorog egy csepp */
   var FOG = null;
   (function () {
-    if (reduced) return;
     var stack = $('.hero__stack'); if (!stack) return;
-    var CW = 750, CH = 570, S = CW / 1000;
+    // a vászon logikai mérete 750x570 marad (a táblák, ecsetek ebben számolnak), a pixelsűrűsége kétszeres, hogy az írás éles legyen
+    var CW = 750, CH = 570, S = CW / 1000, Q = 2;
     // üvegtáblák a 1000x760-as képen (forras/para.py-val egyezik)
     var PANES = [[323, 283, 440, 578], [475, 307, 610, 585], [641, 317, 755, 600], [783, 312, 855, 432]].map(function (p) { return p.map(function (v) { return v * S; }); });
     var cv = document.createElement('canvas'); cv.className = 'hero__l hero__fog'; cv.setAttribute('aria-hidden', 'true');
-    cv.width = CW; cv.height = CH;
-    var ctx = cv.getContext('2d'); if (!ctx) return;
-    var mk = document.createElement('canvas'); mk.width = CW; mk.height = CH; var mx = mk.getContext('2d');
+    cv.width = CW * Q; cv.height = CH * Q;
+    var ctx = cv.getContext('2d'); if (!ctx) return; ctx.setTransform(Q, 0, 0, Q, 0, 0);
+    var mk = document.createElement('canvas'); mk.width = CW * Q; mk.height = CH * Q; var mx = mk.getContext('2d'); mx.setTransform(Q, 0, 0, Q, 0, 0);
     var br = document.createElement('canvas'); br.width = br.height = 64; var bx = br.getContext('2d');
     var gr = bx.createRadialGradient(32, 32, 0, 32, 32, 32);
     gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(.5, 'rgba(0,0,0,.8)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
     bx.fillStyle = gr; bx.fillRect(0, 0, 64, 64);
     stack.appendChild(cv);
-    var img = new Image(); img.decoding = 'async'; img.src = 'img/hero-fog.webp?v=13';
+    // ---- ujjal írt sor a párás üvegen: a mai nyitvatartás, ahogy a pultos belülről beleírja (a pára alapképébe vágva,
+    //      ezért ha valaki letörli, a visszatérő párában újra előjön, mint egy igazi ablakon)
+    var HAND = {"m":{"a":0.847,"s":[[0.123,-0.463,0.129,-0.003,0.167,-0.318,0.23,-0.413,0.34,-0.46,0.406,-0.463,0.45,-0.435,0.485,-0.35,0.472,-0.003,0.507,-0.324,0.583,-0.41,0.69,-0.46,0.781,-0.46,0.838,-0.435,0.85,-0.356,0.854,-0.208,0.86,-0.013]]},"a":{"a":0.532,"s":[[0.536,-0.277,0.479,-0.151,0.387,-0.066,0.321,-0.028,0.258,-0.006,0.17,-0.016,0.123,-0.047,0.11,-0.145,0.158,-0.243,0.22,-0.337,0.321,-0.406,0.397,-0.441,0.454,-0.441,0.523,-0.428,0.536,-0.381,0.548,-0.003]]},"h":{"a":0.517,"s":[[0.139,-0.668,0.129,-0.356,0.139,-0.006,0.164,-0.271,0.243,-0.372,0.334,-0.428,0.416,-0.425,0.472,-0.378,0.529,-0.271,0.539,-0.167,0.542,-0.028]]},"o":{"a":0.554,"s":[[0.346,-0.469,0.22,-0.413,0.154,-0.318,0.11,-0.224,0.132,-0.098,0.173,-0.028,0.306,-0.006,0.416,-0.035,0.529,-0.107,0.592,-0.224,0.57,-0.369,0.52,-0.425,0.463,-0.46,0.346,-0.469]]},"p":{"a":0.517,"s":[[0.107,-0.441,0.113,0.378,0.11,-0.378,0.224,-0.441,0.353,-0.469,0.498,-0.447,0.545,-0.378,0.536,-0.271,0.491,-0.198,0.4,-0.12,0.306,-0.072,0.117,-0.025]]},"l":{"a":0.202,"s":[[0.167,-0.69,0.176,-0.249,0.183,-0.041]]},"n":{"a":0.485,"s":[[0.091,-0.45,0.095,-0.019,0.091,-0.324,0.208,-0.4,0.321,-0.454,0.394,-0.46,0.447,-0.454,0.482,-0.416,0.507,-0.306,0.504,-0.009]]},"i":{"a":0.252,"s":[[0.18,-0.636,0.198,-0.636],[0.205,-0.447,0.214,-0.044,0.233,-0.025]]},"g":{"a":0.551,"s":[[0.554,-0.261,0.488,-0.148,0.369,-0.054,0.239,-0.006,0.148,-0.006,0.12,-0.054,0.158,-0.173,0.252,-0.315,0.359,-0.403,0.428,-0.438,0.498,-0.428,0.554,-0.384,0.57,0.063,0.558,0.214,0.523,0.309,0.479,0.372,0.438,0.406,0.384,0.416,0.343,0.419,0.23,0.416]]},"t":{"a":0.419,"s":[[0.277,-0.671,0.293,-0.006,0.284,-0.378,0.091,-0.378,0.45,-0.381]]},"\u00f3":{"a":0.554,"s":[[0.346,-0.469,0.22,-0.413,0.154,-0.318,0.11,-0.224,0.132,-0.098,0.173,-0.028,0.306,-0.006,0.416,-0.035,0.529,-0.107,0.592,-0.224,0.57,-0.369,0.52,-0.425,0.463,-0.46,0.346,-0.469],[0.459,-0.804,0.364,-0.609]]},"0":{"a":0.646,"s":[[0.4,-0.668,0.466,-0.662,0.548,-0.627,0.611,-0.551,0.643,-0.466,0.658,-0.369,0.643,-0.246,0.598,-0.148,0.517,-0.06,0.428,-0.019,0.293,-0.009,0.18,-0.041,0.12,-0.104,0.095,-0.183,0.11,-0.324,0.148,-0.45,0.214,-0.567,0.271,-0.627,0.337,-0.665,0.4,-0.668]]},"1":{"a":0.239,"s":[[0.173,-0.671,0.154,-0.016]]},"2":{"a":0.551,"s":[[0.117,-0.558,0.186,-0.617,0.258,-0.658,0.346,-0.68,0.397,-0.68,0.447,-0.646,0.466,-0.595,0.457,-0.523,0.432,-0.45,0.375,-0.34,0.299,-0.217,0.208,-0.107,0.129,-0.019,0.23,-0.019,0.356,-0.032,0.463,-0.054,0.561,-0.079]]},"3":{"a":0.523,"s":[[0.101,-0.608,0.139,-0.614,0.268,-0.658,0.362,-0.674,0.441,-0.677,0.488,-0.668,0.513,-0.633,0.51,-0.58,0.479,-0.529,0.391,-0.454,0.28,-0.378,0.186,-0.328,0.309,-0.378,0.416,-0.394,0.485,-0.369,0.513,-0.328,0.51,-0.265,0.457,-0.183,0.372,-0.104,0.284,-0.047,0.176,-0.009,0.139,-0.003]]},"4":{"a":0.517,"s":[[0.432,-0.0,0.428,-0.532,0.419,-0.639,0.394,-0.674,0.324,-0.621,0.164,-0.416,0.101,-0.328,0.406,-0.34,0.539,-0.362]]},"5":{"a":0.548,"s":[[0.58,-0.668,0.447,-0.627,0.318,-0.592,0.23,-0.583,0.126,-0.573,0.132,-0.677,0.11,-0.331,0.18,-0.337,0.299,-0.359,0.413,-0.362,0.495,-0.353,0.554,-0.293,0.564,-0.217,0.545,-0.151,0.469,-0.091,0.372,-0.047,0.261,-0.022,0.113,-0.009,0.113,-0.038]]},"6":{"a":0.671,"s":[[0.438,-0.668,0.356,-0.643,0.28,-0.586,0.211,-0.504,0.161,-0.432,0.126,-0.334,0.123,-0.233,0.139,-0.161,0.195,-0.082,0.277,-0.028,0.337,-0.009,0.406,-0.006,0.498,-0.016,0.595,-0.066,0.662,-0.145,0.68,-0.192,0.677,-0.249,0.652,-0.287,0.598,-0.29,0.513,-0.255,0.425,-0.186,0.369,-0.139,0.318,-0.088,0.284,-0.047]]},"7":{"a":0.567,"s":[[0.098,-0.636,0.246,-0.639,0.422,-0.671,0.576,-0.687,0.52,-0.621,0.444,-0.472,0.384,-0.34,0.353,-0.208,0.337,-0.132,0.331,-0.047]]},"8":{"a":0.658,"s":[[0.397,-0.668,0.293,-0.621,0.233,-0.561,0.211,-0.488,0.224,-0.432,0.268,-0.394,0.328,-0.378,0.419,-0.406,0.476,-0.422,0.564,-0.432,0.649,-0.397,0.706,-0.315,0.699,-0.224,0.633,-0.123,0.545,-0.054,0.444,-0.016,0.321,-0.009,0.227,-0.028,0.151,-0.101,0.139,-0.173,0.164,-0.239,0.217,-0.306,0.284,-0.362,0.324,-0.381,0.532,-0.432,0.611,-0.485,0.665,-0.529,0.671,-0.586,0.646,-0.633,0.608,-0.658,0.51,-0.68,0.397,-0.668]]},"9":{"a":0.532,"s":[[0.576,-0.454,0.454,-0.422,0.353,-0.406,0.249,-0.4,0.167,-0.416,0.12,-0.447,0.117,-0.498,0.145,-0.558,0.239,-0.63,0.34,-0.662,0.435,-0.671,0.495,-0.643,0.542,-0.595,0.573,-0.523,0.57,-0.4,0.545,-0.302,0.504,-0.205,0.444,-0.107,0.375,-0.047,0.318,-0.019]]},"-":{"a":0.318,"s":[[0.11,-0.233,0.227,-0.252,0.309,-0.261]]},":":{"a":0.161,"s":[[0.12,-0.343,0.142,-0.34],[0.164,-0.117,0.183,-0.117]]},"\u0151":{"a":0.554,"s":[[0.346,-0.469,0.22,-0.413,0.154,-0.318,0.11,-0.224,0.132,-0.098,0.173,-0.028,0.306,-0.006,0.416,-0.035,0.529,-0.107,0.592,-0.224,0.57,-0.369,0.52,-0.425,0.463,-0.46,0.346,-0.469],[0.384,-0.804,0.289,-0.609],[0.534,-0.804,0.439,-0.609]]}};
+    function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var q = Math.imul(seed ^ seed >>> 15, 1 | seed); q = q + Math.imul(q ^ q >>> 7, 61 | q) ^ q; return ((q ^ q >>> 14) >>> 0) / 4294967296; }; }
+    function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h; }
+    function handLines() {
+      var n = budapestNow(), h = HOURS[n.d];
+      var num = function (m) { var mm = m % 60; return Math.floor(m / 60) + (mm ? ':' + ('0' + mm).slice(-2) : ''); };
+      // -tól/-től a kimondott szám utolsó szava szerint (nyolc-tól, kilenc-től, harminc-tól)
+      var tol = function (m) { var mm = m % 60, hh = Math.floor(m / 60); return (mm ? [15, 45].indexOf(mm) > -1 : [7, 9, 10, 11, 12].indexOf(hh) > -1) ? '-től' : '-tól'; };
+      if (n.m >= h[0] && n.m < h[1]) return ['ma', num(h[1]) + '-ig'];
+      if (n.m < h[0]) return ['ma', num(h[0]) + tol(h[0])];
+      var nx = HOURS[(n.d + 1) % 7][0]; return ['holnap', num(nx) + tol(nx)];
+    }
+    function handStrokes(lines, P) {
+      var R = rng(hash(lines.join('|'))), rr = function (a, b) { return a + (b - a) * R(); };
+      var pw = P[2] - P[0], ph = P[3] - P[1], sp = 1.06;
+      var adv = function (c) { return Math.max(HAND[c] ? HAND[c].a : .3, .34); };
+      var lineW = function (s) { var w = 0; for (var i = 0; i < s.length; i++) w += adv(s[i]) * sp; return w; };
+      var wMax = Math.max(lineW(lines[0]), lineW(lines[1])), em = Math.min(pw * .8 / wMax, 36);
+      var lh = em * 1.02, cx = (P[0] + P[2]) / 2 + rr(.03, .06) * pw, cy = P[1] + ph * .46;
+      var rot = rr(-5, -3) * Math.PI / 180, r0 = em * .058, out = [], ends = [];
+      lines.forEach(function (s, li) {
+        // balról kezdi mindkét sort, ahogy kézzel írunk; a felső sor kicsit beljebb indulhat
+        var x = -wMax * em / 2 + (li ? rr(-.04, .04) : rr(0, .14)) * em, by = (li - .5) * lh + em * .3, sl = rr(-2.2, 2.2) * Math.PI / 180;
+        for (var i = 0; i < s.length; i++) {
+          var g = HAND[s[i]]; if (!g) { x += em * .3; continue; }
+          var ga = adv(s[i]), sc = rr(.93, 1.07), gr = rr(-6, 6) * Math.PI / 180, dy = rr(-.05, .05) * em, ox = x + ga * em / 2, cg = Math.cos(gr), sg = Math.sin(gr);
+          g.s.forEach(function (st) {
+            var pts = [];
+            for (var k = 0; k < st.length; k += 2) {
+              // enyhén jobbra dőlő kézírás
+              var gy = st[k + 1] * sc * em, gx = (st[k] - g.a / 2) * sc * em - gy * .1;
+              var px = ox + gx * cg - gy * sg, py = by + dy + gx * sg + gy * cg;
+              py += (px) * Math.tan(sl);
+              pts.push([cx + px * Math.cos(rot) - py * Math.sin(rot), cy + px * Math.sin(rot) + py * Math.cos(rot)]);
+            }
+            out.push({ pts: pts, li: li, ch: s[i] });
+          });
+          x += ga * em * sp * rr(.97, 1.03);
+        }
+      });
+      // egyenletes léptékű pontok, enyhe kézremegés, nyomás: az ujj elején kicsit szélesebb folt, a végén vékonyodik
+      var step = Math.max(.45, r0 * .26), res = [];
+      out.forEach(function (o) {
+        var p = o.pts, L = 0, seg = [0];
+        for (var i = 1; i < p.length; i++) { L += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); seg.push(L); }
+        var f1 = rr(0, 6), f2 = rr(0, 6), A = em * .017, n = Math.max(1, Math.ceil(L / step)), q = [], j = 0, pr = rr(.92, 1.08);
+        for (var k = 0; k <= n; k++) {
+          var d = L * k / n; while (j < seg.length - 2 && seg[j + 1] < d) j++;
+          var sl = seg[j + 1] - seg[j] || 1, u = Math.min(1, (d - seg[j]) / sl), a = p[j], b = p[Math.min(j + 1, p.length - 1)];
+          var tx = b[0] - a[0], ty = b[1] - a[1], tl = Math.hypot(tx, ty) || 1, w = A * (.6 * Math.sin(d / (em * .35) + f1) + .4 * Math.sin(d / (em * .13) + f2));
+          var t = L ? d / L : 0, r = r0 * pr * (1 + .12 * Math.exp(-t * 9)) * (1 - .14 * t) * (L < em * .12 ? 1.12 : 1);
+          q.push([a[0] + tx * u - ty / tl * w, a[1] + ty * u + tx / tl * w, r]);
+        }
+        res.push(q);
+        // csorgás innen indulhat: a vonás lefelé futó vége
+        if ('-:'.indexOf(o.ch) < 0 && L > em * .22) [0, q.length - 1].forEach(function (e) { var nb = q[e === 0 ? Math.min(1, q.length - 1) : Math.max(0, q.length - 2)]; if (q[e][1] >= nb[1] - .01) ends.push({ x: q[e][0], y: q[e][1], r: q[e][2], li: o.li }); });
+      });
+      // 2-3 csepp: a lefelé végződő vonásokból (főleg az alsó sorból) gyűlik össze a víz és lefolyik
+      var drips = [], pick = function (li, nmax) {
+        var c = ends.filter(function (e) { return e.li === li; }).sort(function (a, b) { return b.y - a.y; }).slice(0, 5);
+        for (var i = 0; i < nmax && c.length; i++) {
+          var e = c.splice(Math.floor(R() * c.length), 1)[0], len = Math.min(rr(.3, .75) * em, P[3] - 8 - e.y);
+          if (len < em * .18) continue;
+          var x = e.x, y = e.y + e.r * .5, pts = [], rt = rr(.5, .62), steps = Math.ceil(len / .25), drift = rr(-.12, .12);
+          for (var k = 0; k <= steps; k++) { var t = k / steps; x += (R() - .5) * .12 + drift * .25 / steps * 6; pts.push([x, y + len * t, k < 3 ? e.r * .55 : rt * (1 - .25 * t)]); }
+          drips.push({ pts: pts, head: [x, y + len, rr(.95, 1.3)] });
+        }
+      };
+      pick(1, R() < .5 ? 2 : 1);
+      return { s: res, d: drips, em: em };
+    }
+    var hb = document.createElement('canvas'); hb.width = hb.height = 64; var hbx = hb.getContext('2d');
+    var hg = hbx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    hg.addColorStop(0, 'rgba(0,0,0,1)'); hg.addColorStop(.6, 'rgba(0,0,0,1)'); hg.addColorStop(.84, 'rgba(0,0,0,.55)'); hg.addColorStop(1, 'rgba(0,0,0,0)');
+    hbx.fillStyle = hg; hbx.fillRect(0, 0, 64, 64);
+    var base = document.createElement('canvas'); base.width = CW * Q; base.height = CH * Q; var bc = base.getContext('2d'); bc.setTransform(Q, 0, 0, Q, 0, 0);
+    var tmp = document.createElement('canvas'); tmp.width = CW * Q; tmp.height = CH * Q; var tc = tmp.getContext('2d'); tc.setTransform(Q, 0, 0, Q, 0, 0);
+    var baseKey = '';
+    function dot(c, x, y, r, a) { c.globalAlpha = a; c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fill(); }
+    function buildBase() {
+      var lines = handLines(), key = lines.join(' ');
+      if (key === baseKey) return false; baseKey = key;
+      var H = handStrokes(lines, PANES[1]), R = rng(hash(key) + 7), all = H.s.concat(H.d.map(function (d) { return d.pts; }));
+      bc.globalCompositeOperation = 'copy'; bc.globalAlpha = 1; bc.drawImage(img, 0, 0, CW, CH);
+      // ezen a táblán sűrűbb a pára (lent még sűrűbb): így a letörölt betűk tisztán kiválnak
+      var P = PANES[1], fg = bc.createLinearGradient(0, P[1], 0, P[3]);
+      fg.addColorStop(0, 'rgba(228,233,240,.42)'); fg.addColorStop(.3, 'rgba(228,233,240,.6)'); fg.addColorStop(1, 'rgba(228,233,240,.66)');
+      bc.globalCompositeOperation = 'source-atop'; bc.fillStyle = fg; bc.fillRect(P[0] - 2, P[1] - 2, P[2] - P[0] + 4, P[3] - P[1] + 4);
+      // vízperem: a félretolt pára a vonás két szélén gyűlik össze, ott fehérebb
+      tc.globalCompositeOperation = 'source-over'; tc.clearRect(0, 0, CW, CH);
+      all.forEach(function (q) { q.forEach(function (p) { stampTo(tc, br, p[0], p[1], p[2] * 1.3, .1); }); });
+      H.d.forEach(function (d) { stampTo(tc, br, d.head[0], d.head[1], d.head[2] * 1.7, .5); });
+      tc.globalCompositeOperation = 'destination-out';
+      all.forEach(function (q) { q.forEach(function (p) { stampTo(tc, hb, p[0], p[1], p[2] * 1.04, 1); }); });
+      tc.globalCompositeOperation = 'source-in'; tc.globalAlpha = 1; tc.fillStyle = '#fff'; tc.fillRect(0, 0, CW, CH);
+      bc.globalCompositeOperation = 'source-atop'; bc.globalAlpha = .4; bc.drawImage(tmp, 0, 0, CW, CH);
+      // a letörölt sáv: tiszta üveg
+      bc.globalCompositeOperation = 'destination-out';
+      all.forEach(function (q) { q.forEach(function (p) { stampTo(bc, hb, p[0], p[1], p[2], 1); }); });
+      H.d.forEach(function (d) { stampTo(bc, hb, d.head[0], d.head[1], d.head[2], 1); });
+      // éjjel a tiszta üvegen az utca sötétje tükröződik: a letörölt vonás egy árnyalattal sötétebb a párától
+      tc.globalCompositeOperation = 'source-over'; tc.globalAlpha = 1; tc.clearRect(0, 0, CW, CH);
+      all.forEach(function (q) { q.forEach(function (p) { stampTo(tc, hb, p[0], p[1], p[2], 1); }); });
+      H.d.forEach(function (d) { stampTo(tc, hb, d.head[0], d.head[1], d.head[2], 1); });
+      tc.globalCompositeOperation = 'source-in'; tc.globalAlpha = 1; tc.fillStyle = '#0b1020'; tc.fillRect(0, 0, CW, CH);
+      bc.globalCompositeOperation = 'source-over'; bc.globalAlpha = .4; bc.drawImage(tmp, 0, 0, CW, CH);
+      // a csepp fején apró csillanás
+      bc.fillStyle = '#fff';
+      H.d.forEach(function (d) { dot(bc, d.head[0] - d.head[2] * .3, d.head[1] - d.head[2] * .35, d.head[2] * .3, .7); });
+      bc.globalAlpha = 1; tc.clearRect(0, 0, CW, CH);
+      return true;
+    }
+    var img = new Image(); img.decoding = 'async'; img.src = 'img/hero-fog.webp?v=14';
     var ok = false, vis = true, run = false, dirty = true, hasMask = false, lastWipe = 0, lastDecay = 0, drops = [], nextDrop = 0, autoT = null;
     var hint = $('#heroHint'), wiped = 0, hintOff = false;
     function compose() {
-      ctx.globalCompositeOperation = 'copy'; ctx.globalAlpha = 1; ctx.drawImage(img, 0, 0, CW, CH);
-      if (hasMask) { ctx.globalCompositeOperation = 'destination-out'; ctx.drawImage(mk, 0, 0); }
+      ctx.globalCompositeOperation = 'copy'; ctx.globalAlpha = 1; ctx.drawImage(base, 0, 0, CW, CH);
+      if (hasMask) { ctx.globalCompositeOperation = 'destination-out'; ctx.drawImage(mk, 0, 0, CW, CH); }
       ctx.globalCompositeOperation = 'source-over';
     }
-    function stamp(x, y, r, a) { mx.globalAlpha = a; mx.drawImage(br, x - r, y - r, r * 2, r * 2); }
+    function stampTo(c, b, x, y, r, a) { c.globalAlpha = a; c.drawImage(b, x - r, y - r, r * 2, r * 2); }
+    function stamp(x, y, r, a) { stampTo(mx, br, x, y, r, a); }
     function stroke(x0, y0, x1, y1, r, a) {
       var d = Math.sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0)), n = Math.max(1, Math.ceil(d / (r * .3)));
       for (var i = 1; i <= n; i++) stamp(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, r, a);
@@ -916,7 +1050,7 @@
     }
     function tick() {
       var now = performance.now(), busy = false;
-      if (vis && introDone && now > nextDrop) { spawnDrop(); nextDrop = now + 4500 + Math.random() * 5500; }
+      if (!reduced && vis && introDone && now > nextDrop) { spawnDrop(); nextDrop = now + 4500 + Math.random() * 5500; }
       for (var i = drops.length - 1; i >= 0; i--) {
         var d = drops[i];
         // a csepp akadozva csúszik le: megáll, aztán újra megindul
@@ -938,6 +1072,7 @@
         }
       }
       if (dirty && ok) { compose(); dirty = false; }
+      if (!busy && !autoT && reduced) { stop(); return; }
       if (!busy && !autoT) {
         // nincs mit csinálni: csak a következő cseppre várunk, ritkán ébredünk
         stop(); setTimeout(start, Math.max(400, nextDrop - now));
@@ -974,8 +1109,10 @@
       el: cv,
       // nyitány: valaki belülről végighúzza a kezét az üvegen
       auto: function (delay) {
+        if (reduced) return;
         autoT = setTimeout(function () {
-          var p = PANES[1], q = PANES[2], y0 = p[1] + (p[3] - p[1]) * .42;
+          // az írás alatt, hogy ne törölje le a mai sort
+          var p = PANES[1], q = PANES[2], y0 = p[1] + (p[3] - p[1]) * .84;
           var pts = [], N = 26;
           for (var i = 0; i <= N; i++) {
             var u = i / N;
@@ -993,8 +1130,12 @@
     };
     img.decode().catch(function () {}).then(function () {
       if (!img.naturalWidth) return;
-      ok = true; readPos(); compose(); dirty = false; start();
+      // a betöltés után, üresjáratban rajzolja meg (a nyitóképet ne késleltesse)
+      var go = function () { ok = true; readPos(); buildBase(); compose(); dirty = false; start(); };
+      if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 900 }); else setTimeout(go, 200);
     });
+    // ha közben zár vagy nyit a kávézó, a pultos átírja
+    setInterval(function () { if (ok && buildBase()) { dirty = true; compose(); dirty = false; } }, 60000);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) start(); else stop(); }).observe(heroEl);
     if (canHover) {
       heroEl.addEventListener('pointermove', function (e) {
@@ -1113,7 +1254,6 @@
   })();
 
   /* ------------------------------------------------------------------ felfedések (lassabbak, visszafogottak) */
-  var footNeon = neons.filter(function (n) { return n.svg.classList.contains('neon--foot'); })[0];
   var signOn = $('.sign--on');
   if (reduced) {
     gsap.set('.rv', { opacity: 1, y: 0 });
@@ -1193,7 +1333,6 @@
       } });
     })();
     neons.slice(1).forEach(function (n) {
-      if (n === footNeon) return;
       ScrollTrigger.create({ trigger: n.svg, start: 'top 84%', once: true, onEnter: function () { n.play(2.4); } });
     });
     if (helix) {
@@ -1205,12 +1344,17 @@
         ScrollTrigger.create({ trigger: helixSvg, start: 'top 84%', once: true, onEnter: function () { helix.play(2.8); } });
       }
     }
-    // lábléc: a fő tartalom alja indítja (a ragadós lábléc mindig „látszik”)
-    ScrollTrigger.create({ trigger: 'main', start: 'bottom 78%', once: true, onEnter: function () {
-      signOn.style.willChange = 'opacity';
-      gsap.timeline({ onComplete: function () { signOn.style.willChange = ''; } })
-        .to(signOn, { keyframes: [{ opacity: .8, duration: .05 }, { opacity: .05, duration: .08 }, { opacity: .9, duration: .04 }, { opacity: .15, duration: .12 }, { opacity: 1, duration: .05 }, { opacity: .55, duration: .05, delay: .22 }, { opacity: 1, duration: .08 }] }, .15)
-        .add(function () { if (footNeon) footNeon.play(1.8); }, .7);
+    // lábléc: ahogy kicsúszik az utolsó rész alól, a Cafe FLOW betűnként kigyullad, ugyanúgy, mint belépéskor a kapun
+    var signLs = $$('b', signOn), signCafe = $$('i b', signOn), signFlow = signLs.filter(function (b) { return signCafe.indexOf(b) < 0; });
+    gsap.set(signOn, { opacity: 1 }); gsap.set(signLs, { opacity: 0 });
+    var fFlick = function (el, at, tl) {
+      var r = Math.random;
+      tl.to(el, { keyframes: [{ opacity: .9, duration: .04 }, { opacity: .05, duration: .05 + r() * .05 }, { opacity: .75, duration: .03 }, { opacity: .15, duration: .06 + r() * .08 }, { opacity: 1, duration: .05 }] }, at);
+    };
+    ScrollTrigger.create({ trigger: 'main', start: 'bottom 64%', once: true, onEnter: function () {
+      var tl = gsap.timeline();
+      signCafe.forEach(function (el, i) { fFlick(el, .1 + i * .11 + Math.random() * .05, tl); });
+      signFlow.forEach(function (el, i) { fFlick(el, .8 + i * .14 + Math.random() * .05, tl); });
     } });
     if (canHover) {
       gsap.to('.hero__stack', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
@@ -1424,7 +1568,7 @@
     document.addEventListener('mouseover', function (e) {
       var el = e.target; if (!el.closest) return;
       var link = !!el.closest('a, button, [role="tab"], [role="radio"], label');
-      var photo = !link && !!el.closest('.tour__ph, .tour__sl, .ph, .intro__ph, .menu__photo, .coffee__photo, .hours__wide');
+      var photo = !link && !!el.closest('.tour__ph, .tour__sl, .ph, .intro__ph, .menu__photo, .coffee__photo');
       var light = !!el.closest('[data-cur="light"]');
       cur.classList.toggle('is-link', link); cur.classList.toggle('is-photo', photo);
       cur.classList.toggle('is-light', light); lamp.classList.toggle('is-light', light);

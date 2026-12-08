@@ -56,7 +56,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
 /* menüsor */
 .nav { position: fixed; z-index: 40; top: 0; left: 0; right: 0; height: 68px; display: flex; align-items: center; gap: 28px; padding: 0 var(--gut); transition: background-color .35s, border-color .35s; border-bottom: 1px solid transparent; }
 .nav.is-solid { background: rgba(14, 20, 36, .94); border-bottom-color: rgba(201, 163, 90, .22); }
-.nav__brand { text-decoration: none; display: flex; align-items: baseline; gap: 5px; margin-right: auto; color: var(--neon); }
+.nav__brand { text-decoration: none; display: flex; align-items: baseline; gap: 5px; color: var(--neon); }
 .nav__cafe { font: italic 300 24px/1 var(--head); }
 .nav__flow { font: 400 14px/1 var(--body); letter-spacing: .26em; }
 .nav__links { display: flex; gap: 26px; }
@@ -208,8 +208,6 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .contact { display: grid; grid-template-columns: max-content 1fr; gap: 10px 22px; margin: 0 0 28px; }
 .contact dt { color: var(--brass); font-size: 15px; padding-top: 2px; }
 .contact dd { margin: 0; overflow-wrap: anywhere; }
-.hours__wide { margin-top: clamp(90px, 10vw, 140px); height: min(70vh, 720px); overflow: hidden; }
-.hours__wide img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 
 /* tablet */
 @media (max-width: 1023px) {
@@ -270,7 +268,6 @@ p { margin: 0 0 1em; max-width: 62ch; }
   .up__b { grid-column: 6 / 13; margin-top: 30px; }
   .up__b img { aspect-ratio: 4 / 5; }
   .up__a figcaption, .up__b figcaption { font-size: 13px; }
-  .hours__wide { height: 56vh; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; }
@@ -391,7 +388,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 html.hero-3d .hero__gl { opacity: 1; }
 html.can-3d .hero__l { transform: scale(1.05); }
 /* a rács hajszálvonalai a fotók mögött futnak, nem vágnak át rajtuk */
-@media (min-width: 1024px) { .ph, .tour__ph, .intro__ph, .hours__wide, .coffee__photo { position: relative; z-index: 26; } }
+@media (min-width: 1024px) { .ph, .tour__ph, .intro__ph, .coffee__photo { position: relative; z-index: 26; } }
 
 /* v5: egérlámpa a sötét részeken (világos szakaszon kialszik) */
 .lamp { position: fixed; left: 0; top: 0; z-index: 30; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%; pointer-events: none; opacity: 0; background: radial-gradient(closest-side, rgba(110, 150, 255, .13), rgba(91, 140, 255, .055) 45%, rgba(91, 140, 255, 0) 100%); transition: opacity .6s; will-change: transform; }
@@ -660,3 +657,14 @@ html.tour-3d .tour__drum { display: block; position: absolute; left: 0; top: 0; 
 /* a kialudt neoncső betűi generált tartalomként (díszítés, nem szöveg) */
 .sign--off [data-t]::before { content: attr(data-t); }
 .sign--off b { font-weight: inherit; }
+
+/* fejléc: kis „nyitva” neon a cégtábla mellett, csak nyitvatartás alatt ég (mint a kirakatokban); a Cafe FLOW mindig világít */
+.nav__open { position: relative; align-self: center; margin: 3px auto 0 -12px; padding: 6px 2px; text-decoration: none; font: italic 300 16px/1 var(--head); white-space: nowrap; }
+.nav__open span::before { content: attr(data-t); }
+.nav__open-off { color: rgba(160, 176, 214, .16); }
+.nav__open-on { position: absolute; left: 2px; top: 6px; color: #f5f7fd; opacity: 0; text-shadow: 0 0 1px rgba(255, 255, 255, .8), 0 0 7px rgba(91, 140, 255, .8), 0 0 18px rgba(91, 140, 255, .4); }
+@media (max-width: 1023px) { .nav__open { margin-left: -4px; } }
+@media (max-width: 767px) { .nav__open { font-size: 14px; } }
+@media (max-width: 359px) { .nav__open { font-size: 0; padding: 0; margin-left: 0; } }
+/* lábléc: a felirat betűi külön gyulladnak */
+.sign--on b { font-weight: inherit; display: inline-block; }
