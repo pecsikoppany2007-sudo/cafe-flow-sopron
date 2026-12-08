@@ -10,8 +10,8 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/poiret-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hanken-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/hero-off-1600.webp?v=15" imagesrcset="img/hero-off-1000.webp?v=15 1000w, img/hero-off-1600.webp?v=15 1600w, img/hero-off-2400.webp?v=15 2400w" imagesizes="(max-width: 767px) 210vw, 100vw">
-<link rel="stylesheet" href="css/style.css?v=15">
+<link rel="preload" as="image" href="img/hero-off-1600.webp?v=17" imagesrcset="img/hero-off-1000.webp?v=17 1000w, img/hero-off-1600.webp?v=17 1600w, img/hero-off-2400.webp?v=17 2400w" imagesizes="(max-width: 767px) 210vw, 100vw">
+<link rel="stylesheet" href="css/style.css?v=17">
 <script>
   (function () {
     var c = navigator.connection || {};
@@ -19,7 +19,7 @@
     var d = document.documentElement;
     d.classList.add('js');
     var pt = false; try { pt = sessionStorage.getItem('flow-pt') === '1'; if (pt) { sessionStorage.removeItem('flow-pt'); sessionStorage.setItem('flow-gate', '1'); } } catch (e) {}
-    if (pt) { d.classList.add('no-intro'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { d.classList.add('pt-in'); setTimeout(function () { d.classList.remove('pt-in'); }, 2500); } }
+    if (pt) { d.classList.add('no-intro'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { try { var w = sessionStorage.getItem('flow-ptw'); if (w) d.style.setProperty('--ptw', JSON.stringify(w)); } catch (e) {} d.classList.add('pt-in'); setTimeout(function () { d.classList.remove('pt-in'); }, 2500); } }
     var seen = false; try { seen = !!sessionStorage.getItem('flow-gate'); } catch (e) {}
     if (!d.classList.contains('no-intro') && !seen && !location.hash && !/nogate/.test(location.search) && matchMedia('(min-width: 300px)').matches) d.classList.add('gate-on');
     setTimeout(function () { if (!d.classList.contains('intro-started') && !d.classList.contains('gate-on')) d.classList.add('no-intro'); }, 2600);
@@ -81,9 +81,9 @@
   <section class="hero" id="hero">
     <div class="hero__media" aria-hidden="true">
       <div class="hero__stack">
-        <img class="hero__l hero__off" src="img/hero-off-1600.webp?v=15" srcset="img/hero-off-1000.webp?v=15 1000w, img/hero-off-1600.webp?v=15 1600w, img/hero-off-2400.webp?v=15 2400w" sizes="(max-width: 767px) 210vw, 100vw" alt="" fetchpriority="high" decoding="async">
-        <img class="hero__l hero__sign" src="img/hero-sign-1600.webp?v=15" srcset="img/hero-sign-1000.webp?v=15 1000w, img/hero-sign-1600.webp?v=15 1600w, img/hero-sign-2400.webp?v=15 2400w" sizes="(max-width: 767px) 210vw, 100vw" alt="" decoding="async">
-        <img class="hero__l hero__on" src="img/hero-on-1600.webp?v=15" srcset="img/hero-on-1000.webp?v=15 1000w, img/hero-on-1600.webp?v=15 1600w, img/hero-on-2400.webp?v=15 2400w" sizes="(max-width: 767px) 210vw, 100vw" alt="" decoding="async">
+        <img class="hero__l hero__off" src="img/hero-off-1600.webp?v=17" srcset="img/hero-off-1000.webp?v=17 1000w, img/hero-off-1600.webp?v=17 1600w, img/hero-off-2400.webp?v=17 2400w" sizes="(max-width: 767px) 210vw, 100vw" alt="" fetchpriority="high" decoding="async">
+        <img class="hero__l hero__sign" src="img/hero-sign-1600.webp?v=17" srcset="img/hero-sign-1000.webp?v=17 1000w, img/hero-sign-1600.webp?v=17 1600w, img/hero-sign-2400.webp?v=17 2400w" sizes="(max-width: 767px) 210vw, 100vw" alt="" decoding="async">
+        <img class="hero__l hero__on" src="img/hero-on-1600.webp?v=17" srcset="img/hero-on-1000.webp?v=17 1000w, img/hero-on-1600.webp?v=17 1600w, img/hero-on-2400.webp?v=17 2400w" sizes="(max-width: 767px) 210vw, 100vw" alt="" decoding="async">
       </div>
       <div class="hero__shade"></div>
     </div>
@@ -107,7 +107,7 @@
         <p class="intro__rating rv"><a href="https://www.google.com/maps/search/?api=1&amp;query=Cafe%20Flow%20Sopron&amp;query_place_id=ChIJQe7v2eE9bEcRaV_MksBhbnI" target="_blank" rel="noopener"><strong>4,6</strong> <span data-i18n="intro.rating">a Google-on, több mint ezer értékelés alapján</span></a></p>
       </div>
       <figure class="intro__ph" id="introPh">
-        <img src="img/pult-1400.webp?v=15" srcset="img/pult-800.webp?v=15 800w, img/pult-1400.webp?v=15 1400w, img/pult-2000.webp?v=15 2000w" sizes="(max-width: 1023px) 100vw, 58vw" width="2560" height="1707" alt="A pult a csigalépcsővel és a banánfával" data-i18n-alt="alt.pult" loading="lazy" decoding="async">
+        <img src="img/pult-1400.webp?v=17" srcset="img/pult-800.webp?v=17 800w, img/pult-1400.webp?v=17 1400w, img/pult-2000.webp?v=17 2000w" sizes="(max-width: 1023px) 100vw, 58vw" width="2560" height="1707" alt="A pult a csigalépcsővel és a banánfával" data-i18n-alt="alt.pult" loading="lazy" decoding="async">
       </figure>
     </div>
   </section>
@@ -121,27 +121,27 @@
       </div>
       <div class="tour__spin" id="tourSpin">
         <figure class="tour__item tour__item--w">
-          <div class="tour__ph"><img src="img/terasz-1400.webp?v=15" srcset="img/terasz-800.webp?v=15 800w, img/terasz-1400.webp?v=15 1400w" sizes="(max-width: 1023px) 88vw, 30vw" width="2048" height="1365" alt="A terasz a Várkerületen, a kék cégtábla alatt" data-i18n-alt="alt.terasz" loading="lazy" decoding="async"></div>
+          <div class="tour__ph"><img src="img/terasz-1400.webp?v=17" srcset="img/terasz-800.webp?v=17 800w, img/terasz-1400.webp?v=17 1400w" sizes="(max-width: 1023px) 88vw, 30vw" width="2048" height="1365" alt="A terasz a Várkerületen, a kék cégtábla alatt" data-i18n-alt="alt.terasz" loading="lazy" decoding="async"></div>
           <figcaption data-i18n="tour.c4">Terasz a Várkerületen, kora tavasztól</figcaption>
         </figure>
         <figure class="tour__item tour__item--w">
-          <div class="tour__ph"><img src="img/vitrin-1400.webp?v=15" srcset="img/vitrin-800.webp?v=15 800w, img/vitrin-1400.webp?v=15 1400w" sizes="(max-width: 1023px) 88vw, 30vw" width="2560" height="1707" alt="A pult üvegvitrinje" data-i18n-alt="alt.vitrin" loading="lazy" decoding="async"></div>
+          <div class="tour__ph"><img src="img/vitrin-1400.webp?v=17" srcset="img/vitrin-800.webp?v=17 800w, img/vitrin-1400.webp?v=17 1400w" sizes="(max-width: 1023px) 88vw, 30vw" width="2560" height="1707" alt="A pult üvegvitrinje" data-i18n-alt="alt.vitrin" loading="lazy" decoding="async"></div>
           <figcaption data-i18n="tour.c1">A vitrin a pultnál</figcaption>
         </figure>
         <figure class="tour__item tour__item--w">
-          <div class="tour__ph"><img src="img/falfestes-1400.webp?v=15" srcset="img/falfestes-800.webp?v=15 800w, img/falfestes-1400.webp?v=15 1400w" sizes="(max-width: 1023px) 88vw, 30vw" width="2560" height="1709" alt="A földszint a festett fali paneleknél, kék bársony paddal" data-i18n-alt="alt.falfestes" loading="lazy" decoding="async"></div>
+          <div class="tour__ph"><img src="img/falfestes-1400.webp?v=17" srcset="img/falfestes-800.webp?v=17 800w, img/falfestes-1400.webp?v=17 1400w" sizes="(max-width: 1023px) 88vw, 30vw" width="2560" height="1709" alt="A földszint a festett fali paneleknél, kék bársony paddal" data-i18n-alt="alt.falfestes" loading="lazy" decoding="async"></div>
           <figcaption data-i18n="tour.c2">Kék bársony padok a festett falpanelek előtt</figcaption>
         </figure>
         <figure class="tour__item tour__item--w">
-          <div class="tour__ph"><img src="img/leopard-1400.webp?v=15" srcset="img/leopard-800.webp?v=15 800w, img/leopard-1400.webp?v=15 1400w" sizes="(max-width: 1023px) 88vw, 30vw" width="2560" height="1707" alt="A leopárdszobor és a banánfa a csigalépcső aljánál" data-i18n-alt="alt.leopard" loading="lazy" decoding="async"></div>
+          <div class="tour__ph"><img src="img/leopard-1400.webp?v=17" srcset="img/leopard-800.webp?v=17 800w, img/leopard-1400.webp?v=17 1400w" sizes="(max-width: 1023px) 88vw, 30vw" width="2560" height="1707" alt="A leopárdszobor és a banánfa a csigalépcső aljánál" data-i18n-alt="alt.leopard" loading="lazy" decoding="async"></div>
           <figcaption data-i18n="tour.c5">A csigalépcső alja, a leopárdszoborral</figcaption>
         </figure>
         <figure class="tour__item tour__item--t">
-          <div class="tour__ph"><img src="img/sarok-1400.webp?v=15" srcset="img/sarok-800.webp?v=15 800w, img/sarok-1400.webp?v=15 1400w" sizes="(max-width: 1023px) 64vw, 20vw" width="1707" height="2560" alt="Fotelek egy kerek asztalnál az emeleten" data-i18n-alt="alt.sarok" loading="lazy" decoding="async"></div>
+          <div class="tour__ph"><img src="img/sarok-1400.webp?v=17" srcset="img/sarok-800.webp?v=17 800w, img/sarok-1400.webp?v=17 1400w" sizes="(max-width: 1023px) 64vw, 20vw" width="1707" height="2560" alt="Fotelek egy kerek asztalnál az emeleten" data-i18n-alt="alt.sarok" loading="lazy" decoding="async"></div>
           <figcaption data-i18n="tour.c3">Fotelek az emeleten</figcaption>
         </figure>
         <figure class="tour__item tour__item--t">
-          <div class="tour__ph"><img src="img/emelet2-1400.webp?v=15" srcset="img/emelet2-800.webp?v=15 800w, img/emelet2-1400.webp?v=15 1400w" sizes="(max-width: 1023px) 64vw, 20vw" width="1707" height="2560" alt="Párnázott pad és kerek asztalok az emeleti teremben" data-i18n-alt="alt.emelet2" loading="lazy" decoding="async"></div>
+          <div class="tour__ph"><img src="img/emelet2-1400.webp?v=17" srcset="img/emelet2-800.webp?v=17 800w, img/emelet2-1400.webp?v=17 1400w" sizes="(max-width: 1023px) 64vw, 20vw" width="1707" height="2560" alt="Párnázott pad és kerek asztalok az emeleti teremben" data-i18n-alt="alt.emelet2" loading="lazy" decoding="async"></div>
           <figcaption data-i18n="tour.c6">Az emeleti terem</figcaption>
         </figure>
       </div>
@@ -156,7 +156,7 @@
         <p class="rv" data-i18n="coffee.p1">A kávét a CrackerJack Coffee Roasters pörköli nekünk. Minden klasszikus kávét kérhetsz sötét vagy világos pörkölésből, a világos 40–100 forinttal drágább.</p>
       </div>
       <figure class="coffee__photo ph rv-img">
-        <img src="img/latte-1400.webp?v=15" srcset="img/latte-800.webp?v=15 800w, img/latte-1400.webp?v=15 1400w" sizes="(max-width: 767px) 100vw, 30vw" width="3200" height="4800" alt="Latte art croissant mellett" data-i18n-alt="alt.latte" loading="lazy" decoding="async">
+        <img src="img/latte-1400.webp?v=17" srcset="img/latte-800.webp?v=17 800w, img/latte-1400.webp?v=17 1400w" sizes="(max-width: 767px) 100vw, 30vw" width="3200" height="4800" alt="Latte art croissant mellett" data-i18n-alt="alt.latte" loading="lazy" decoding="async">
       </figure>
       <div class="coffee__card rv">
         <div class="roast" role="radiogroup" aria-label="Pörkölés" data-i18n-aria="coffee.roast">
@@ -210,20 +210,20 @@
   <section class="up" id="emelet">
     <div class="bls" aria-hidden="true">
       <span class="plant plant--l">
-        <span class="bl bl--back bl--1" style="--r:64deg;--w:112px;--x:-6px;--y:10px;--ax:0"><span class="bl__m"><span class="bl__s"><img src="img/lf/banan1.webp?v=15" alt="" width="323" height="900" loading="lazy" decoding="async"></span></span></span>
-        <span class="bl bl--m" style="--r:12deg;--w:150px;--ax:25"><span class="bl__m"><span class="bl__s"><img src="img/lf/banan2.webp?v=15" alt="" width="443" height="900" loading="lazy" decoding="async"></span></span></span>
-        <span class="bl bl--1" style="--r:30deg;--w:128px;--x:8px;--y:-4px;--ax:0"><span class="bl__m"><span class="bl__s"><img src="img/lf/banan1.webp?v=15" alt="" width="323" height="900" loading="lazy" decoding="async"></span></span></span>
+        <span class="bl bl--back bl--1" style="--r:64deg;--w:112px;--x:-6px;--y:10px;--ax:0"><span class="bl__m"><span class="bl__s"><img src="img/lf/banan1.webp?v=17" alt="" width="323" height="900" loading="lazy" decoding="async"></span></span></span>
+        <span class="bl bl--m" style="--r:12deg;--w:150px;--ax:25"><span class="bl__m"><span class="bl__s"><img src="img/lf/banan2.webp?v=17" alt="" width="443" height="900" loading="lazy" decoding="async"></span></span></span>
+        <span class="bl bl--1" style="--r:30deg;--w:128px;--x:8px;--y:-4px;--ax:0"><span class="bl__m"><span class="bl__s"><img src="img/lf/banan1.webp?v=17" alt="" width="323" height="900" loading="lazy" decoding="async"></span></span></span>
       </span>
       <span class="plant plant--r">
-        <span class="bl bl--back bl--1" style="--r:-60deg;--w:118px;--x:4px;--y:8px;--ax:0"><span class="bl__m"><span class="bl__s"><img src="img/lf/banan1.webp?v=15" alt="" width="323" height="900" loading="lazy" decoding="async"></span></span></span>
-        <span class="bl" style="--r:-14deg;--w:166px;--ax:-25"><span class="bl__m"><span class="bl__s"><img src="img/lf/banan2.webp?v=15" alt="" width="443" height="900" loading="lazy" decoding="async"></span></span></span>
-        <span class="bl bl--1" style="--r:-34deg;--w:136px;--x:-10px;--y:-6px;--ax:0"><span class="bl__m"><span class="bl__s"><img src="img/lf/banan1.webp?v=15" alt="" width="323" height="900" loading="lazy" decoding="async"></span></span></span>
-        <span class="bl bl--front bl--1" style="--r:-8deg;--w:150px;--x:-2px;--y:2px;--ax:0"><span class="bl__m"><span class="bl__s"><img src="img/lf/banan1.webp?v=15" alt="" width="323" height="900" loading="lazy" decoding="async"></span></span></span>
+        <span class="bl bl--back bl--1" style="--r:-60deg;--w:118px;--x:4px;--y:8px;--ax:0"><span class="bl__m"><span class="bl__s"><img src="img/lf/banan1.webp?v=17" alt="" width="323" height="900" loading="lazy" decoding="async"></span></span></span>
+        <span class="bl" style="--r:-14deg;--w:166px;--ax:-25"><span class="bl__m"><span class="bl__s"><img src="img/lf/banan2.webp?v=17" alt="" width="443" height="900" loading="lazy" decoding="async"></span></span></span>
+        <span class="bl bl--1" style="--r:-34deg;--w:136px;--x:-10px;--y:-6px;--ax:0"><span class="bl__m"><span class="bl__s"><img src="img/lf/banan1.webp?v=17" alt="" width="323" height="900" loading="lazy" decoding="async"></span></span></span>
+        <span class="bl bl--front bl--1" style="--r:-8deg;--w:150px;--x:-2px;--y:2px;--ax:0"><span class="bl__m"><span class="bl__s"><img src="img/lf/banan1.webp?v=17" alt="" width="323" height="900" loading="lazy" decoding="async"></span></span></span>
       </span>
     </div>
     <div class="up__grid">
       <figure class="up__stair ph rv-img">
-        <img src="img/csiga-1400.webp?v=15" srcset="img/csiga-800.webp?v=15 800w, img/csiga-1400.webp?v=15 1400w, img/csiga-2000.webp?v=15 2000w" sizes="(max-width: 767px) 100vw, 52vw" width="2560" height="1707" alt="A csigalépcső és a leopárdszobor" data-i18n-alt="alt.csiga" loading="lazy" decoding="async">
+        <img src="img/csiga-1400.webp?v=17" srcset="img/csiga-800.webp?v=17 800w, img/csiga-1400.webp?v=17 1400w, img/csiga-2000.webp?v=17 2000w" sizes="(max-width: 767px) 100vw, 52vw" width="2560" height="1707" alt="A csigalépcső és a leopárdszobor" data-i18n-alt="alt.csiga" loading="lazy" decoding="async">
       </figure>
       <div class="up__text">
         <h2 class="lm" data-i18n="up.title">Rendezvény az emeleten</h2>
@@ -232,11 +232,11 @@
         <a class="fl rv" href="/rendezvenyek"><span class="fl__t" data-i18n="up.more">Az emeleti terem</span></a>
       </div>
       <figure class="up__a ph rv-img">
-        <img src="img/emelet-800.webp?v=15" srcset="img/emelet-800.webp?v=15 800w, img/emelet-1400.webp?v=15 1400w" sizes="(max-width: 767px) 100vw, 34vw" width="2560" height="2560" alt="A felső szint világos terme" data-i18n-alt="alt.emelet" loading="lazy" decoding="async">
+        <img src="img/emelet-800.webp?v=17" srcset="img/emelet-800.webp?v=17 800w, img/emelet-1400.webp?v=17 1400w" sizes="(max-width: 767px) 100vw, 34vw" width="2560" height="2560" alt="A felső szint világos terme" data-i18n-alt="alt.emelet" loading="lazy" decoding="async">
         <figcaption data-i18n="cap.emelet">A felső szint</figcaption>
       </figure>
       <figure class="up__b ph rv-img">
-        <img src="img/kulonterem-800.webp?v=15" srcset="img/kulonterem-800.webp?v=15 800w, img/kulonterem-1400.webp?v=15 1400w" sizes="(max-width: 767px) 100vw, 40vw" width="2560" height="1709" alt="A különterem tapétás fala és tölgy komódja" data-i18n-alt="alt.kulonterem" loading="lazy" decoding="async">
+        <img src="img/kulonterem-800.webp?v=17" srcset="img/kulonterem-800.webp?v=17 800w, img/kulonterem-1400.webp?v=17 1400w" sizes="(max-width: 767px) 100vw, 40vw" width="2560" height="1709" alt="A különterem tapétás fala és tölgy komódja" data-i18n-alt="alt.kulonterem" loading="lazy" decoding="async">
         <figcaption data-i18n="cap.kulonterem">A különterem</figcaption>
       </figure>
     </div>
@@ -245,7 +245,7 @@
   <section class="house" id="haz" data-cur="light">
     <div class="house__grid">
       <figure class="house__packs ph rv-img">
-        <img src="img/csomagok-800.webp?v=15" srcset="img/csomagok-800.webp?v=15 800w, img/csomagok-1400.webp?v=15 1400w" sizes="(max-width: 767px) 100vw, 40vw" width="2560" height="1707" alt="Cafe Flow kávé- és teacsomagok" data-i18n-alt="alt.csomagok" loading="lazy" decoding="async">
+        <img src="img/csomagok-800.webp?v=17" srcset="img/csomagok-800.webp?v=17 800w, img/csomagok-1400.webp?v=17 1400w" sizes="(max-width: 767px) 100vw, 40vw" width="2560" height="1707" alt="Cafe Flow kávé- és teacsomagok" data-i18n-alt="alt.csomagok" loading="lazy" decoding="async">
       </figure>
       <div class="house__s">
         <h2 class="lm" data-i18n="house.shop">Kávé és tea haza</h2>
@@ -315,9 +315,9 @@
   <p class="foot__small"><span data-i18n="foot.company">Üzemeltető: Cafe World Kft.</span> · <span data-i18n="foot.photos">Fotók: Cafe Flow (cafeflow.hu)</span><br><span data-i18n="foot.demo">Bemutató oldal, nem a Cafe Flow hivatalos weboldala.</span></p>
 </footer>
 
-<script src="js/gsap.min.js?v=15" defer></script>
-<script src="js/ScrollTrigger.min.js?v=15" defer></script>
-<script src="js/lenis.min.js?v=15" defer></script>
-<script src="js/main.js?v=15" defer></script>
+<script src="js/gsap.min.js?v=17" defer></script>
+<script src="js/ScrollTrigger.min.js?v=17" defer></script>
+<script src="js/lenis.min.js?v=17" defer></script>
+<script src="js/main.js?v=17" defer></script>
 </body>
 </html>
