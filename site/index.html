@@ -242,23 +242,15 @@
     <div class="rev__in">
       <h2 class="lm" data-i18n="rev.title">Ezt írták rólunk</h2>
       <p class="rev__score rv"><a href="https://www.google.com/maps/search/?api=1&amp;query=Cafe%20Flow%20Sopron&amp;query_place_id=ChIJQe7v2eE9bEcRaV_MksBhbnI" target="_blank" rel="noopener"><strong>4,6</strong> <span class="rev__star" aria-hidden="true">★</span> <span data-i18n="rev.score">a Google-on, több mint ezer értékelés</span></a></p>
-      <div class="rev__list">
-        <figure class="rq rv">
-          <span class="rq__stars" role="img" aria-label="5/5"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span>
-          <blockquote data-i18n="rev.q1">Hangulatos, modern hely, kellemes háttérzenével, klassz reggelikkel, jó kávéval, kedves személyzettel. Szuper kezdés itt indítani a napot!</blockquote>
-          <figcaption>Bea <span class="rq__src" data-i18n="rev.src">Google-vélemény</span></figcaption>
-        </figure>
-        <figure class="rq rv">
-          <span class="rq__stars" role="img" aria-label="5/5"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span>
-          <blockquote data-i18n="rev.q2">Kedvenc soproni kávézóm, hatalmas kínálattal, kedves és szakmailag felkészült személyzettel, jó helyen jó hangulattal.</blockquote>
-          <figcaption>Álmos <span class="rq__src" data-i18n="rev.src">Google-vélemény</span></figcaption>
-        </figure>
-        <figure class="rq rv">
-          <span class="rq__stars" role="img" aria-label="5/5"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span>
-          <blockquote data-i18n="rev.q3">Kedves kiszolgálás, szuper választék! Városnézés közben ugrottunk be, másnap visszatértünk még egyszer, olyannyira jó!</blockquote>
-          <figcaption>Ákos <span class="rq__src" data-i18n="rev.src">Google-vélemény</span></figcaption>
-        </figure>
-      </div>
+      <figure class="rq rv" id="rq">
+        <div class="rq__stack" aria-live="polite">
+          <blockquote class="rq__q" data-i18n="rev.q1">Hangulatos, modern hely, kellemes háttérzenével, klassz reggelikkel, jó kávéval, kedves személyzettel. Szuper kezdés itt indítani a napot!</blockquote>
+          <blockquote class="rq__q is-off" data-i18n="rev.q2" aria-hidden="true">Kedvenc soproni kávézóm, hatalmas kínálattal, kedves és szakmailag felkészült személyzettel, jó helyen jó hangulattal.</blockquote>
+          <blockquote class="rq__q is-off" data-i18n="rev.q3" aria-hidden="true">Kedves kiszolgálás, szuper választék! Városnézés közben ugrottunk be, másnap visszatértünk még egyszer, olyannyira jó!</blockquote>
+        </div>
+        <figcaption data-i18n="rev.src">Google-vélemény</figcaption>
+      </figure>
+      <button type="button" class="rq__next fl fl--c rv" id="rqNext"><span class="fl__t" data-i18n="rev.next">Következő vélemény</span></button>
       <p class="rev__note" data-i18n="rev.note">Magyarul írt vélemények, fordításban.</p>
       <div class="rev__ask rv">
         <p data-i18n="rev.ask">Jártál nálunk? Írd meg, milyen volt.</p>

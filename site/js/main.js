@@ -33,7 +33,7 @@
       'rev.q1': 'Gemütlicher, moderner Ort mit angenehmer Hintergrundmusik, tollem Frühstück, gutem Kaffee und freundlichem Personal. Ein super Start in den Tag!',
       'rev.q2': 'Mein Lieblingscafé in Sopron: riesige Auswahl, freundliches und fachlich gut geschultes Personal, gute Lage, gute Stimmung.',
       'rev.q3': 'Freundlicher Service, super Auswahl! Wir sind beim Stadtbummel vorbeigekommen und am nächsten Tag gleich noch einmal, so gut war es!',
-      'rev.note': 'Auf Ungarisch geschrieben, hier übersetzt.', 'rev.ask': 'Warst du bei uns? Schreib uns, wie es war.', 'rev.write': 'Bewertung schreiben', 'idx.rev': 'Bewertungen',
+      'rev.note': 'Auf Ungarisch geschrieben, hier übersetzt.', 'rev.ask': 'Warst du bei uns? Schreib uns, wie es war.', 'rev.write': 'Bewertung schreiben', 'rev.next': 'Nächste Bewertung', 'idx.rev': 'Bewertungen',
       'skip': 'Zum Inhalt',
       'nav.menu': 'Speisekarte', 'nav.coffee': 'Kaffee', 'nav.upstairs': 'Obergeschoss', 'nav.hours': 'Öffnungszeiten', 'nav.open': 'Menü',
       'hero.title': 'Café an der Grabenrunde in Sopron', 'hero.addr': 'Várkerület 53.', 'hero.menu': 'Speisekarte', 'hero.route': 'Route planen',
@@ -76,7 +76,7 @@
     },
     en: {
       'gate.go': 'Come in', 'hero.hint': 'Move your mouse across the misty glass', 'hero.hintT': 'Run your finger across the misty glass',
-      'rev.title': 'What our guests say', 'rev.score': 'on Google, over 1,000 reviews', 'rev.src': 'Google review',
+      'rev.title': 'What our guests say', 'rev.score': 'on Google, over 1,000 reviews', 'rev.src': 'Google review', 'rev.next': 'Next review',
       'rev.q1': 'A cosy, modern place with pleasant background music, great breakfasts, good coffee and friendly staff. A great way to start the day!',
       'rev.q2': 'My favourite café in Sopron: a huge selection, kind and well-trained staff, a good spot with a good atmosphere.',
       'rev.q3': 'Friendly service, great selection! We popped in while sightseeing and came back again the next day, it was that good!',
@@ -332,6 +332,7 @@
     $$('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
     $$('[data-i18n-ph]').forEach(function (el) { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
     if (window.__search) window.__search();
+    if (window.__revSplit) window.__revSplit();
     $$('[data-mail-subject]').forEach(function (el) { el.href = 'mailto:cafeflowsopron@gmail.com?subject=' + encodeURIComponent(t(el.getAttribute('data-mail-subject'))); });
     $$('.nav__lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false'); });
     document.title = t('meta.title');
@@ -1191,12 +1192,6 @@
           .to(ps, { opacity: 1, y: 0, duration: 1.3, ease: 'expo.out', stagger: .12 }, 2.0);
       } });
     })();
-    $$('.rq__stars').forEach(function (el, k) {
-      var s = $$('i', el); gsap.set(s, { opacity: .18 });
-      ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: function () {
-        gsap.to(s, { opacity: 1, duration: .5, ease: 'power2.out', stagger: .09, delay: .25 + (k % 3) * .12 });
-      } });
-    });
     neons.slice(1).forEach(function (n) {
       if (n === footNeon) return;
       ScrollTrigger.create({ trigger: n.svg, start: 'top 84%', once: true, onEnter: function () { n.play(2.4); } });
@@ -1270,6 +1265,53 @@
   ScrollTrigger.addEventListener('refreshInit', tourLayout);
   ScrollTrigger.create({ trigger: tour, start: 'top top', end: 'bottom bottom', scrub: lenis ? true : .45, onUpdate: function (s) { tourDraw(s.progress); } });
   window.__tourDraw = tourDraw;
+
+  /* ------------------------------------------------------------------ vélemények: „Következő vélemény”; a régi idézet betűi gőzként felszállnak, az új leülepszik */
+  (function () {
+    var qs = $$('.rq__q'), btn = $('#rqNext'), cur = 0, busy = false;
+    if (!btn || qs.length < 2) return;
+    var QM = { hu: ['„', '”'], de: ['„', '“'], en: ['“', '”'] };
+    function split(q) {
+      if (q.__lang === lang && q.__txt === q.textContent) return;
+      var raw = q.textContent.trim().replace(/^[„“"]|[”“"]$/g, ''), m = QM[lang] || QM.hu;
+      var words = (m[0] + raw + m[1]).split(/ +/);
+      q.innerHTML = words.map(function (w) { return '<span class="sw">' + Array.from(w).map(function (c) { return '<span class="sl">' + esc(c) + '</span>'; }).join('') + '</span>'; }).join(' ');
+      q.__txt = q.textContent; q.__lang = lang;
+    }
+    window.__revSplit = function () { qs.forEach(split); };
+    window.__revSplit();
+    btn.addEventListener('click', function () {
+      if (busy) return;
+      var a = qs[cur], b = qs[(cur + 1) % qs.length];
+      cur = (cur + 1) % qs.length;
+      if (reduced) { a.classList.add('is-off'); a.setAttribute('aria-hidden', 'true'); b.classList.remove('is-off'); b.removeAttribute('aria-hidden'); return; }
+      busy = true;
+      var la = $$('.sl', a), lb = $$('.sl', b);
+      var tl = gsap.timeline({ onComplete: function () { busy = false; gsap.set(la.concat(lb), { clearProps: 'all' }); } });
+      var n = la.length;
+      tl.to(la, { duration: 1.3, ease: 'sine.out',
+        y: function () { return -34 - Math.random() * 34; },
+        x: function () { return (Math.random() - .5) * 10; },
+        rotation: function () { return (Math.random() - .5) * 8; },
+        scale: 1.12,
+        delay: function (i) { return i / n * .45 + Math.random() * .15; } }, 0)
+        .to(la, { opacity: 0, duration: .95, ease: 'power1.in', delay: function (i) { return i / n * .45 + Math.random() * .15; } }, 0)
+        .add(function () { a.classList.add('is-off'); a.setAttribute('aria-hidden', 'true'); b.classList.remove('is-off'); b.removeAttribute('aria-hidden'); }, 1.15)
+        .fromTo(lb, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .9, ease: 'power2.out', stagger: { each: .006 } }, 1.15);
+    });
+  })();
+
+  /* ------------------------------------------------------------------ lábléc: rejtett kapcsoló, a neonfelirat kattintásra kialszik, majd újra felgyullad */
+  (function () {
+    var sign = $('.foot__sign'), on = $('.sign--on'), busy = false;
+    if (!sign || !on || reduced) return;
+    sign.addEventListener('click', function () {
+      if (busy) return; busy = true;
+      gsap.timeline({ onComplete: function () { busy = false; } })
+        .to(on, { keyframes: [{ opacity: .35, duration: .05 }, { opacity: .9, duration: .06 }, { opacity: .12, duration: .07 }, { opacity: 0, duration: .2 }] })
+        .to(on, { keyframes: [{ opacity: .7, duration: .05 }, { opacity: .08, duration: .09 }, { opacity: .95, duration: .04 }, { opacity: .25, duration: .12 }, { opacity: 1, duration: .06 }, { opacity: .6, duration: .05, delay: .25 }, { opacity: 1, duration: .08 }] }, '+=1.2');
+    });
+  })();
 
   /* ------------------------------------------------------------------ kurzor: kis pont, linkek fölött vékony kör, fotón nagyobb pont (csak egérrel) */
   if (canHover) {
