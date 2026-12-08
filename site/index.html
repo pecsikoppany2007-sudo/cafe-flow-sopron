@@ -74,6 +74,7 @@
 </header>
 
 <main id="top">
+<div class="grid-lines" aria-hidden="true"><div><i style="left:0"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i></div></div>
   <section class="hero" id="hero">
     <div class="hero__media" aria-hidden="true">
       <div class="hero__stack">
@@ -102,36 +103,43 @@
         <p class="rv" data-i18n="intro.p2">A földszinten a pult mellett kék bársony padok állnak a festett falpanelek előtt. Az aranyszínű csigalépcső az emeletre visz, ott rendezvényeket is tartunk.</p>
         <p class="intro__rating rv"><a href="https://www.google.com/maps/search/?api=1&amp;query=Cafe%20Flow%20Sopron&amp;query_place_id=ChIJQe7v2eE9bEcRaV_MksBhbnI" target="_blank" rel="noopener"><strong>4,6</strong> <span data-i18n="intro.rating">a Google-on, több mint ezer értékelés alapján</span></a></p>
       </div>
-      <figure class="win" id="win">
-        <div class="win__glass"><img src="img/pult-1400.webp?v=12" srcset="img/pult-800.webp?v=12 800w, img/pult-1400.webp?v=12 1400w, img/pult-2000.webp?v=12 2000w" sizes="(max-width: 767px) 100vw, 58vw" width="2560" height="1707" alt="A pult a csigalépcsővel és a banánfával" data-i18n-alt="alt.pult" loading="lazy" decoding="async"></div>
-        <span class="win__pane" style="--p:0"></span><span class="win__pane" style="--p:1"></span><span class="win__pane" style="--p:2"></span>
-        <span class="win__sheen" aria-hidden="true"></span>
+      <figure class="intro__ph" id="introPh">
+        <img src="img/pult-1400.webp?v=12" srcset="img/pult-800.webp?v=12 800w, img/pult-1400.webp?v=12 1400w, img/pult-2000.webp?v=12 2000w" sizes="(max-width: 1023px) 100vw, 58vw" width="2560" height="1707" alt="A pult a csigalépcsővel és a banánfával" data-i18n-alt="alt.pult" loading="lazy" decoding="async">
       </figure>
     </div>
   </section>
 
   <section class="tour" id="korbe">
     <div class="tour__stage">
-      <div class="tour__track" id="tourTrack">
-        <div class="tour__intro">
-          <h2 class="lm" data-i18n="tour.title">Körbenézés</h2>
-          <p class="rv" data-i18n="tour.p">Pár kép a kávézóról, a pulttól a teraszig.</p>
-        </div>
+      <div class="tour__head">
+        <h2 class="lm" data-i18n="tour.title">Körbenézés</h2>
+        <p class="rv" data-i18n="tour.p">A teraszról indulunk, és a csigalépcsőn megyünk fel az emeletre.</p>
+        <p class="tour__now" id="tourNow" aria-hidden="true"></p>
+      </div>
+      <div class="tour__spin" id="tourSpin">
         <figure class="tour__item tour__item--w">
-          <div class="tour__ph"><img src="img/vitrin-1400.webp?v=12" srcset="img/vitrin-800.webp?v=12 800w, img/vitrin-1400.webp?v=12 1400w, img/vitrin-2000.webp?v=12 2000w" sizes="(max-width: 1023px) 86vw, 100vh" width="2560" height="1707" alt="A pult üvegvitrinje" data-i18n-alt="alt.vitrin" loading="lazy" decoding="async"></div>
-          <figcaption><span class="tour__n">01</span><span data-i18n="tour.c1">A vitrin a pultnál</span></figcaption>
+          <div class="tour__ph"><img src="img/terasz-1400.webp?v=13" srcset="img/terasz-800.webp?v=13 800w, img/terasz-1400.webp?v=13 1400w" sizes="(max-width: 1023px) 88vw, 30vw" width="2048" height="1365" alt="A terasz a Várkerületen, a kék cégtábla alatt" data-i18n-alt="alt.terasz" loading="lazy" decoding="async"></div>
+          <figcaption data-i18n="tour.c4">Terasz a Várkerületen, kora tavasztól</figcaption>
         </figure>
         <figure class="tour__item tour__item--w">
-          <div class="tour__ph"><img src="img/falfestes-1400.webp?v=12" srcset="img/falfestes-800.webp?v=12 800w, img/falfestes-1400.webp?v=12 1400w, img/falfestes-2000.webp?v=12 2000w" sizes="(max-width: 1023px) 86vw, 100vh" width="2560" height="1709" alt="A földszint a festett fali paneleknél, kék bársony paddal" data-i18n-alt="alt.falfestes" loading="lazy" decoding="async"></div>
-          <figcaption><span class="tour__n">02</span><span data-i18n="tour.c2">Kék bársony padok a festett falpanelek előtt</span></figcaption>
+          <div class="tour__ph"><img src="img/vitrin-1400.webp?v=13" srcset="img/vitrin-800.webp?v=13 800w, img/vitrin-1400.webp?v=13 1400w" sizes="(max-width: 1023px) 88vw, 30vw" width="2560" height="1707" alt="A pult üvegvitrinje" data-i18n-alt="alt.vitrin" loading="lazy" decoding="async"></div>
+          <figcaption data-i18n="tour.c1">A vitrin a pultnál</figcaption>
+        </figure>
+        <figure class="tour__item tour__item--w">
+          <div class="tour__ph"><img src="img/falfestes-1400.webp?v=13" srcset="img/falfestes-800.webp?v=13 800w, img/falfestes-1400.webp?v=13 1400w" sizes="(max-width: 1023px) 88vw, 30vw" width="2560" height="1709" alt="A földszint a festett fali paneleknél, kék bársony paddal" data-i18n-alt="alt.falfestes" loading="lazy" decoding="async"></div>
+          <figcaption data-i18n="tour.c2">Kék bársony padok a festett falpanelek előtt</figcaption>
+        </figure>
+        <figure class="tour__item tour__item--w">
+          <div class="tour__ph"><img src="img/leopard-1400.webp?v=13" srcset="img/leopard-800.webp?v=13 800w, img/leopard-1400.webp?v=13 1400w" sizes="(max-width: 1023px) 88vw, 30vw" width="2560" height="1707" alt="A leopárdszobor és a banánfa a csigalépcső aljánál" data-i18n-alt="alt.leopard" loading="lazy" decoding="async"></div>
+          <figcaption data-i18n="tour.c5">A csigalépcső alja, a leopárdszoborral</figcaption>
         </figure>
         <figure class="tour__item tour__item--t">
-          <div class="tour__ph"><img src="img/sarok-800.webp?v=12" srcset="img/sarok-800.webp?v=12 800w, img/sarok-1400.webp?v=12 1400w" sizes="(max-width: 1023px) 60vw, 46vh" width="1707" height="2560" alt="Fotelek egy kerek asztalnál az emeleten" data-i18n-alt="alt.sarok" loading="lazy" decoding="async"></div>
-          <figcaption><span class="tour__n">03</span><span data-i18n="tour.c3">Az emeleten</span></figcaption>
+          <div class="tour__ph"><img src="img/sarok-1400.webp?v=13" srcset="img/sarok-800.webp?v=13 800w, img/sarok-1400.webp?v=13 1400w" sizes="(max-width: 1023px) 64vw, 20vw" width="1707" height="2560" alt="Fotelek egy kerek asztalnál az emeleten" data-i18n-alt="alt.sarok" loading="lazy" decoding="async"></div>
+          <figcaption data-i18n="tour.c3">Fotelek az emeleten</figcaption>
         </figure>
-        <figure class="tour__item tour__item--w">
-          <div class="tour__ph"><img src="img/terasz-1400.webp?v=12" srcset="img/terasz-800.webp?v=12 800w, img/terasz-1400.webp?v=12 1400w, img/terasz-2000.webp?v=12 2000w" sizes="(max-width: 1023px) 86vw, 100vh" width="2048" height="1365" alt="A terasz a Várkerületen, a kék cégtábla alatt" data-i18n-alt="alt.terasz" loading="lazy" decoding="async"></div>
-          <figcaption><span class="tour__n">04</span><span data-i18n="tour.c4">Terasz a Várkerületen, kora tavasztól</span></figcaption>
+        <figure class="tour__item tour__item--t">
+          <div class="tour__ph"><img src="img/emelet2-1400.webp?v=13" srcset="img/emelet2-800.webp?v=13 800w, img/emelet2-1400.webp?v=13 1400w" sizes="(max-width: 1023px) 64vw, 20vw" width="1707" height="2560" alt="Párnázott pad és kerek asztalok az emeleti teremben" data-i18n-alt="alt.emelet2" loading="lazy" decoding="async"></div>
+          <figcaption data-i18n="tour.c6">Az emeleti terem</figcaption>
         </figure>
       </div>
     </div>
@@ -177,6 +185,13 @@
         <h2 class="lm" data-i18n="menu.title">Étlap</h2>
         <p class="rv small" data-i18n="menu.note">Árak forintban, a 2026. januári menülapunk szerint. Wolton és foodorán a saját áraik érvényesek.</p>
       </div>
+      <div class="msearch" role="search">
+        <label class="sr" for="mq" data-i18n="srch.label">Keresés az itallapon és az étlapon</label>
+        <input id="mq" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Keresés, például vanília, tojás, matcha" data-i18n-ph="srch.ph">
+        <button type="button" class="msearch__x" id="mqx" hidden data-i18n="srch.clear">Törlés</button>
+      </div>
+      <p class="msearch__n" id="mqn" aria-live="polite"></p>
+      <div class="msearch__out" id="mqo" hidden></div>
       <div class="tabs" role="tablist" id="tabs" aria-label="Étlap"></div>
       <div class="menu__body">
         <div class="menu__list" id="menuPanel" role="tabpanel" tabindex="0"></div>

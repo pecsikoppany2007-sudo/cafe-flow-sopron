@@ -289,26 +289,6 @@ html.lenis, html.lenis body { height: auto; }
 /* gombok: a betűk felgördülnek */
 
 /* körbenézés: asztali gépen vízszintes sáv, érintőn húzható sor */
-.tour { position: relative; background: var(--night); --cur: var(--night); }
-.tour__track { position: relative; display: flex; align-items: flex-start; gap: 14px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-left: var(--gut); padding: 26px var(--gut) 116px; scrollbar-width: none; overscroll-behavior-x: contain; }
-.tour__track::-webkit-scrollbar { display: none; }
-.tour__intro { padding: clamp(90px, 14vw, 130px) var(--gut) 0; max-width: 40rem; }
-.tour__track > .tour__intro { flex: 0 0 auto; padding: 0 10px 0 0; }
-.tour__intro p { font-size: 18px; }
-.tour__item { flex: none; margin: 0; scroll-snap-align: start; }
-.tour__ph { overflow: hidden; height: min(58vw, 440px); background: var(--navy); }
-.tour__item--w .tour__ph { aspect-ratio: 3 / 2; max-width: calc(100vw - 2 * var(--gut) - 30px); }
-.tour__item--t .tour__ph { aspect-ratio: 2 / 3; }
-.tour__ph img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
-.tour__item figcaption { display: flex; gap: 12px; align-items: baseline; margin-top: 14px; font-size: 15px; max-width: 34ch; }
-.tour__item, .tour__intro { position: relative; z-index: 1; }
-html.tour-h .tour { height: var(--tour-h, 300vh); }
-html.tour-h .tour__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-html.tour-h .tour__track { overflow: visible; height: 100vh; align-items: center; gap: 7vw; padding: 0 12vw 0 var(--gut); scroll-snap-type: none; width: max-content; will-change: transform; }
-html.tour-h .tour__intro { flex-basis: min(30rem, 34vw); padding-bottom: 6vh; }
-html.tour-h .tour__ph { height: 58vh; }
-html.tour-h .tour__item--t { margin-top: -14vh; }
-html.tour-h .tour__ph img { transform: scale(1.16); }
 
 /* ízesített kávék futószalagja */
 
@@ -335,7 +315,6 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 @media (max-width: 767px) {
   .foot__grid { grid-template-columns: 1fr; }
   .foot__sign { font-size: 9.6vw; letter-spacing: .14em; }
-  .tour__ph { height: 62vw; }
 }
 @media (prefers-reduced-motion: reduce) {
 }
@@ -412,7 +391,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 html.hero-3d .hero__gl { opacity: 1; }
 html.can-3d .hero__l { transform: scale(1.05); }
 /* a rács hajszálvonalai a fotók mögött futnak, nem vágnak át rajtuk */
-@media (min-width: 1024px) { .ph, .tour__ph, .hours__wide, .coffee__photo { position: relative; z-index: 26; } }
+@media (min-width: 1024px) { .ph, .tour__ph, .intro__ph, .hours__wide, .coffee__photo { position: relative; z-index: 26; } }
 
 /* v5: egérlámpa a sötét részeken (világos szakaszon kialszik) */
 .lamp { position: fixed; left: 0; top: 0; z-index: 30; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%; pointer-events: none; opacity: 0; background: radial-gradient(closest-side, rgba(110, 150, 255, .13), rgba(91, 140, 255, .055) 45%, rgba(91, 140, 255, 0) 100%); transition: opacity .6s; will-change: transform; }
@@ -572,7 +551,7 @@ h3 { font-size: clamp(1.35rem, 1.9vw, 1.65rem); }
 [data-cur="light"] .haze { --haze: rgba(241, 236, 226, .86); }
 .haze::after { content: ''; position: absolute; inset: 0 0 0 38%; background: radial-gradient(60% 50% at 30% 60%, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0)); }
 
-/* bemutatkozás: a kirakat ablaka közelről, három üvegtábla a pultra */
+/* bemutatkozás: előbb a pult fotója jön egyedül, aztán félrehúzódik, és mellette megjelenik a szöveg */
 .intro { padding: clamp(90px, 12vw, 160px) var(--gut); }
 .intro__grid { align-items: center; row-gap: 48px; }
 .intro__text { grid-column: 1 / 6; display: block; }
@@ -581,20 +560,65 @@ h3 { font-size: clamp(1.35rem, 1.9vw, 1.65rem); }
 .intro__text > p:first-of-type { margin-top: 0; }
 .intro__rating { margin-top: 1.8em; }
 .intro__rating strong { font-size: 2.5rem; }
-.win { --fr: clamp(8px, .85vw, 12px); grid-column: 6 / 13; position: relative; margin: 0; aspect-ratio: 5 / 4; background: var(--ink); border: var(--fr) solid var(--ink); overflow: hidden; box-shadow: 0 30px 60px -30px rgba(23, 32, 56, .55); }
-.win__glass { position: absolute; inset: 0; overflow: hidden; }
-.win__glass img { position: absolute; top: 0; left: -6%; width: 112%; max-width: none; height: 100%; object-fit: cover; object-position: 38% 55%; }
-.win__pane { position: absolute; top: 0; bottom: 0; left: calc(var(--p) * 33.333%); width: 33.334%; overflow: hidden; box-shadow: inset 0 18px 26px -18px rgba(0, 0, 0, .5), inset 0 -1px 0 rgba(255, 255, 255, .06); }
-.win__pane + .win__pane { border-left: var(--fr) solid var(--ink); }
-.win__sheen { position: absolute; top: -10%; bottom: -10%; left: 0; width: 46%; z-index: 3; pointer-events: none; background: linear-gradient(104deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .075) 48%, rgba(255, 255, 255, .02) 56%, rgba(255, 255, 255, 0) 64%); transform: translateX(-30%); }
-.win .haze { --haze: rgba(214, 222, 238, .82); }
+.intro__ph { grid-column: 6 / 13; position: relative; margin: 0; aspect-ratio: 5 / 4; overflow: hidden; background: #e4ddcf; }
+.intro__ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 38% 55%; }
 @media (max-width: 1023px) {
   .intro__text { grid-column: 1 / 13; }
-  .win { grid-column: 1 / 13; }
+  .intro__ph { grid-column: 1 / 13; }
 }
 @media (max-width: 767px) {
-  .win { aspect-ratio: 4 / 5; }
-  .win__pane { width: 50%; left: calc(var(--p) * 50%); }
-  .win__pane[style*="--p:2"] { display: none; }
-  .win__glass img { object-position: 30% 55%; }
+  .intro__ph { aspect-ratio: 4 / 5; }
+  .intro__ph img { object-position: 30% 55%; }
 }
+/* halvány háttérrács (kopi kérte, hogy maradjon) */
+.grid-lines { position: fixed; inset: 0; z-index: 25; pointer-events: none; display: none; }
+.grid-lines > div { position: absolute; top: 0; bottom: 0; left: max(var(--gut), calc(50% - 660px)); right: max(var(--gut), calc(50% - 660px)); }
+.grid-lines i { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(150, 162, 196, .075); }
+@media (min-width: 1024px) { .grid-lines { display: block; } }
+
+/* körbenézés: telefonon egymás alatti képek; egérrel a képek egy függőleges tengely körül csavarodnak felfelé, mint a pult melletti csigalépcső */
+.tour { position: relative; background: var(--night); --cur: var(--night); padding: clamp(90px, 12vw, 150px) var(--gut); }
+.tour__stage { max-width: var(--max); margin: 0 auto; }
+.tour__head { max-width: 34rem; margin-bottom: clamp(40px, 6vw, 70px); }
+.tour__head h2 { margin: 0 0 .5em; }
+.tour__head p { font-size: 18px; }
+.tour__now { display: none; }
+.tour__spin { display: grid; gap: clamp(40px, 7vw, 72px); }
+.tour__item { margin: 0; width: 88%; }
+.tour__item--t { width: 62%; }
+.tour__item:nth-child(even) { justify-self: end; }
+.tour__ph { position: relative; overflow: hidden; background: var(--navy); }
+.tour__ph img { display: block; width: 100%; height: auto; }
+.tour__item figcaption { margin-top: 12px; font-size: 15px; color: rgba(236, 229, 214, .74); }
+html.tour-3d .tour { height: var(--tour-h, 560vh); padding: 0; }
+html.tour-3d .tour__stage { position: sticky; z-index: 26; top: 0; height: 100vh; max-width: none; overflow: hidden; perspective: 1700px; perspective-origin: 63% 50%; }
+html.tour-3d .tour__head { position: absolute; z-index: 2; left: max(var(--gut), calc(50% - 660px)); top: 50%; transform: translateY(-50%); width: min(24rem, 28vw); margin: 0; }
+html.tour-3d .tour__now { display: block; min-height: 2.8em; margin: 30px 0 0; padding-top: 22px; border-top: 1px solid rgba(201, 163, 90, .35); font: 300 1.45rem/1.3 var(--head); color: var(--cream); }
+html.tour-3d .tour__spin { position: absolute; left: 63%; top: 50%; width: 0; height: 0; display: block; transform-style: preserve-3d; will-change: transform; }
+html.tour-3d .tour__item { --tw: min(33vw, 68vh); position: absolute; left: 0; top: 0; width: var(--tw); margin: calc(var(--tw) / -3) 0 0 calc(var(--tw) / -2); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+html.tour-3d .tour__item--t { --tw: min(21vw, 45vh); margin-top: calc(var(--tw) * -.75); }
+html.tour-3d .tour__ph::after { content: ''; position: absolute; inset: 0; background: var(--night); opacity: var(--dim, 0); pointer-events: none; }
+html.tour-3d .tour__item figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+
+/* kereső az itallapon és az étlapon */
+.msearch { display: flex; align-items: baseline; gap: 18px; max-width: 34rem; margin: 0 0 14px; border-bottom: 1px solid rgba(23, 32, 56, .3); transition: border-color .3s; }
+.msearch:focus-within { border-color: var(--brass); box-shadow: 0 1px 0 var(--brass); }
+.msearch input { flex: 1; min-width: 0; -webkit-appearance: none; appearance: none; border: 0; border-radius: 0; background: transparent; font: 300 1.3rem/1.3 var(--head); color: var(--ink); padding: 12px 0 10px; outline: none; }
+.msearch input::placeholder { color: rgba(23, 32, 56, .46); }
+.msearch input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+.msearch__x { background: none; border: 0; padding: 0; min-height: 44px; font: 400 14px/1 var(--body); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.msearch__n { min-height: 1.4em; margin: 0 0 22px; font-size: 14px; color: rgba(23, 32, 56, .62); }
+.menu__inner.is-searching .tabs, .menu__inner.is-searching .menu__body { display: none; }
+.msearch__out { max-width: 46rem; }
+.msearch__out .mgroup + .mgroup { margin-top: 34px; }
+.msearch__out .mgroup h3 { margin-bottom: 6px; }
+.hit { display: flex; align-items: baseline; gap: 12px; width: 100%; padding: 9px 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.msearch__out .mlist li { padding: 0; }
+.hit .nm { flex: 1; }
+.hit .pr { color: var(--ink); text-align: right; }
+@media (min-width: 768px) { .hit .pr { white-space: nowrap; } }
+.hit:hover .nm { text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 4px; }
+.hit mark { background: rgba(201, 163, 90, .3); color: inherit; padding: 0 .04em; }
+.is-flash { animation: hitFlash 2.2s ease-out; }
+@keyframes hitFlash { 0%, 25% { background: rgba(201, 163, 90, .3); } 100% { background: rgba(201, 163, 90, 0); } }
+@media (max-width: 767px) { .msearch input { font-size: 1.15rem; } .hit .pr { font-size: 14px; } }
