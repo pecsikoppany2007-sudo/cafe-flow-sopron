@@ -1221,23 +1221,55 @@
     }
   }
 
-  /* ------------------------------------------------------------------ körbenézés: egérrel csigalépcső (a képek egy függőleges tengely körül csavarodnak felfelé), máshol egymás alatti képek */
+  /* ------------------------------------------------------------------ körbenézés: egérrel csigalépcső. A képek egy henger palástjára hajlanak (függőleges csíkokból), egyforma réssel,
+     és minden kép egy pillanatra megáll szemből, mielőtt a következő lépcsőfokra fordulunk. Máshol egymás alatti képek. */
   var tour = $('#korbe'), spin = $('#tourSpin'), tourNow = $('#tourNow');
-  var tItems = $$('.tour__item', spin), tPh = tItems.map(function (it) { return $('.tour__ph', it); });
-  var T3 = { on: false, R: 0, step: 0, A: 56, p: -1, cur: -1 };
+  var tItems = $$('.tour__item', spin);
+  var T3 = { on: false, p: -1, cur: -1, R: 0, sl: [], th: [], ys: [], near: false };
+  var drum = document.createElement('div'); drum.className = 'tour__drum'; drum.setAttribute('aria-hidden', 'true'); spin.appendChild(drum);
   function tourWant() { return canHover && !reduced && innerWidth >= 1024; }
+  function pickSrc(img, need) {
+    var best = null, top = null;
+    (img.getAttribute('srcset') || '').split(',').forEach(function (s) {
+      var m = s.trim().split(/\s+/), w = parseInt(m[1], 10); if (!m[0] || !w) return;
+      if (!top || w > top.w) top = { u: m[0], w: w };
+      if (w >= need && (!best || w < best.w)) best = { u: m[0], w: w };
+    });
+    return (best || top || { u: img.getAttribute('src') }).u;
+  }
+  function tourPaint() { if (T3.near) T3.sl.forEach(function (s) { if (!s.bg) { s.bg = 1; s.el.style.backgroundImage = 'url("' + s.u + '")'; } }); }
   function tourLayout() {
     T3.on = tourWant();
     html.classList.toggle('tour-3d', T3.on);
-    if (!T3.on) { tour.style.removeProperty('--tour-h'); gsap.set(spin, { clearProps: 'transform' }); tItems.forEach(function (it) { gsap.set(it, { clearProps: 'transform,opacity' }); }); return; }
-    T3.R = Math.min(innerWidth * .3, innerHeight * .64);
-    T3.step = innerHeight * .34;
+    drum.textContent = ''; T3.sl = [];
+    if (!T3.on) { tour.style.removeProperty('--tour-h'); gsap.set(spin, { clearProps: 'transform' }); return; }
+    // egyforma magas képek, a szélességük a saját arányukból; a rés ívhosszban mindenhol ugyanannyi
+    var h = Math.min(innerHeight * .46, innerWidth * .27), R = Math.min(innerWidth * .34, h * 1.4), gap = 24 / R, dpr = Math.min(2, devicePixelRatio || 1);
+    var rise = innerHeight * .2 / (Math.PI / 3);
+    T3.R = R; T3.th = []; T3.ys = [];
     tour.style.setProperty('--tour-h', Math.round(innerHeight * (1 + (tItems.length - 1) * .62 + .3)) + 'px');
+    var ang = 0, prev = 0, frag = document.createDocumentFragment();
     tItems.forEach(function (it, i) {
-      it.style.transform = 'translateY(' + (-i * T3.step).toFixed(1) + 'px) rotateY(' + (i * T3.A) + 'deg) translateZ(' + T3.R.toFixed(1) + 'px)';
+      var img = $('img', it), w = h * (+img.getAttribute('width')) / (+img.getAttribute('height')), half = w / R / 2;
+      if (i) ang += prev + gap + half; prev = half;
+      var y = -ang * rise; T3.th.push(ang); T3.ys.push(y);
+      var k = Math.max(4, Math.ceil(half * 2 / (4.5 * Math.PI / 180))), d = half * 2 / k, sw = 2 * R * Math.tan(d / 2), u = pickSrc(img, w * dpr);
+      for (var j = 0; j < k; j++) {
+        var a = ang - half + d * (j + .5), el = document.createElement('span');
+        el.className = 'tour__sl';
+        el.style.cssText = 'width:' + (sw + 1).toFixed(2) + 'px;height:' + h.toFixed(1) + 'px;margin:' + (-h / 2).toFixed(1) + 'px 0 0 ' + (-(sw + 1) / 2).toFixed(2) + 'px;' +
+          'background-size:' + (k * sw).toFixed(1) + 'px ' + h.toFixed(1) + 'px;background-position:' + (-j * sw).toFixed(2) + 'px 0;' +
+          'transform:translateY(' + y.toFixed(1) + 'px) rotateY(' + (a * 180 / Math.PI).toFixed(3) + 'deg) translateZ(' + R.toFixed(1) + 'px)';
+        frag.appendChild(el);
+        T3.sl.push({ el: el, a: a, u: u, bg: 0, o: '', m: '' });
+      }
     });
+    drum.appendChild(frag);
+    tourPaint();
     T3.p = -1; tourDraw(T3.last || 0);
   }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) { T3.near = true; tourPaint(); } }, { rootMargin: '150% 0px' }).observe(tour);
+  else T3.near = true;
   function tourCap(i) {
     if (i === T3.cur) return;
     var first = T3.cur < 0; T3.cur = i;
@@ -1247,18 +1279,23 @@
       tourNow.textContent = txt; gsap.fromTo(tourNow, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: 'power2.out' });
     } });
   }
+  // lépcsőfok: két kép között gyorsabb, szemből lassul, majdnem megáll (a meredekség a képeknél 0,1)
+  function stepEase(t) { return t - .9 * Math.sin(2 * Math.PI * t) / (2 * Math.PI); }
   function tourDraw(prog) {
     T3.last = prog;
     if (!T3.on) return;
-    var n = tItems.length - 1, p = Math.max(0, Math.min(1, prog * 1.12 - .06)) * n;
-    if (Math.abs(p - T3.p) < .0005) return; T3.p = p;
-    spin.style.transform = 'translateZ(' + (-T3.R).toFixed(1) + 'px) translateY(' + (p * T3.step).toFixed(1) + 'px) rotateY(' + (-p * T3.A).toFixed(2) + 'deg)';
-    tItems.forEach(function (it, i) {
-      var d = Math.abs(i - p) * T3.A;
-      it.style.opacity = Math.max(0, Math.min(1, (125 - d) / 55)).toFixed(3);
-      tPh[i].style.setProperty('--dim', Math.min(.62, d / 95 * .62).toFixed(3));
+    var n = tItems.length - 1, raw = Math.max(0, Math.min(1, prog * 1.12 - .06)) * n;
+    var i0 = Math.min(n - 1, Math.floor(raw)), f = stepEase(raw - i0);
+    var th = T3.th[i0] + (T3.th[i0 + 1] - T3.th[i0]) * f, y = T3.ys[i0] + (T3.ys[i0 + 1] - T3.ys[i0]) * f;
+    if (Math.abs(th - T3.p) < .00002) return; T3.p = th;
+    spin.style.transform = 'translateZ(' + (-T3.R).toFixed(1) + 'px) translateY(' + (-y).toFixed(1) + 'px) rotateY(' + (-th * 180 / Math.PI).toFixed(3) + 'deg)';
+    // fény szemből: a henger oldalán a csíkok sötétebbek, a perem előtt elhalványulnak (nem látszik élére fordult kép)
+    T3.sl.forEach(function (s) {
+      var dd = Math.abs(s.a - th) * 180 / Math.PI, o = Math.max(0, Math.min(1, (88 - dd) / 24)).toFixed(3), m = Math.min(.7, (1 - Math.cos(Math.min(dd, 90) * Math.PI / 180)) * .95).toFixed(3);
+      if (o !== s.o) { s.o = o; s.el.style.opacity = o; }
+      if (m !== s.m) { s.m = m; s.el.style.setProperty('--dim', m); }
     });
-    tourCap(Math.round(p));
+    tourCap(f < .5 ? i0 : i0 + 1);
   }
   tourLayout();
   if (!T3.on) tourCap(0);
@@ -1313,12 +1350,12 @@
     });
   })();
 
-  /* ------------------------------------------------------------------ banánlevelek: ha az egér hozzájuk ér, a szár körül meglendülnek (rugó), görgetésre kicsit lemaradnak */
+  /* ------------------------------------------------------------------ banántövek a két alsó sarokban: ha az egér hozzájuk ér, a szár körül meglendülnek (rugó), görgetésre kicsit lemaradnak */
   (function () {
     var box = $('.bls'); if (!box) return;
     var L = $$('.bl', box).map(function (el) {
-      // a levél tengelye a képen: banan2 kb. -25 fokkal dől (a csúcs balra fent van)
-      return { el: el, m: $('.bl__m', el), r: parseFloat(el.style.getPropertyValue('--r')) + (el.classList.contains('bl--b') ? 0 : -25), a: 0, v: 0, last: '' };
+      // a levél tengelye = forgatás + a kép saját dőlése (--ax: a banan2 csúcsa kb. 25 fokkal oldalra áll)
+      return { el: el, m: $('.bl__m', el), r: parseFloat(el.style.getPropertyValue('--r')) + (parseFloat(el.style.getPropertyValue('--ax')) || 0), a: 0, v: 0, last: '' };
     });
     var on = false, run = false;
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { on = es[0].isIntersecting; box.classList.toggle('is-on', on); }, { rootMargin: '200px 0px' }).observe(box);
@@ -1345,7 +1382,7 @@
       L.forEach(function (o) {
         var img = $('img', o.el);
         // a szár töve a képernyőn = a levél left/top pontja a dobozban
-        var b = box.getBoundingClientRect(), P = [b.left + o.el.offsetLeft, b.top + o.el.offsetTop], len = img.offsetHeight * .95;
+        var b = o.el.offsetParent.getBoundingClientRect(), P = [b.left + o.el.offsetLeft, b.top + o.el.offsetTop], len = img.offsetHeight * .95;
         var ra = (o.r + o.a) * Math.PI / 180, ux = Math.sin(ra), uy = -Math.cos(ra);
         var qx = x - P[0], qy = y - P[1], t = Math.max(0, Math.min(len, qx * ux + qy * uy));
         var nx = qx - ux * t, ny = qy - uy * t, d = Math.sqrt(nx * nx + ny * ny), R = img.offsetWidth * .32 + 16;
@@ -1387,7 +1424,7 @@
     document.addEventListener('mouseover', function (e) {
       var el = e.target; if (!el.closest) return;
       var link = !!el.closest('a, button, [role="tab"], [role="radio"], label');
-      var photo = !link && !!el.closest('.tour__ph, .ph, .intro__ph, .menu__photo, .coffee__photo, .hours__wide');
+      var photo = !link && !!el.closest('.tour__ph, .tour__sl, .ph, .intro__ph, .menu__photo, .coffee__photo, .hours__wide');
       var light = !!el.closest('[data-cur="light"]');
       cur.classList.toggle('is-link', link); cur.classList.toggle('is-photo', photo);
       cur.classList.toggle('is-light', light); lamp.classList.toggle('is-light', light);
