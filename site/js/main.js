@@ -335,13 +335,11 @@
     splitTitle();
     splitHeads();
     rollButtons();
-    buildMarq();
     renderClassic(false);
     renderFlav();
     renderTabs();
     renderPanel(activeTab, false);
     renderHours();
-    if (typeof buildIndex === 'function') buildIndex();
     tubes(save ? 'lang' : '');
     if (save) { try { localStorage.setItem('flow-lang', l); } catch (e) {} }
     ScrollTrigger.refresh();
@@ -404,12 +402,6 @@
   window.addEventListener('resize', function () { clearTimeout(tubeT); tubeT = setTimeout(tubes, 150); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { tubes(); });
 
-  /* ------------------------------------------------------------------ ízesített kávék futószalagja */
-  var marq = $('#marq');
-  function buildMarq() {
-    var h = FLAV.map(function (f, i) { return '<span class="' + (i % 2 ? 's' : 'o') + '">' + esc(L(f)) + '</span><b></b>'; }).join('');
-    marq.innerHTML = '<div style="display:flex">' + h + '</div><div style="display:flex">' + h + '</div>';
-  }
 
   /* ------------------------------------------------------------------ klasszikus kávék, pörkölés */
   var roast = 0;
@@ -458,8 +450,7 @@
   var capEl = document.createElement('figcaption'); photo.appendChild(capEl);
   function renderTabs() {
     tabsEl.innerHTML = TABS.map(function (tb, i) {
-      var n = tb.g.reduce(function (a, g) { return a + (g.items ? g.items.length : 0); }, 0);
-      return '<button type="button" role="tab" id="tab-' + tb.id + '" aria-controls="menuPanel" aria-selected="' + (i === activeTab) + '" tabindex="' + (i === activeTab ? 0 : -1) + '">' + esc(L(tb.l)) + (n ? '<sup aria-hidden="true">' + (n < 10 ? '0' : '') + n + '</sup>' : '') + '</button>';
+      return '<button type="button" role="tab" id="tab-' + tb.id + '" aria-controls="menuPanel" aria-selected="' + (i === activeTab) + '" tabindex="' + (i === activeTab ? 0 : -1) + '">' + esc(L(tb.l)) + '</button>';
     }).join('') + '<span class="tube" aria-hidden="true"></span>';
     $$('button', tabsEl).forEach(function (b, i) {
       b.addEventListener('click', function () { selectTab(i, true); });
@@ -519,8 +510,6 @@
   }
 
   /* ------------------------------------------------------------------ nyitvatartás, Budapest szerinti idő */
-  var edgeEl = null;
-  if (canHover) { edgeEl = document.createElement('div'); edgeEl.className = 'edge'; edgeEl.setAttribute('aria-hidden', 'true'); document.body.appendChild(edgeEl); }
   var HOURS = { 0: [540, 1200], 1: [480, 1200], 2: [480, 1200], 3: [480, 1200], 4: [480, 1200], 5: [480, 1320], 6: [510, 1320] };
   function hm(m) { return Math.floor(m / 60) + ':' + ('0' + (m % 60)).slice(-2); }
   function budapestNow() {
@@ -540,12 +529,6 @@
     else if (n.m < h[0]) line = t('now.before').replace('{o}', hm(h[0]));
     else line = t('now.after').replace('{o}', hm(HOURS[(n.d + 1) % 7][0]));
     $('#nowLine').textContent = line;
-    if (edgeEl) {
-      var open = n.m >= h[0] && n.m < h[1];
-      var nextO = n.m < h[0] ? h[0] : HOURS[(n.d + 1) % 7][0];
-      edgeEl.classList.toggle('is-open', open);
-      edgeEl.innerHTML = '<span class="edge__dot"></span><span>Sopron ' + hm(n.m) + '</span><span>·</span><span>' + esc(open ? t('edge.open').replace('{c}', hm(h[1])) : t('edge.closed').replace('{o}', hm(nextO))) + '</span>';
-    }
   }
   setInterval(renderHours, 60000);
 
@@ -957,7 +940,9 @@
 
   /* ------------------------------------------------------------------ puha görgetés egérrel (Lenis a GSAP órájáról hajtva, mindig fut) */
   var lenis = null;
-  if (canHover && !reduced && window.Lenis) {
+  // Safari 60 Hz-re fogja a rAF-et, a natív görgetése viszont 120 Hz: ott a Lenis akadna, natív görgetés marad
+  var isSafari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
+  if (canHover && !reduced && window.Lenis && !isSafari) {
     lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, smoothWheel: true });
     lenis.on('scroll', ScrollTrigger.update);
     window.__lenis = lenis;
@@ -969,7 +954,7 @@
       var id = a.getAttribute('href'), el = id === '#top' ? 0 : document.getElementById(id.slice(1));
       if (el === null) return;
       e.preventDefault();
-      lenis.scrollTo(el, { offset: id === '#top' ? 0 : -70, duration: 1.6 });
+      lenis.scrollTo(el, { offset: id === '#top' ? 0 : -70, immediate: true, force: true });
     });
   }
 
@@ -1206,24 +1191,6 @@
       tourFx(x);
     } });
 
-  /* ------------------------------------------------------------------ futószalag: lassan megy, görgetésre felgyorsul, felfelé görgetve visszafelé */
-  var marqAnim = null;
-  if (!reduced && marq.animate) {
-    marqAnim = marq.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-50%)' }], { duration: 120000, iterations: Infinity });
-    marqAnim.currentTime = 120000 * 400; // visszafelé is tudjon menni (végtelen animációnál nulláról nem lehet)
-    var mo = { r: 1 }, mdir = 1;
-    var setRate = function () { marqAnim.playbackRate = mo.r; };
-    if (canHover) {
-      ScrollTrigger.create({ trigger: '.marq', start: 'top bottom', end: 'bottom top', onUpdate: function (s) {
-        var v = s.getVelocity(); mdir = v < 0 ? -1 : 1;
-        gsap.to(mo, { r: mdir * (1 + Math.min(Math.abs(v) / 260, 5)), duration: 0.25, overwrite: true, onUpdate: setRate, onComplete: function () {
-          gsap.to(mo, { r: mdir, duration: 1.4, ease: 'power2.out', onUpdate: setRate });
-        } });
-      } });
-    }
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { en.forEach(function (x) { try { x.isIntersecting ? marqAnim.play() : marqAnim.pause(); } catch (e) {} }); }).observe($('.marq'));
-  }
-
   /* ------------------------------------------------------------------ kurzor: kis pont, linkek fölött vékony kör, fotón nagyobb pont (csak egérrel) */
   if (canHover) {
     var cur = document.createElement('div');
@@ -1257,26 +1224,6 @@
     });
     document.documentElement.addEventListener('mouseleave', function () { cur.classList.remove('is-on'); lamp.classList.remove('is-on'); });
     document.documentElement.addEventListener('mouseenter', function () { if (seen) { cur.classList.add('is-on'); lamp.classList.add('is-on'); } });
-  }
-
-  /* ------------------------------------------------------------------ bal szél: szakaszjelölő; világos szakaszban sötét jelek */
-  var idxEl = null, idxLinks = [];
-  var IDX = [['rolunk', 'idx.about'], ['korbe', 'tour.title'], ['kave', 'nav.coffee'], ['etlap', 'nav.menu'], ['emelet', 'nav.upstairs'], ['haz', 'idx.shop'], ['ertekelesek', 'idx.rev'], ['nyitvatartas', 'nav.hours']];
-  function buildIndex() {
-    if (!idxEl) return;
-    var on = idxLinks.map(function (a) { return a.classList.contains('is-on'); });
-    idxEl.innerHTML = IDX.map(function (x, i) { return '<li><a href="#' + x[0] + '" tabindex="-1"' + (on[i] ? ' class="is-on"' : '') + '></a><span class="idx__l">' + esc(t(x[1])) + '</span></li>'; }).join('');
-    idxLinks = $$('a', idxEl);
-  }
-  if (canHover) {
-    idxEl = document.createElement('ul'); idxEl.className = 'idx'; idxEl.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(idxEl); buildIndex();
-    IDX.forEach(function (x, i) {
-      ScrollTrigger.create({ trigger: '#' + x[0], start: 'top 50%', end: 'bottom 50%', onToggle: function (s) { if (idxLinks[i]) idxLinks[i].classList.toggle('is-on', s.isActive); } });
-    });
-    var lights = $$('[data-cur="light"]').map(function (sec) {
-      return ScrollTrigger.create({ trigger: sec, start: 'top 50%', end: 'bottom 50%', onToggle: function () { html.classList.toggle('mid-light', (lights || []).some(function (l) { return l.isActive; })); } });
-    });
   }
 
   /* ------------------------------------------------------------------ függöny-lábléc: csak egérrel, és ha a lábléc kisebb a képernyőnél */
