@@ -487,7 +487,7 @@
   if (photo) { capEl = document.createElement('figcaption'); photo.appendChild(capEl); }
   function imgSet(key) {
     var s = IMG[key];
-    return { src: 'img/' + key + '-' + s[s.length - 1] + '.webp?v=16', srcset: s.map(function (w) { return 'img/' + key + '-' + w + '.webp?v=16 ' + w + 'w'; }).join(', ') };
+    return { src: 'img/' + key + '-' + s[s.length - 1] + '.webp?v=17', srcset: s.map(function (w) { return 'img/' + key + '-' + w + '.webp?v=17 ' + w + 'w'; }).join(', ') };
   }
   function money(p) { return p ? p.toLocaleString('hu-HU').replace(/ /g, ' ') : ''; }
   function itemLi(id, nm, ds, priceHtml) {
@@ -837,19 +837,19 @@
       .to(['.hero__sub', '.hero__btns'], { opacity: 1, y: 0, duration: .9, ease: 'expo.out', stagger: .1 }, 2.0)
       .to('.nav', { opacity: 1, duration: .8, ease: 'power2.out' }, 2.1);
   }
-  // másik lapról jövet: a sötét homlokzaton előbb a cégér gyullad ki, aztán bent felkapcsol a világítás
+  // másik lapról jövet: a sötét homlokzaton már ég a cégér, aztán bent felkapcsol a világítás
   function lightsUp() {
     html.classList.add('pt-home', 'pt-dark');
     gsap.set($$('.hero__sub, .hero__btns, .nav'), { opacity: 1, y: 0 });
-    gsap.set([heroSign, heroOn], { opacity: 0 });
+    gsap.set(heroOn, { opacity: 0 });
     if (heroNeon) heroNeon.draw(1);
     var tl = gsap.timeline({ paused: true, onComplete: function () {
       introDone = true; html.classList.add('intro-done');
       setTimeout(function () { html.classList.remove('pt-home'); var h = $('#heroHint'); if (h) h.classList.add('is-on'); }, 1300);
     } });
-    tl.to(heroSign, { keyframes: [{ opacity: .85, duration: .05 }, { opacity: .05, duration: .07 }, { opacity: .9, duration: .04 }, { opacity: .2, duration: .1 }, { opacity: 1, duration: .05 }, { opacity: .6, duration: .05, delay: .16 }, { opacity: 1, duration: .06 }] }, .12)
-      .add(function () { html.classList.remove('pt-dark'); }, .62)
-      .to(heroOn, { keyframes: [{ opacity: .55, duration: .08 }, { opacity: .3, duration: .1 }, { opacity: 1, duration: .8, ease: 'power2.out' }] }, .62);
+    gsap.set(heroSign, { opacity: 1 });
+    tl.add(function () { html.classList.remove('pt-dark'); }, .55)
+      .to(heroOn, { keyframes: [{ opacity: .55, duration: .08 }, { opacity: .3, duration: .1 }, { opacity: 1, duration: .8, ease: 'power2.out' }] }, .55);
     var go = function () { if (!tl.isActive() && !tl.progress()) tl.play(); };
     ptHooks.push(go); setTimeout(go, 1600);
   }
@@ -947,7 +947,7 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src);
     }
-    var im = heroOn, dep = new Image(); dep.decoding = 'async'; dep.src = 'img/hero-depth.webp?v=16';
+    var im = heroOn, dep = new Image(); dep.decoding = 'async'; dep.src = 'img/hero-depth.webp?v=17';
     var lastW = 0, lastH = 0;
     function size() {
       var w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -1132,7 +1132,7 @@
       bc.globalAlpha = 1; tc.clearRect(0, 0, CW, CH);
       return true;
     }
-    var img = new Image(); img.decoding = 'async'; img.src = 'img/hero-fog.webp?v=16';
+    var img = new Image(); img.decoding = 'async'; img.src = 'img/hero-fog.webp?v=17';
     var ok = false, vis = true, run = false, dirty = true, hasMask = false, lastWipe = 0, lastDecay = 0, drops = [], nextDrop = 0, autoT = null;
     var hint = $('#heroHint'), wiped = 0, hintOff = false;
     function compose() {
@@ -1258,37 +1258,63 @@
     window.addEventListener('resize', readPos);
   })();
 
-  /* ------------------------------------------------------------------ oldalváltás: lekapcsol a villany (a menüsor cégére ég tovább), az új oldalon felgyullad a neon */
+  /* ------------------------------------------------------------------ oldalváltás: lekapcsol a villany, a sötétben neonként kigyullad a cél neve, aztán felkapcsol az új lap */
   function normPath(p) { return (p || '/').replace(/index\.html$/, '').replace(/\.html$/, '').replace(/\/+$/, '') || '/'; }
+  var PT_WORDS = { '/etlap': ['Étlap', 'Speisekarte', 'Menu'], '/rendezvenyek': ['Emelet', 'Obergeschoss', 'Upstairs'], '/': ['Cafe Flow', 'Cafe Flow', 'Cafe Flow'] };
   var leaving = false;
   function pageGo(href) {
     if (leaving) return;
     if (reduced) { location.href = href; return; }
     leaving = true;
-    try { sessionStorage.setItem('flow-pt', '1'); sessionStorage.setItem('flow-lang-s', lang); } catch (e) {}
+    var path = normPath(new URL(href, location.href).pathname), word = L(PT_WORDS[path] || PT_WORDS['/']);
+    try { sessionStorage.setItem('flow-pt', '1'); sessionStorage.setItem('flow-ptw', word); sessionStorage.setItem('flow-lang-s', lang); } catch (e) {}
     html.classList.add('pt-out');
     if (lenis) lenis.stop();
-    setTimeout(function () { location.href = href; }, 360);
+    // a felirat betűnként, szabálytalanul gyullad, mint a kapun a cégér
+    var box = document.createElement('div'); box.className = 'ptw'; box.setAttribute('aria-hidden', 'true');
+    box.innerHTML = '<span class="ptw__t">' + Array.from(word).map(function (c) { return c === ' ' ? ' ' : '<span class="nl">' + esc(c) + '</span>'; }).join('') + '</span>';
+    document.body.appendChild(box);
+    var ls = $$('.nl', box), end = 0;
+    ls.forEach(function (el, i) {
+      var d = 120 + i * 28 + Math.random() * 110, t = 280 + Math.random() * 180;
+      end = Math.max(end, d + t);
+      if (el.animate) el.animate([
+        { opacity: .13 }, { opacity: .9, offset: .14 }, { opacity: .2, offset: .3 }, { opacity: .8, offset: .45 }, { opacity: .3, offset: .6 }, { opacity: 1, offset: .75 }, { opacity: 1 }
+      ], { duration: t, delay: d, easing: 'linear', fill: 'both' });
+      else el.style.opacity = 1;
+    });
+    setTimeout(function () { location.href = href; }, Math.min(Math.max(end + 80, 560), 960));
   }
+  // a cél lapja már akkor töltődjön, amikor az egér a link fölé ér
+  var pre = {};
+  function prefetch(u) { if (pre[u]) return; pre[u] = 1; var l = document.createElement('link'); l.rel = 'prefetch'; l.href = u; document.head.appendChild(l); }
+  function ptUrl(a) {
+    var u; try { u = new URL(a.href, location.href); } catch (err) { return null; }
+    if (u.origin !== location.origin || !/^\/(etlap|rendezvenyek|index)?(\.html)?$/.test(u.pathname)) return null;
+    if (normPath(u.pathname) === normPath(location.pathname)) return null;
+    return u;
+  }
+  document.addEventListener('pointerover', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var u = ptUrl(a); if (u) prefetch(u.pathname);
+  }, { passive: true });
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
-    var u; try { u = new URL(a.href, location.href); } catch (err) { return; }
-    if (u.origin !== location.origin || !/^\/(etlap|rendezvenyek|index)?(\.html)?$/.test(u.pathname)) return;
-    if (normPath(u.pathname) === normPath(location.pathname)) return;
+    var u = ptUrl(a); if (!u) return;
     e.preventDefault();
     nav.classList.remove('is-open');
     pageGo(u.href);
   });
   // vissza gombbal a böngésző a régi, elsötétített állapotot hozná vissza
-  window.addEventListener('pageshow', function (e) { if (e.persisted) { leaving = false; html.classList.remove('pt-out', 'pt-in', 'pt-lift'); if (lenis) lenis.start(); } });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { leaving = false; html.classList.remove('pt-out', 'pt-in', 'pt-lift'); $$('.ptw').forEach(function (x) { x.remove(); }); if (lenis) lenis.start(); } });
   if (html.classList.contains('pt-in')) {
     var lift = function () {
       if (html.classList.contains('pt-lift')) return;
       html.classList.add('pt-lift');
       ptHooks.splice(0).forEach(function (f) { f(); });
-      setTimeout(function () { html.classList.remove('pt-in', 'pt-lift'); }, 650);
+      setTimeout(function () { html.classList.remove('pt-in', 'pt-lift'); }, 820);
     };
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { requestAnimationFrame(function () { requestAnimationFrame(lift); }); });
     setTimeout(lift, 500);
@@ -1427,11 +1453,8 @@
     $$('.lm').forEach(function (h) {
       if (introSolo && h.closest('.intro__text')) return;
       if (h.classList.contains('nh')) {
-        // lapváltás után a lap címe akkor gyullad ki, amikor felmegy a sötét
-        if (h.tagName === 'H1' && html.classList.contains('pt-in') && !html.classList.contains('pt-lift')) {
-          ptHooks.push(function () { ignite(h); }); setTimeout(function () { ignite(h); }, 1600);
-          return;
-        }
+        // lapváltás után a lap címe már ég: a sötétben kigyulladt felirat volt a gyújtás
+        if (h.tagName === 'H1' && html.classList.contains('pt-in')) { h.classList.add('is-in', 'is-lit'); return; }
         ScrollTrigger.create({ trigger: h, start: 'top 86%', once: true, onEnter: function () { ignite(h); } });
         return;
       }

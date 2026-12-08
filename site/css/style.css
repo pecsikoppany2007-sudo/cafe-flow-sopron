@@ -779,10 +779,14 @@ button.fl { background: none; border: 0; border-radius: 0; cursor: pointer; font
   .ask { grid-template-columns: 1fr; }
 }
 
-/* oldalváltás: lekapcsol a villany, csak a menüsor cégére ég tovább (a sötét a menüsor alatt van); az új oldalon felgyullad a neon */
-.pt-in body::after, .pt-out body::after { content: ''; position: fixed; inset: 0; z-index: 39; pointer-events: none; background: var(--night); }
-.pt-out body::after { animation: ptDim .34s cubic-bezier(.4, 0, .2, 1) both; }
-.pt-lift body::after { animation: ptLift .6s cubic-bezier(.3, .1, .25, 1) both; }
+/* oldalváltás: lekapcsol a villany (a sötét a menüsor alatt van, a cégér ég tovább), középen neonként kigyullad a cél neve; az új lapon ugyanez a felirat ég, aztán felkapcsol a lap */
+.pt-in body::after, .pt-out body::after { content: ''; position: fixed; inset: 0; z-index: 38; pointer-events: none; background: var(--night); }
+.pt-out body::after { animation: ptDim .3s cubic-bezier(.4, 0, .2, 1) both; }
+.pt-in body::after { content: var(--ptw, ''); display: flex; align-items: center; justify-content: center; }
+.pt-in body::after, .ptw__t { font-family: var(--deco); font-weight: 400; font-size: clamp(2.6rem, 7.2vw, 5.6rem); line-height: 1; letter-spacing: .02em; color: #f3f6ff; text-shadow: 0 0 1px rgba(255, 255, 255, .55), 0 0 14px rgba(91, 140, 255, .55), 0 0 40px rgba(91, 140, 255, .25); white-space: pre; }
+.pt-lift body::after { animation: ptLift .55s .12s cubic-bezier(.3, .1, .25, 1) both; }
+.ptw { position: fixed; inset: 0; z-index: 39; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.ptw .nl { opacity: .13; }
 @keyframes ptDim { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ptLift { from { opacity: 1; } to { opacity: 0; } }
 .pt-dark .hero__fog { opacity: 0 !important; }

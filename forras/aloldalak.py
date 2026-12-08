@@ -40,7 +40,7 @@ def head(title, desc):
     try {{
       if (sessionStorage.getItem('flow-pt') === '1') {{
         sessionStorage.removeItem('flow-pt'); sessionStorage.setItem('flow-gate', '1');
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {{ d.classList.add('pt-in'); setTimeout(function () {{ d.classList.remove('pt-in'); }}, 2500); }}
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {{ var w = sessionStorage.getItem('flow-ptw'); if (w) d.style.setProperty('--ptw', JSON.stringify(w)); d.classList.add('pt-in'); setTimeout(function () {{ d.classList.remove('pt-in'); }}, 2500); }}
       }}
     }} catch (e) {{}}
   }})();
