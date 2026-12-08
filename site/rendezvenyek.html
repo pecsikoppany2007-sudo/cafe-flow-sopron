@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rendezvény az emeleten, Cafe Flow Sopron</title>
+<meta name="description" content="A Cafe Flow leválasztható emeleti terme 30+10 főnek ad helyet Sopronban, a Várkerületen: születésnapra, ballagásra, céges eseményre vagy családi összejövetelre.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e1424">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/poiret-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=15">
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js', 'no-intro');
+    try {
+      if (sessionStorage.getItem('flow-pt') === '1') {
+        sessionStorage.removeItem('flow-pt'); sessionStorage.setItem('flow-gate', '1');
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { d.classList.add('pt-in'); setTimeout(function () { d.classList.remove('pt-in'); }, 2500); }
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body data-page="rendezvenyek">
+<a class="skip" href="#emelet" data-i18n="skip">Ugrás a tartalomra</a>
+<header class="nav is-solid" id="nav">
+  <a class="nav__brand" href="/" aria-label="Cafe Flow"><span class="nav__cafe">Cafe</span> <span class="nav__flow">FLOW</span></a>
+  <a class="nav__open" id="navOpen" href="#nyitvatartas" aria-label="Nyitvatartás"><span class="nav__open-off" data-t="nyitva" aria-hidden="true"></span><span class="nav__open-on" data-t="nyitva" aria-hidden="true"></span></a>
+  <nav class="nav__links" id="navLinks" aria-label="Fő menü">
+    <a href="/etlap" data-i18n="nav.menu">Étlap</a>
+    <a href="/#kave" data-i18n="nav.coffee">Kávé</a>
+    <a href="/rendezvenyek" data-i18n="nav.events">Rendezvények</a>
+    <a href="#nyitvatartas" data-i18n="nav.hours">Nyitvatartás</a>
+  </nav>
+  <div class="nav__lang" role="group" aria-label="Nyelv / Sprache / Language">
+    <button type="button" data-lang="hu" aria-pressed="true">HU</button>
+    <button type="button" data-lang="de" aria-pressed="false">DE</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <button class="nav__burger" id="burger" type="button" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span class="sr" data-i18n="nav.open">Menü</span></button>
+</header>
+<main id="top">
+<div class="grid-lines" aria-hidden="true"><div><i style="left:0"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i></div></div>
+  <section class="ev-top" id="emelet">
+    <div class="ev-top__grid">
+      <div class="ev-top__text">
+        <h1 class="lm" data-i18n="up.title">Rendezvény az emeleten</h1>
+        <p class="rv" data-i18n="ev.p1">A pult mellől aranyszínű csigalépcső visz fel a felső szintre. Kisebb és nagyobb társaságot is szívesen fogadunk, születésnapra, ballagásra, céges eseményre vagy családi összejövetelre.</p>
+        <a class="fl rv" href="#ajanlat"><span class="fl__t" data-i18n="ask.title">Ajánlatkérés</span></a>
+      </div>
+      <figure class="ev-top__ph ph">
+        <img src="img/csiga-2000.webp?v=15" srcset="img/csiga-800.webp?v=15 800w, img/csiga-1400.webp?v=15 1400w, img/csiga-2000.webp?v=15 2000w" sizes="(max-width: 767px) 100vw, 46vw" width="2560" height="1707" alt="A csigalépcső és a leopárdszobor" data-i18n-alt="alt.csiga" fetchpriority="high" decoding="async">
+      </figure>
+    </div>
+  </section>
+
+  <section class="ev" data-cur="light">
+    <div class="ev__grid">
+      <figure class="ev__a ph rv-img">
+        <img src="img/emelet-1400.webp?v=15" srcset="img/emelet-800.webp?v=15 800w, img/emelet-1400.webp?v=15 1400w" sizes="(max-width: 767px) 100vw, 44vw" width="2560" height="2560" alt="A felső szint világos terme" data-i18n-alt="alt.emelet" loading="lazy" decoding="async">
+        <figcaption data-i18n="cap.emelet">A felső szint</figcaption>
+      </figure>
+      <div class="ev__fact">
+        <p class="ev__n" aria-describedby="evNl">30+10</p>
+        <p class="ev__nl" id="evNl" data-i18n="ev.nl">fő fér el a felső szinten</p>
+        <p class="rv" data-i18n="ev.p2">A terem leválasztható, az asztalokat pedig úgy rendezzük, ahogy kéred.</p>
+      </div>
+      <figure class="ev__b ph rv-img">
+        <img src="img/emelet2-1400.webp?v=15" srcset="img/emelet2-800.webp?v=15 800w, img/emelet2-1400.webp?v=15 1400w" sizes="(max-width: 767px) 100vw, 30vw" width="1707" height="2560" alt="Párnázott pad és kerek asztalok az emeleti teremben" data-i18n-alt="alt.emelet2" loading="lazy" decoding="async">
+      </figure>
+      <figure class="ev__c ph rv-img">
+        <img src="img/kulonterem-1400.webp?v=15" srcset="img/kulonterem-800.webp?v=15 800w, img/kulonterem-1400.webp?v=15 1400w" sizes="(max-width: 767px) 100vw, 56vw" width="2560" height="1709" alt="A különterem tapétás fala és tölgy komódja" data-i18n-alt="alt.kulonterem" loading="lazy" decoding="async">
+        <figcaption data-i18n="cap.kulonterem">A különterem</figcaption>
+      </figure>
+      <figure class="ev__d ph rv-img">
+        <img src="img/sarok-1400.webp?v=15" srcset="img/sarok-800.webp?v=15 800w, img/sarok-1400.webp?v=15 1400w" sizes="(max-width: 767px) 100vw, 26vw" width="1707" height="2560" alt="Fotelek egy kerek asztalnál az emeleten" data-i18n-alt="alt.sarok" loading="lazy" decoding="async">
+      </figure>
+      <div class="ev__ask" id="ajanlat">
+        <h2 class="lm" data-i18n="ask.title">Ajánlatkérés</h2>
+        <p class="rv" data-i18n="ask.p">Írd meg, mikor és hányan jönnétek, és küldünk ajánlatot.</p>
+        <form class="ask rv" id="ask">
+          <p class="ask__f"><label for="askOcc" data-i18n="ask.occ">Alkalom</label><input id="askOcc" name="occ" type="text" autocomplete="off" placeholder="például születésnap" data-i18n-ph="ask.occPh"></p>
+          <p class="ask__f"><label for="askDate" data-i18n="ask.date">Dátum</label><input id="askDate" name="date" type="date"></p>
+          <p class="ask__f"><label for="askN" data-i18n="ask.n">Létszám</label><input id="askN" name="n" type="number" min="1" inputmode="numeric"></p>
+          <p class="ask__f"><label for="askName" data-i18n="ask.name">Név</label><input id="askName" name="name" type="text" autocomplete="name"></p>
+          <p class="ask__f ask__f--w"><label for="askMsg" data-i18n="ask.msg">Megjegyzés</label><textarea id="askMsg" name="msg" rows="3"></textarea></p>
+          <p class="ask__go"><button class="fl" type="submit"><span class="fl__t" data-i18n="ask.btn">E-mail megírása</span></button></p>
+        </form>
+        <p class="small ask__note rv" data-i18n="ask.note">A gomb a levelezőprogramodat nyitja meg a kitöltött levéllel. Az oldal semmit nem tárol és nem küld el.</p>
+        <p class="small rv"><span data-i18n="ask.direct">Vagy írj közvetlenül:</span> <a href="mailto:cafeflowsopron@gmail.com?subject=Rendezv%C3%A9ny%20az%20emeleten" data-mail-subject="up.subject">cafeflowsopron@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="hours" id="nyitvatartas">
+    <div class="hours__grid">
+      <div class="hours__main">
+        <h2 class="lm" data-i18n="hours.title">Nyitvatartás</h2>
+        <table class="htable rv" id="htable">
+          <tbody>
+            <tr data-days="1,2,3,4"><th data-i18n="hours.mt">Hétfő–csütörtök</th><td>8:00–20:00</td></tr>
+            <tr data-days="5"><th data-i18n="hours.fr">Péntek</th><td>8:00–22:00</td></tr>
+            <tr data-days="6"><th data-i18n="hours.sa">Szombat</th><td>8:30–22:00</td></tr>
+            <tr data-days="0"><th data-i18n="hours.su">Vasárnap</th><td>9:00–20:00</td></tr>
+          </tbody>
+        </table>
+        <p class="small rv" id="nowLine" aria-live="polite"></p>
+      </div>
+      <div class="hours__contact">
+        <h2 class="lm" data-i18n="contact.title">Elérhetőség</h2>
+        <dl class="contact rv">
+          <dt data-i18n="contact.addr">Cím</dt><dd>9400 Sopron, Várkerület 53.</dd>
+          <dt data-i18n="contact.mail">E-mail</dt><dd><a href="mailto:cafeflowsopron@gmail.com">cafeflowsopron@gmail.com</a></dd>
+          <dt>Facebook</dt><dd><a href="https://www.facebook.com/cafeflowsopron" target="_blank" rel="noopener">facebook.com/cafeflowsopron</a></dd>
+          <dt data-i18n="contact.delivery">Házhozszállítás</dt><dd><a href="https://wolt.com/hu/hun/sopron/restaurant/cafe-flow" target="_blank" rel="noopener">Wolt</a>, <a href="https://www.foodora.hu/restaurant/hfwc/cafe-flow" target="_blank" rel="noopener">foodora</a></dd>
+        </dl>
+        <a class="fl rv" href="https://www.google.com/maps/search/?api=1&amp;query=Cafe%20Flow%20Sopron%20V%C3%A1rker%C3%BClet%2053&amp;query_place_id=ChIJQe7v2eE9bEcRaV_MksBhbnI" target="_blank" rel="noopener"><span class="fl__t" data-i18n="hero.route">Útvonaltervezés</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="foot">
+  <p class="foot__sign" aria-hidden="true"><span class="sign sign--off"><i data-t="Cafe"></i><b data-t=" FLOW"></b></span><span class="sign sign--on"><i><b>C</b><b>a</b><b>f</b><b>e</b></i> <b>F</b><b>L</b><b>O</b><b>W</b></span></p>
+  <div class="foot__grid">
+    <p><span class="foot__k" data-i18n="contact.addr">Cím</span>9400 Sopron, Várkerület 53.</p>
+    <p><span class="foot__k" data-i18n="contact.mail">E-mail</span><a href="mailto:cafeflowsopron@gmail.com">cafeflowsopron@gmail.com</a></p>
+    <p><span class="foot__k">Online</span><a href="https://www.facebook.com/cafeflowsopron" target="_blank" rel="noopener">Facebook</a> · <a href="https://wolt.com/hu/hun/sopron/restaurant/cafe-flow" target="_blank" rel="noopener">Wolt</a> · <a href="https://www.foodora.hu/restaurant/hfwc/cafe-flow" target="_blank" rel="noopener">foodora</a></p>
+  </div>
+  <p class="foot__small"><span data-i18n="foot.company">Üzemeltető: Cafe World Kft.</span> · <span data-i18n="foot.photos">Fotók: Cafe Flow (cafeflow.hu)</span><br><span data-i18n="foot.demo">Bemutató oldal, nem a Cafe Flow hivatalos weboldala.</span></p>
+</footer>
+
+<script src="js/gsap.min.js?v=15" defer></script>
+<script src="js/ScrollTrigger.min.js?v=15" defer></script>
+<script src="js/lenis.min.js?v=15" defer></script>
+<script src="js/main.js?v=15" defer></script>
+</body>
+</html>
