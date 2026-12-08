@@ -361,7 +361,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 
 /* étlap fülek: talpas szavak, a választott alatt neoncső; mellettük a tételek száma */
 .tabs { position: relative; gap: 4px clamp(18px, 2.4vw, 36px); border-bottom: 1px solid rgba(23, 32, 56, .16); padding-bottom: 0; margin-bottom: 38px; }
-.tabs button { border: 0; background: none; padding: 10px 0 15px; font: 300 clamp(1.25rem, 1.75vw, 1.6rem)/1.1 var(--head); letter-spacing: -.005em; color: rgba(23, 32, 56, .42); transition: color .3s; }
+.tabs button { border: 0; background: none; padding: 10px 0 15px; font: 300 clamp(1.25rem, 1.75vw, 1.6rem)/1.1 var(--head); letter-spacing: -.005em; color: rgba(23, 32, 56, .66); transition: color .3s; }
 .tabs button:hover { color: rgba(23, 32, 56, .78); border-color: transparent; }
 .tabs button[aria-selected="true"] { background: none; color: var(--ink); }
 .tabs .tube { height: 2px; background: #5f8bff; box-shadow: 0 0 3px rgba(91, 140, 255, .9), 0 0 12px rgba(91, 140, 255, .55); }
@@ -411,7 +411,7 @@ html.gate-on .lamp { z-index: 92; }
 .gl__off { color: rgba(170, 186, 224, .13); }
 .gl__on { position: absolute; left: 0; top: 0; color: #f5f7fd; text-shadow: 0 0 1px rgba(255, 255, 255, .85), 0 0 10px rgba(91, 140, 255, .8), 0 0 34px rgba(91, 140, 255, .42), 0 0 80px rgba(91, 140, 255, .2); }
 .gate__flow .gl:last-child { margin-right: -.2em; }
-.gate__addr { max-width: none; margin: clamp(12px, 2.4vh, 26px) auto clamp(26px, 5vh, 54px); font-size: 16px; color: rgba(236, 232, 224, .66); }
+.gate__addr { max-width: none; margin: clamp(20px, 3.4vh, 36px) auto clamp(26px, 5vh, 54px); font-size: 16px; color: rgba(236, 232, 224, .66); }
 @keyframes gateCue { 0% { transform: translateY(-5px); opacity: 0; } 35% { opacity: 1; } 100% { transform: translateY(6px); opacity: 0; } }
 @media (max-width: 767px) {
   .gate__sign { font-size: 12.6vw; letter-spacing: .14em; }
@@ -436,7 +436,7 @@ html.gate-on .lamp { z-index: 92; }
 .rev__score strong { font: 300 1.9rem/1 var(--head); color: var(--ink); }
 .rev__star { color: #b8914a; font-size: 15px; }
 .rev__score span:last-child { font-size: 15px; }
-.rev__note { margin: 16px 0 0; font-size: 13px; color: rgba(23, 32, 56, .58); }
+.rev__note { margin: 16px 0 0; font-size: 13px; color: rgba(23, 32, 56, .74); }
 html[lang="hu"] .rev__note { display: none; }
 .rev__ask { margin-top: clamp(44px, 5vw, 64px); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 26px; }
 .rev__ask p { margin: 0; font: 300 1.35rem/1.3 var(--head); color: var(--ink); }
@@ -627,3 +627,28 @@ html.tour-3d .tour__item figcaption { position: absolute; width: 1px; height: 1p
 /* lábléc: a neonfelirat kattintásra kialszik, aztán újra felvillan, mint az igazi */
 .foot__sign { width: fit-content; margin: 0 auto clamp(40px, 6vw, 64px); }
 @media (hover: hover) and (pointer: fine) { .foot__sign { cursor: pointer; } }
+
+/* rendezvény: banánlevelek a szélekben (a pult melletti banánfa miatt); lassan ringatóznak, az egér meglebbenti őket */
+.up { overflow: clip; }
+.bls { position: absolute; inset: 0; pointer-events: none; z-index: 27; }
+.bl { position: absolute; width: var(--w); transform-origin: var(--sx) var(--sy); transform: translate(calc(var(--sx) * -1), calc(var(--sy) * -1)) rotate(var(--r)); }
+.bl__m, .bl__s { display: block; transform-origin: var(--sx) var(--sy); }
+.bl img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 22px rgba(4, 7, 16, .55)); }
+.bl--a, .bl--c { --sx: 96%; --sy: 99%; }
+.bl--b { --sx: 50.8%; --sy: 99%; }
+.bl--a { --w: clamp(150px, 15vw, 220px); left: calc(100% + 40px); top: 7%; }
+.bl--b { --w: clamp(110px, 11vw, 160px); left: -24px; top: 99%; }
+.bl--c { --w: clamp(130px, 13vw, 190px); left: -40px; top: 93%; }
+.bl__s { animation: blSway var(--d, 8s) ease-in-out var(--dl, 0s) infinite alternate; animation-play-state: paused; }
+.bls.is-on .bl__s { animation-play-state: running; }
+.bl--a .bl__s { --d: 7.4s; }
+.bl--b .bl__s { --d: 8.6s; --dl: -3s; }
+.bl--c .bl__s { --d: 9.8s; --dl: -5s; }
+@keyframes blSway { from { transform: rotate(-1.3deg); } to { transform: rotate(1.5deg); } }
+@media (max-width: 1023px) { .bl--c { display: none; } .bl--a { top: 2%; } }
+@media (max-width: 767px) { .bl--a { --w: 120px; left: calc(100% + 20px); top: 1%; } .bl--b { --w: 100px; } }
+@media (prefers-reduced-motion: reduce) { .bl__s { animation: none; } }
+
+/* a kialudt neoncső betűi generált tartalomként (díszítés, nem szöveg) */
+.sign--off [data-t]::before { content: attr(data-t); }
+.sign--off b { font-weight: inherit; }

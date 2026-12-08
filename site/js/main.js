@@ -482,8 +482,8 @@
   }
   function setPhoto(tb, animate) {
     var s = IMG[tb.img];
-    var src = 'img/' + tb.img + '-' + s[s.length - 1] + '.webp?v=12';
-    var srcset = s.map(function (w) { return 'img/' + tb.img + '-' + w + '.webp?v=12 ' + w + 'w'; }).join(', ');
+    var src = 'img/' + tb.img + '-' + s[s.length - 1] + '.webp?v=13';
+    var srcset = s.map(function (w) { return 'img/' + tb.img + '-' + w + '.webp?v=13 ' + w + 'w'; }).join(', ');
     var cap = L(tb.cap);
     if (!animate) { photoImg.srcset = srcset; photoImg.sizes = '(max-width: 1023px) 0px, 40vw'; photoImg.src = src; photoImg.alt = cap; capEl.textContent = cap; return; }
     var pre = new Image(); pre.sizes = '40vw'; pre.srcset = srcset; pre.src = src;
@@ -824,7 +824,7 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src);
     }
-    var im = heroOn, dep = new Image(); dep.decoding = 'async'; dep.src = 'img/hero-depth.webp?v=12';
+    var im = heroOn, dep = new Image(); dep.decoding = 'async'; dep.src = 'img/hero-depth.webp?v=13';
     var lastW = 0, lastH = 0;
     function size() {
       var w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -1310,6 +1310,54 @@
       gsap.timeline({ onComplete: function () { busy = false; } })
         .to(on, { keyframes: [{ opacity: .35, duration: .05 }, { opacity: .9, duration: .06 }, { opacity: .12, duration: .07 }, { opacity: 0, duration: .2 }] })
         .to(on, { keyframes: [{ opacity: .7, duration: .05 }, { opacity: .08, duration: .09 }, { opacity: .95, duration: .04 }, { opacity: .25, duration: .12 }, { opacity: 1, duration: .06 }, { opacity: .6, duration: .05, delay: .25 }, { opacity: 1, duration: .08 }] }, '+=1.2');
+    });
+  })();
+
+  /* ------------------------------------------------------------------ banánlevelek: ha az egér hozzájuk ér, a szár körül meglendülnek (rugó), görgetésre kicsit lemaradnak */
+  (function () {
+    var box = $('.bls'); if (!box) return;
+    var L = $$('.bl', box).map(function (el) {
+      // a levél tengelye a képen: banan2 kb. -25 fokkal dől (a csúcs balra fent van)
+      return { el: el, m: $('.bl__m', el), r: parseFloat(el.style.getPropertyValue('--r')) + (el.classList.contains('bl--b') ? 0 : -25), a: 0, v: 0, last: '' };
+    });
+    var on = false, run = false;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { on = es[0].isIntersecting; box.classList.toggle('is-on', on); }, { rootMargin: '200px 0px' }).observe(box);
+    else box.classList.add('is-on');
+    if (reduced || !canHover) return;
+    function tick() {
+      var dr = Math.min(3, gsap.ticker.deltaRatio()), moving = false;
+      L.forEach(function (o) {
+        if (o.a === 0 && o.v === 0) return;
+        o.v += -o.a * .035 * dr; o.v *= Math.pow(.92, dr); o.a += o.v * dr;
+        o.a = Math.max(-16, Math.min(16, o.a));
+        if (Math.abs(o.a) < .02 && Math.abs(o.v) < .02) o.a = o.v = 0; else moving = true;
+        var t = 'rotate(' + o.a.toFixed(2) + 'deg)'; if (t !== o.last) { o.last = t; o.m.style.transform = t; }
+      });
+      if (!moving) { run = false; gsap.ticker.remove(tick); }
+    }
+    function kick() { if (!run) { run = true; gsap.ticker.add(tick); } }
+    var px = -1e4, py = -1e4;
+    document.addEventListener('pointermove', function (e) {
+      if (!on || (e.pointerType && e.pointerType !== 'mouse')) { px = -1e4; return; }
+      var x = e.clientX, y = e.clientY, dx = x - px, dy = y - py, first = px < -1e3; px = x; py = y; if (first) return;
+      dx = Math.max(-60, Math.min(60, dx)); dy = Math.max(-60, Math.min(60, dy));
+      var hit = false;
+      L.forEach(function (o) {
+        var img = $('img', o.el);
+        // a szár töve a képernyőn = a levél left/top pontja a dobozban
+        var b = box.getBoundingClientRect(), P = [b.left + o.el.offsetLeft, b.top + o.el.offsetTop], len = img.offsetHeight * .95;
+        var ra = (o.r + o.a) * Math.PI / 180, ux = Math.sin(ra), uy = -Math.cos(ra);
+        var qx = x - P[0], qy = y - P[1], t = Math.max(0, Math.min(len, qx * ux + qy * uy));
+        var nx = qx - ux * t, ny = qy - uy * t, d = Math.sqrt(nx * nx + ny * ny), R = img.offsetWidth * .32 + 16;
+        if (d > R) return;
+        var f = (1 - d / R) * (.25 + .75 * t / len), push = dx * Math.cos(ra) + dy * Math.sin(ra);
+        o.v += push * f * .09; hit = true;
+      });
+      if (hit) kick();
+    }, { passive: true });
+    if (lenis) lenis.on('scroll', function (l) {
+      if (!on) return; var vel = Math.max(-30, Math.min(30, l.velocity || 0)); if (Math.abs(vel) < .8) return;
+      L.forEach(function (o, i) { o.v += Math.sin(o.r * Math.PI / 180) * vel * (.006 + i * .002); }); kick();
     });
   })();
 
