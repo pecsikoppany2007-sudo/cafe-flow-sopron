@@ -808,3 +808,92 @@ button.fl { background: none; border: 0; border-radius: 0; cursor: pointer; font
   .mlist--c2 li, .mlist--c3 li { font-size: 14px; }
   .mhead--3 { font-size: 11px; }
 }
+/* ================================================================ v18: nagyobb képek és teljes szélességű képsávok (kopi: a díjnyertes oldalakon a képeken van a hangsúly) */
+:root { --edge: max(var(--gut), calc(50vw - 660px)); }
+.intro, .coffee, .menu, .house, .tour { overflow-x: clip; }
+/* képsáv: egy képernyőnyi fotó, rajta kevés szöveg. Egérrel görgetve a kép lassabban halad (parallax),
+   a teteje és az alja a szomszédos szakasz színében visszahúzódik, középen kifut a szélekig */
+.band { position: relative; height: 100vh; height: 100svh; min-height: 560px; max-height: 1200px; overflow: hidden; background: #0c0a08; color: var(--cream); --bt: var(--navy); --bb: var(--navy); }
+.band__ph { position: absolute; inset: 0; z-index: 26; overflow: hidden; }
+.band__img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.band.is-par .band__img { top: -8%; height: 116%; }
+.band__cov { position: absolute; left: 0; right: 0; z-index: 27; height: 13%; transform: scaleY(0); pointer-events: none; }
+.band__cov--t { top: -1px; background: var(--bt); transform-origin: 50% 0; }
+.band__cov--b { bottom: -1px; background: var(--bb); transform-origin: 50% 100%; }
+.band__txt { position: absolute; z-index: 28; left: var(--edge); }
+.band__txt h2 { margin: 0 0 .5em; color: var(--cream); }
+.band__txt p { color: rgba(236, 229, 214, .86); }
+.band__txt .fl { margin-top: 18px; }
+/* étlap: fekete stúdióháttér, a szöveg a fotó üres felső részén */
+.band--menu .band__img { object-position: 50% 100%; }
+.band--menu .band__txt { top: clamp(108px, 17vh, 190px); width: min(31rem, 40vw); }
+.band--menu .band__txt p { max-width: 36ch; }
+/* rendezvény: a csigalépcső; a szöveg bal oldalt, alatta halk sötétítés */
+.band--up { --bt: var(--cream); --bb: var(--night); background: var(--night); }
+.band--up .band__ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9, 13, 26, .8) 0%, rgba(9, 13, 26, .62) 26%, rgba(9, 13, 26, .2) 48%, rgba(9, 13, 26, 0) 62%), linear-gradient(0deg, rgba(9, 13, 26, .35), rgba(9, 13, 26, 0) 30%); }
+.band--up .band__img { object-position: 46% 50%; }
+.band--up .band__txt { top: 50%; transform: translateY(-50%); width: min(30rem, 36vw); }
+@media (max-width: 767px) {
+  .band { min-height: 520px; }
+  .band--menu .band__txt { top: 96px; right: var(--gut); width: auto; }
+  .band--menu .band__img { object-position: 50% 100%; }
+  .band--up .band__ph::after { background: linear-gradient(0deg, rgba(9, 13, 26, .9) 0%, rgba(9, 13, 26, .7) 30%, rgba(9, 13, 26, 0) 60%); }
+  .band--up .band__img { object-position: 50% 50%; }
+  .band--up .band__txt { top: auto; bottom: 44px; right: var(--gut); transform: none; width: auto; }
+}
+/* étlap szakasz: a világos rész a képsáv után */
+.menu { background: var(--cream); }
+.menu__inner { color: var(--paper-text); }
+/* rendezvény szakasz: a képsáv alatt a két terem nagyban */
+.up { padding: 0; }
+.up__body { position: relative; padding: clamp(90px, 10vw, 150px) var(--gut) clamp(130px, 14vw, 200px); }
+.up__text p { max-width: 30rem; }
+@media (min-width: 1024px) {
+  .intro__ph { grid-column: 6 / 13; margin-right: calc(-1 * var(--edge)); aspect-ratio: 11 / 10; }
+  .coffee__photo { grid-column: 8 / 13; margin-right: calc(-1 * var(--edge)); }
+  .coffee__photo img { aspect-ratio: 3 / 4; object-position: 50% 62%; }
+  .mboard { grid-column: 1 / 7; }
+  .menu__inner .menu__photo { grid-column: 7 / 13; margin-right: calc(-1 * var(--edge)); aspect-ratio: 5 / 4; }
+  .house__s { grid-column: 1 / 6; }
+  .house__packs { grid-column: 6 / 13; margin-right: calc(-1 * var(--edge)); }
+  .house__packs img { aspect-ratio: 4 / 3; object-position: 45% 70%; }
+  .up__grid { align-items: start; }
+  .up__b { grid-column: 1 / 9; grid-row: 1 / 3; margin: 0 0 0 calc(-1 * var(--edge)); }
+  .up__b img { aspect-ratio: 3 / 2; }
+  .up__b figcaption { padding-left: var(--edge); }
+  .up__text { grid-column: 9 / 13; grid-row: 1; padding-top: 4px; }
+  .up__a { grid-column: 9 / 13; grid-row: 2 / 4; margin: clamp(36px, 4vw, 60px) calc(-1 * var(--edge)) 0 0; display: block; align-self: start; }
+  .up__a img { flex: none; height: auto; aspect-ratio: 1; }
+}
+@media (max-width: 1023px) {
+  .up__b { grid-column: 1 / 13; grid-row: 1; margin: 0 calc(-1 * var(--gut)); }
+  .up__b img { aspect-ratio: 3 / 2; }
+  .up__text { grid-column: 1 / 13; grid-row: 2; margin-top: 34px; }
+  .up__a { grid-column: 1 / 13; grid-row: 3; margin: 46px calc(-1 * var(--gut)) 0; display: block; align-self: start; }
+  .up__a img { flex: none; height: auto; aspect-ratio: 1; }
+  .up__a figcaption, .up__b figcaption { padding: 0 var(--gut); font-size: 14px; }
+  /* körbenézés listaként: a fekvő képek a képernyő széléig */
+  html:not(.tour-3d) .tour__item--w { width: calc(100% + 2 * var(--gut)); margin: 0 calc(-1 * var(--gut)); }
+  html:not(.tour-3d) .tour__item--w figcaption { padding: 0 var(--gut); }
+  html:not(.tour-3d) .tour__item--t { width: 78%; }
+}
+@media (max-width: 767px) {
+  .intro__ph { margin: 0 calc(-1 * var(--gut)); }
+  .coffee__photo { margin: 26px calc(-1 * var(--gut)) 10px; }
+  .coffee__photo img { aspect-ratio: 4 / 5; object-position: 50% 62%; }
+  .house__packs { margin: 0 calc(-1 * var(--gut)); }
+  .house__packs img { aspect-ratio: 4 / 3; }
+}
+/* v18 aloldalak: nagyobb képek, a szélig kifutva */
+.ep, .ev, .ev-top { overflow-x: clip; }
+@media (min-width: 1024px) {
+  .ep__photo { margin-right: calc(-1 * max(var(--gut), calc(50vw - 660px + var(--gut)))); }
+  .ev-top__ph { margin-right: calc(-1 * var(--edge)); }
+  .ev__a, .ev__c { margin-left: calc(-1 * var(--edge)); }
+  .ev__a figcaption, .ev__c figcaption { padding-left: var(--edge); }
+}
+@media (max-width: 767px) {
+  .ec__ph { margin: 0 calc(-1 * var(--gut)) 22px; }
+  .ev-top__ph, .ev__a, .ev__b, .ev__c, .ev__d { margin-left: calc(-1 * var(--gut)); margin-right: calc(-1 * var(--gut)); }
+  .ev__a figcaption, .ev__b figcaption, .ev__c figcaption, .ev__d figcaption { padding: 0 var(--gut); }
+}

@@ -17,7 +17,7 @@ hours = cut('  <section class="hours" id="nyitvatartas">', '  </section>')
 foot = cut('<footer class="foot" id="foot">', '</footer>')
 scripts = cut('<script src="js/gsap.min.js', '<script src="js/main.js?v=15" defer></script>')
 grid = cut('<div class="grid-lines"', '</div></div>')
-V = '?v=15'
+V = '?v=18'
 
 def head(title, desc):
     return f'''<!doctype html>
@@ -88,7 +88,7 @@ etlap_main = f'''  <section class="ep-top">
         <div class="ep__list" id="epList"></div>
         <div class="msearch__out" id="mqo" hidden></div>
         <figure class="menu__photo ep__photo" id="menuPhoto">
-          <img src="img/tukortojas-1400.webp{V}" srcset="img/tukortojas-800.webp{V} 800w, img/tukortojas-1400.webp{V} 1400w" sizes="(max-width: 767px) 100vw, 30vw" alt="Tükörtojás a serpenyőben" width="1200" height="800" decoding="async">
+          <img src="img/tukortojas-1400.webp{V}" srcset="img/tukortojas-800.webp{V} 800w, img/tukortojas-1400.webp{V} 1400w, img/tukortojas-2000.webp{V} 2000w" sizes="(max-width: 767px) 100vw, 64vw" alt="Tükörtojás a serpenyőben" width="1200" height="800" decoding="async">
         </figure>
       </div>
     </div>
@@ -103,7 +103,7 @@ ev_main = f'''  <section class="ev-top" id="emelet">
         <a class="fl rv" href="#ajanlat"><span class="fl__t" data-i18n="ask.title">Ajánlatkérés</span></a>
       </div>
       <figure class="ev-top__ph ph">
-        {pic('csiga', [800, 1400, 2000], 2560, 1707, 'A csigalépcső és a leopárdszobor', 'alt.csiga', '(max-width: 767px) 100vw, 46vw', eager=True)}
+        {pic('csiga', [800, 1400, 2000, 2560], 2560, 1707, 'A csigalépcső és a leopárdszobor', 'alt.csiga', '(max-width: 1023px) 100vw, 92vw', eager=True)}
       </figure>
     </div>
   </section>
@@ -111,7 +111,7 @@ ev_main = f'''  <section class="ev-top" id="emelet">
   <section class="ev" data-cur="light">
     <div class="ev__grid">
       <figure class="ev__a ph rv-img">
-        {pic('emelet', [800, 1400], 2560, 2560, 'A felső szint világos terme', 'alt.emelet', '(max-width: 767px) 100vw, 44vw')}
+        {pic('emelet', [800, 1400, 2000], 2560, 2560, 'A felső szint világos terme', 'alt.emelet', '(max-width: 1023px) 100vw, 50vw')}
         <figcaption data-i18n="cap.emelet">A felső szint</figcaption>
       </figure>
       <div class="ev__fact">
@@ -120,14 +120,14 @@ ev_main = f'''  <section class="ev-top" id="emelet">
         <p class="rv" data-i18n="ev.p2">A terem leválasztható, az asztalokat pedig úgy rendezzük, ahogy kéred.</p>
       </div>
       <figure class="ev__b ph rv-img">
-        {pic('emelet2', [800, 1400], 1707, 2560, 'Párnázott pad és kerek asztalok az emeleti teremben', 'alt.emelet2', '(max-width: 767px) 100vw, 30vw')}
+        {pic('emelet2', [800, 1400, 1707], 1707, 2560, 'Párnázott pad és kerek asztalok az emeleti teremben', 'alt.emelet2', '(max-width: 1023px) 100vw, 30vw')}
       </figure>
       <figure class="ev__c ph rv-img">
-        {pic('kulonterem', [800, 1400], 2560, 1709, 'A különterem tapétás fala és tölgy komódja', 'alt.kulonterem', '(max-width: 767px) 100vw, 56vw')}
+        {pic('kulonterem', [800, 1400, 2000, 2560], 2560, 1709, 'A különterem tapétás fala és tölgy komódja', 'alt.kulonterem', '(max-width: 1023px) 100vw, 66vw')}
         <figcaption data-i18n="cap.kulonterem">A különterem</figcaption>
       </figure>
       <figure class="ev__d ph rv-img">
-        {pic('sarok', [800, 1400], 1707, 2560, 'Fotelek egy kerek asztalnál az emeleten', 'alt.sarok', '(max-width: 767px) 100vw, 26vw')}
+        {pic('sarok', [800, 1400, 1707], 1707, 2560, 'Fotelek egy kerek asztalnál az emeleten', 'alt.sarok', '(max-width: 1023px) 100vw, 30vw')}
       </figure>
       <div class="ev__ask" id="ajanlat">
         <h2 class="lm" data-i18n="ask.title">Ajánlatkérés</h2>

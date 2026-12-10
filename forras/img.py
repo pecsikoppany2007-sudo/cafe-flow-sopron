@@ -1,4 +1,4 @@
-# Photos from cafeflow.hu -> WebP 800/1400/2000 (never upscaled). Light shared grading only.
+# Photos from cafeflow.hu -> WebP 800/1400/2000/2560 (never upscaled; 2560 since v18 for the bigger photos). Light shared grading only.
 from PIL import Image, ImageEnhance
 import json
 R = 'raw/cf-2024-02-'
@@ -36,7 +36,7 @@ for name, (src, crop) in J.items():
     if crop: im = im.crop(crop)
     im = ImageEnhance.Contrast(im).enhance(1.03)
     w0, h0 = im.size
-    sizes = [s for s in (800, 1400, 2000) if s < w0] + [min(w0, 2000)]
+    sizes = [s for s in (800, 1400, 2000, 2560) if s < w0] + [min(w0, 2560)]
     sizes = sorted(set(sizes))
     for s in sizes:
         h = round(h0 * s / w0)

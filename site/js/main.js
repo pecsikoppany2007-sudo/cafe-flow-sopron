@@ -76,7 +76,7 @@
       'hours.title': 'Öffnungszeiten', 'hours.mt': 'Montag–Donnerstag', 'hours.fr': 'Freitag', 'hours.sa': 'Samstag', 'hours.su': 'Sonntag',
       'contact.title': 'Kontakt', 'contact.addr': 'Adresse', 'contact.mail': 'E-Mail', 'contact.delivery': 'Lieferung',
       'foot.company': 'Betreiber: Cafe World Kft.', 'foot.photos': 'Fotos: Cafe Flow (cafeflow.hu)', 'foot.demo': 'Demoseite, nicht die offizielle Website von Cafe Flow.',
-      'alt.pult': 'Die Theke mit der Wendeltreppe und der Bananenstaude', 'alt.latte': 'Latte Art neben einem Croissant', 'alt.csiga': 'Die Wendeltreppe und die Leopardenfigur', 'alt.emelet': 'Der helle Raum im Obergeschoss', 'alt.kulonterem': 'Der separate Raum mit Tapete und Eichenkommode', 'alt.terasz': 'Die Terrasse an der Grabenrunde unter dem blauen Schild', 'alt.csomagok': 'Kaffee- und Teepackungen von Cafe Flow', 'alt.falfestes': 'Das Erdgeschoss bei den bemalten Wandpaneelen, mit blauer Samtbank',
+      'alt.pult': 'Die Theke mit der Wendeltreppe und der Bananenstaude', 'alt.latte': 'Latte Art neben einem Croissant', 'alt.csiga': 'Die Wendeltreppe und die Leopardenfigur', 'alt.savItalok': 'Sandwich, Kekse, Kaffee, Cocktails und Kuchen in einer Reihe auf einem schwarzen Tisch', 'alt.emelet': 'Der helle Raum im Obergeschoss', 'alt.kulonterem': 'Der separate Raum mit Tapete und Eichenkommode', 'alt.terasz': 'Die Terrasse an der Grabenrunde unter dem blauen Schild', 'alt.csomagok': 'Kaffee- und Teepackungen von Cafe Flow', 'alt.falfestes': 'Das Erdgeschoss bei den bemalten Wandpaneelen, mit blauer Samtbank',
       'today': 'Heute {h}', 'closedToday': 'Heute geschlossen',
       'now.open': 'Jetzt geöffnet, bis {c}.', 'now.before': 'Jetzt geschlossen, heute öffnen wir um {o}.', 'now.after': 'Jetzt geschlossen, morgen öffnen wir um {o}.',
       'tour.title': 'Rundgang', 'tour.p': 'Wir beginnen auf der Terrasse und gehen über die Wendeltreppe ins Obergeschoss.', 'tour.c5': 'Der Fuß der Wendeltreppe mit der Leopardenfigur', 'tour.c6': 'Der Raum im Obergeschoss', 'alt.leopard': 'Die Leopardenfigur und die Bananenstaude am Fuß der Wendeltreppe', 'alt.emelet2': 'Gepolsterte Bank und runde Tische im Raum oben',
@@ -133,7 +133,7 @@
       'hours.title': 'Opening hours', 'hours.mt': 'Monday–Thursday', 'hours.fr': 'Friday', 'hours.sa': 'Saturday', 'hours.su': 'Sunday',
       'contact.title': 'Contact', 'contact.addr': 'Address', 'contact.mail': 'Email', 'contact.delivery': 'Delivery',
       'foot.company': 'Run by Cafe World Kft.', 'foot.photos': 'Photos: Cafe Flow (cafeflow.hu)', 'foot.demo': 'Demo page, not the official Cafe Flow website.',
-      'alt.pult': 'The counter with the spiral staircase and the banana plant', 'alt.latte': 'Latte art next to a croissant', 'alt.csiga': 'The spiral staircase and the leopard statue', 'alt.emelet': 'The bright room upstairs', 'alt.kulonterem': 'The private room with wallpaper and an oak sideboard', 'alt.terasz': 'The terrace on Várkerület under the blue sign', 'alt.csomagok': 'Cafe Flow coffee and tea packs', 'alt.falfestes': 'Downstairs by the painted wall panels, with the blue velvet bench',
+      'alt.pult': 'The counter with the spiral staircase and the banana plant', 'alt.latte': 'Latte art next to a croissant', 'alt.csiga': 'The spiral staircase and the leopard statue', 'alt.savItalok': 'A sandwich, biscuits, coffees, cocktails and cakes in a row on a black table', 'alt.emelet': 'The bright room upstairs', 'alt.kulonterem': 'The private room with wallpaper and an oak sideboard', 'alt.terasz': 'The terrace on Várkerület under the blue sign', 'alt.csomagok': 'Cafe Flow coffee and tea packs', 'alt.falfestes': 'Downstairs by the painted wall panels, with the blue velvet bench',
       'today': 'Today {h}', 'closedToday': 'Closed today',
       'now.open': 'Open now, until {c}.', 'now.before': 'Closed now, we open today at {o}.', 'now.after': 'Closed now, we open tomorrow at {o}.',
       'tour.title': 'Look around', 'tour.p': 'We start on the terrace and take the spiral staircase upstairs.', 'tour.c5': 'The foot of the spiral staircase, with the leopard statue', 'tour.c6': 'The room upstairs', 'alt.leopard': 'The leopard statue and the banana plant at the foot of the spiral staircase', 'alt.emelet2': 'Upholstered bench and round tables in the room upstairs',
@@ -323,7 +323,7 @@
         ], note: ['A palackos italokra 50 Ft betétdíj jön.', 'Auf Flaschen kommen 50 Ft Pfand.', 'Bottles carry a 50 Ft deposit.'] }
       ] }
   ];
-  var IMG = { tukortojas: [800, 1400], granola: [800, 1400], lepeny: [800, 1400], szendvics: [800, 1400], suti: [800, 1400], matcha: [800, 1400], cappuccino: [800, 1400], italok: [800, 1400], pult2: [800, 1400], latte: [800, 1400] };
+  var IMG = { tukortojas: [800, 1400, 2000], granola: [800, 1400, 2000], lepeny: [800, 1400, 2000], szendvics: [800, 1400, 2000], suti: [800, 1400, 2000], matcha: [800, 1400, 2000], cappuccino: [800, 1400, 2000], italok: [800, 1400, 2000], pult2: [800, 1400, 2000], latte: [800, 1400, 2000] };
 
   /* ------------------------------------------------------------------ nyelv */
   var LI = { hu: 0, de: 1, en: 2 };
@@ -487,7 +487,7 @@
   if (photo) { capEl = document.createElement('figcaption'); photo.appendChild(capEl); }
   function imgSet(key) {
     var s = IMG[key];
-    return { src: 'img/' + key + '-' + s[s.length - 1] + '.webp?v=17', srcset: s.map(function (w) { return 'img/' + key + '-' + w + '.webp?v=17 ' + w + 'w'; }).join(', ') };
+    return { src: 'img/' + key + '-' + s[s.length - 1] + '.webp?v=18', srcset: s.map(function (w) { return 'img/' + key + '-' + w + '.webp?v=18 ' + w + 'w'; }).join(', ') };
   }
   function money(p) { return p ? p.toLocaleString('hu-HU').replace(/ /g, ' ') : ''; }
   function itemLi(id, nm, ds, priceHtml) {
@@ -531,7 +531,7 @@
     if (!photo || photoCat === c) return;
     photoCat = c;
     var im = imgSet(c.img), cap = L(c.cap);
-    var sizes = HOME ? '(max-width: 1023px) 0px, 40vw' : '(max-width: 767px) 100vw, 30vw';
+    var sizes = HOME ? '(max-width: 1023px) 0px, 56vw' : '(max-width: 767px) 100vw, 64vw';
     if (!animate) { if (photoImg.getAttribute('srcset') !== im.srcset) { photoImg.sizes = sizes; photoImg.srcset = im.srcset; photoImg.src = im.src; } photoImg.alt = cap; capEl.textContent = cap; return; }
     var pre = new Image(); pre.sizes = sizes; pre.srcset = im.srcset; pre.src = im.src;
     gsap.to([photoImg, capEl], { opacity: 0, duration: .22, ease: 'power1.in', overwrite: true, onComplete: function () {
@@ -947,7 +947,7 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src);
     }
-    var im = heroOn, dep = new Image(); dep.decoding = 'async'; dep.src = 'img/hero-depth.webp?v=17';
+    var im = heroOn, dep = new Image(); dep.decoding = 'async'; dep.src = 'img/hero-depth.webp?v=18';
     var lastW = 0, lastH = 0;
     function size() {
       var w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -1132,7 +1132,7 @@
       bc.globalAlpha = 1; tc.clearRect(0, 0, CW, CH);
       return true;
     }
-    var img = new Image(); img.decoding = 'async'; img.src = 'img/hero-fog.webp?v=17';
+    var img = new Image(); img.decoding = 'async'; img.src = 'img/hero-fog.webp?v=18';
     var ok = false, vis = true, run = false, dirty = true, hasMask = false, lastWipe = 0, lastDecay = 0, drops = [], nextDrop = 0, autoT = null;
     var hint = $('#heroHint'), wiped = 0, hintOff = false;
     function compose() {
@@ -1472,6 +1472,30 @@
         gsap.to(img, { scale: 1, duration: 2.6, ease: 'power3.out', clearProps: 'transform', onComplete: function () { img.style.willChange = ''; } });
       } });
     });
+    // v18 képsávok: egérrel (széles képernyőn) a fotó lassabban halad, mint az oldal, a teteje és az alja a szomszéd szakasz
+    // színében visszahúzódik, középen a szélekig ér. Érintőképernyőn nincs görgetéshez kötött mozgás, csak a beállás.
+    $$('.band').forEach(function (band) {
+      var img = $('.band__img', band), cov = $$('.band__cov', band);
+      if (!(canHover && innerWidth >= 1024)) {
+        gsap.set(img, { scale: 1.06 });
+        ScrollTrigger.create({ trigger: band, start: 'top 82%', once: true, onEnter: function () {
+          gsap.to(img, { scale: 1, duration: 2.6, ease: 'power3.out', clearProps: 'transform' });
+        } });
+        return;
+      }
+      band.classList.add('is-par');
+      var last = -1;
+      function bandDraw(p) {
+        if (Math.abs(p - last) < .0004) return; last = p;
+        var e = Math.abs(2 * p - 1);
+        img.style.transform = 'translate3d(0,' + ((p - .5) * 16 / 1.16).toFixed(3) + '%,0)';
+        cov[0].style.transform = cov[1].style.transform = 'scaleY(' + e.toFixed(4) + ')';
+      }
+      bandDraw(0);
+      ScrollTrigger.create({ trigger: band, start: 'top bottom', end: 'bottom top', scrub: lenis ? true : .45,
+        onToggle: function (s) { var w = s.isActive ? 'transform' : ''; img.style.willChange = w; cov[0].style.willChange = w; cov[1].style.willChange = w; },
+        onUpdate: function (s) { bandDraw(s.progress); } });
+    });
     // bemutatkozás (egérrel, széles képernyőn): a fotó előbb egyedül, középen tűnik fel, aztán a helyére csúszik, és mellette sorban megjelenik a szöveg
     (function () {
       var sec = $('#rolunk'), ph = $('#introPh'); if (!ph) return;
@@ -1562,7 +1586,7 @@
     drum.textContent = ''; T3.sl = [];
     if (!T3.on) { tour.style.removeProperty('--tour-h'); gsap.set(spin, { clearProps: 'transform' }); return; }
     // egyforma magas képek, a szélességük a saját arányukból; a rés ívhosszban mindenhol ugyanannyi
-    var h = Math.min(innerHeight * .46, innerWidth * .27), R = Math.min(innerWidth * .34, h * 1.4), gap = 24 / R, dpr = Math.min(2, devicePixelRatio || 1);
+    var h = Math.min(innerHeight * .56, innerWidth * .33), R = Math.min(innerWidth * .4, h * 1.4), gap = 24 / R, dpr = Math.min(2, devicePixelRatio || 1);
     var rise = innerHeight * .2 / (Math.PI / 3);
     T3.R = R; T3.th = []; T3.ys = [];
     tour.style.setProperty('--tour-h', Math.round(innerHeight * (1 + (tItems.length - 1) * .62 + .3)) + 'px');
