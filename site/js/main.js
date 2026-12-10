@@ -487,7 +487,7 @@
   if (photo) { capEl = document.createElement('figcaption'); photo.appendChild(capEl); }
   function imgSet(key) {
     var s = IMG[key];
-    return { src: 'img/' + key + '-' + s[s.length - 1] + '.webp?v=19', srcset: s.map(function (w) { return 'img/' + key + '-' + w + '.webp?v=19 ' + w + 'w'; }).join(', ') };
+    return { src: 'img/' + key + '-' + s[s.length - 1] + '.webp?v=20', srcset: s.map(function (w) { return 'img/' + key + '-' + w + '.webp?v=20 ' + w + 'w'; }).join(', ') };
   }
   function money(p) { return p ? p.toLocaleString('hu-HU').replace(/ /g, ' ') : ''; }
   function itemLi(id, nm, ds, priceHtml) {
@@ -947,7 +947,7 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src);
     }
-    var im = heroOn, dep = new Image(); dep.decoding = 'async'; dep.src = 'img/hero-depth.webp?v=19';
+    var im = heroOn, dep = new Image(); dep.decoding = 'async'; dep.src = 'img/hero-depth.webp?v=20';
     var lastW = 0, lastH = 0;
     function size() {
       var w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -1132,7 +1132,7 @@
       bc.globalAlpha = 1; tc.clearRect(0, 0, CW, CH);
       return true;
     }
-    var img = new Image(); img.decoding = 'async'; img.src = 'img/hero-fog.webp?v=19';
+    var img = new Image(); img.decoding = 'async'; img.src = 'img/hero-fog.webp?v=20';
     var ok = false, vis = true, run = false, dirty = true, hasMask = false, lastWipe = 0, lastDecay = 0, drops = [], nextDrop = 0, autoT = null;
     var hint = $('#heroHint'), wiped = 0, hintOff = false;
     function compose() {
@@ -1585,7 +1585,16 @@
     });
     return (best || top || { u: img.getAttribute('src') }).u;
   }
-  function tourPaint() { if (T3.near) T3.sl.forEach(function (s) { if (!s.bg) { s.bg = 1; s.el.style.backgroundImage = 'url("' + s.u + '")'; } }); }
+  // a csíkok háttérképét csak előre dekódolva kapcsoljuk be, hogy görgetés közben ne a raszterezés dekódoljon (első betöltéskor akadt)
+  function tourPaint() {
+    if (!T3.near) return;
+    var urls = {}; T3.sl.forEach(function (s) { if (!s.bg) urls[s.u] = 1; });
+    Object.keys(urls).forEach(function (u) {
+      var im = new Image(); im.decoding = 'async'; im.src = u; (T3.keep = T3.keep || []).push(im);
+      var go = function () { T3.sl.forEach(function (s) { if (!s.bg && s.u === u) { s.bg = 1; s.el.style.backgroundImage = 'url("' + u + '")'; } }); };
+      (im.decode ? im.decode() : Promise.resolve()).then(go, go);
+    });
+  }
   function tourLayout() {
     T3.on = tourWant();
     html.classList.toggle('tour-3d', T3.on);
@@ -1640,7 +1649,7 @@
     // fény szemből: a henger oldalán a csíkok sötétebbek, a perem előtt elhalványulnak (nem látszik élére fordult kép)
     T3.sl.forEach(function (s) {
       var dd = Math.abs(s.a - th) * 180 / Math.PI, o = Math.max(0, Math.min(1, (88 - dd) / 24)).toFixed(3), m = Math.min(.82, (1 - Math.cos(Math.min(dd, 90) * Math.PI / 180)) * 1.25).toFixed(3);
-      if (o !== s.o) { s.o = o; s.el.style.opacity = o; }
+      if (o !== s.o) { s.o = o; s.el.style.opacity = o; s.el.style.visibility = o === '0.000' ? 'hidden' : ''; }
       if (m !== s.m) { s.m = m; s.el.style.setProperty('--dim', m); }
     });
     tourCap(f < .5 ? i0 : i0 + 1);
