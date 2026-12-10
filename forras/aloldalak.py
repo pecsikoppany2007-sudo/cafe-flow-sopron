@@ -15,9 +15,9 @@ nav = nav.replace('<a class="nav__brand" href="#top"', '<a class="nav__brand" hr
 nav = nav.replace('<a href="#kave" data-i18n="nav.coffee">', '<a href="/#kave" data-i18n="nav.coffee">')
 hours = cut('  <section class="hours" id="nyitvatartas">', '  </section>')
 foot = cut('<footer class="foot" id="foot">', '</footer>')
-scripts = cut('<script src="js/gsap.min.js', '<script src="js/main.js?v=15" defer></script>')
+V = '?v=19'
+scripts = cut('<script src="js/gsap.min.js', '<script src="js/main.js' + V + '" defer></script>')
 grid = cut('<div class="grid-lines"', '</div></div>')
-V = '?v=18'
 
 def head(title, desc):
     return f'''<!doctype html>

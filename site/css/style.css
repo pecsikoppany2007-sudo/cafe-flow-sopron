@@ -897,3 +897,76 @@ button.fl { background: none; border: 0; border-radius: 0; cursor: pointer; font
   .ev-top__ph, .ev__a, .ev__b, .ev__c, .ev__d { margin-left: calc(-1 * var(--gut)); margin-right: calc(-1 * var(--gut)); }
   .ev__a figcaption, .ev__b figcaption, .ev__c figcaption, .ev__d figcaption { padding: 0 var(--gut); }
 }
+/* ================================================================ v19: kisebb betűk (kopi 2026-12-10: címek, szövegek, feliratok kb. 12–15%-kal kisebbek; a menüpontok maradnak) */
+body { font-size: 15.5px; }
+.small { font-size: 14px; }
+h2, .up__text h2, .house h2 { font-size: clamp(1.8rem, 2.8vw, 2.7rem); }
+.intro__text h2 { font-size: clamp(1.95rem, 3.3vw, 3rem); }
+h3 { font-size: clamp(1.2rem, 1.6vw, 1.42rem); }
+.coffee__flav h3 { font-size: clamp(1.45rem, 2.2vw, 1.95rem); }
+.fl__t { font-size: clamp(1.15rem, 1.4vw, 1.32rem); }
+.ph figcaption, .menu__photo figcaption, .rq figcaption { font-size: 13px; }
+.tour__item figcaption { font-size: 13.5px; }
+.tour__head p { font-size: 16px; }
+html.tour-3d .tour__now { font-size: 1.25rem; }
+.intro__rating strong { font-size: 2.1rem; }
+.rev__score strong { font-size: 1.65rem; }
+.rq__q { font-size: clamp(1.35rem, 2.3vw, 2rem); }
+.rev__ask p { font-size: 1.2rem; }
+.mboard__list a { font-size: clamp(1.2rem, 1.7vw, 1.55rem); }
+.tabs button, .roast button { font-size: clamp(1.05rem, 1.3vw, 1.25rem); }
+.roast__note, .flav li, .beans li { font-size: 15px; }
+.mlist .ds { font-size: 13px; }
+.htable { font-size: 17px; }
+.msearch input { font-size: 1.15rem; }
+.ep-top h1, .ev-top h1 { font-size: clamp(2.3rem, 4.6vw, 3.8rem); }
+.ec__h { font-size: clamp(1.8rem, 2.7vw, 2.5rem); }
+.ep__idx a { font-size: 1.17rem; }
+.ev__n { font-size: clamp(4.2rem, 8.8vw, 7.6rem); }
+.ev__nl { font-size: 15px; }
+@media (max-width: 767px) {
+  body { font-size: 15.5px; }
+  h2, .up__text h2, .house h2 { font-size: clamp(1.7rem, 7.4vw, 2.1rem); }
+  .intro__text h2 { font-size: clamp(1.8rem, 7.8vw, 2.2rem); }
+  .fl__t { font-size: 1.15rem; }
+  .tabs button { font-size: 1.08rem; }
+  .flav li { font-size: 14px; }
+  .msearch input { font-size: 1.05rem; }
+}
+/* v19 étlap-sáv: a minta és a kék sáv kikerült; alul a világos étlap-rész húzódik bele a képbe, visszafogottabban */
+.band--menu { --bb: var(--cream); }
+.band--menu .band__cov { height: 7%; }
+/* v19 rendezvény: kisebb üres sáv a képek alatt; a bal oldali banántő mindhárom levele a képernyőn belül */
+@media (min-width: 1024px) {
+  .up__a { grid-row: 2; }
+  .up__body { padding-bottom: clamp(212px, 17.4vw, 240px); }
+  .plant { --k: .74; }
+  .plant--l { left: 52px; bottom: 10px; }
+  .plant--r { bottom: 26px; }
+}
+
+/* v19: a csigalépcső beleolvad az éjszakába: a stage teteje, alja és jobb széle sötétbe fut, így a képek a sötétből jönnek elő és oda tűnnek el,
+   nem a képernyő széle vágja el őket. Két rögzített, saját rétegű színátmenet-sáv fent és lent (mask-image helyett: az képkockánként 30 ms volt). */
+html.tour-3d .tour__stage::before, html.tour-3d .tour__stage::after { content: ''; position: absolute; left: 0; right: 0; height: 24%; z-index: 1; pointer-events: none; transform: translateZ(0); }
+html.tour-3d .tour__stage::before { top: 0; background: linear-gradient(to bottom, var(--night) 8%, rgba(14, 20, 36, 0)); }
+html.tour-3d .tour__stage::after { bottom: 0; background: linear-gradient(to top, var(--night) 8%, rgba(14, 20, 36, 0)); }
+
+/* v19: Kávé és tea haza: a kivágott csomagok egy polcon állnak. A polc széle egy 1 px-es sárgaréz vonal a képernyő teljes szélességében,
+   a szöveg ugyanarra a polcra áll. A kép alja (árnyék) a vonal alá lóg, ezért a negatív alsó margó (a kép szélességének %-a). */
+.house__grid { align-items: end; }
+.house__s { grid-column: 1 / 5; grid-row: 1; padding-bottom: 34px; }
+.house__shelf { grid-column: 5 / 13; grid-row: 1; position: relative; margin: 0 calc(-1 * var(--edge)) 0 0; }
+.house__shelf .house__packs { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: fill; margin: 0 0 -2.7%; position: relative; z-index: 1; }
+.house__shelf::after { content: ''; position: absolute; left: -100vw; right: 0; bottom: 0; height: 1px; background: rgba(176, 138, 70, .5); }
+@media (min-width: 1024px) and (max-width: 1279px) { .house__s { grid-column: 1 / 6; } .house__shelf { grid-column: 6 / 13; } }
+@media (max-width: 1023px) {
+  .house__shelf { grid-column: 1 / 13; grid-row: 1; margin: 0 calc(-.5 * var(--gut)); }
+  .house__s { grid-column: 1 / 13; grid-row: 2; margin-top: 0; padding-bottom: 0; }
+  .house__grid { row-gap: clamp(48px, 9vw, 80px); }
+}
+/* a polc vonala választja el a véleményektől: a régi elválasztó vonal nem kell, kevesebb üres hely */
+.house { padding-bottom: clamp(56px, 6vw, 84px); }
+.rev__in { border-top: 0; }
+/* v19: a bal növény három levele legyezőként szétnyílik, egyik sem bújik a kép mögé; a hátsó levél világosabb, hogy látszódjon */
+@media (min-width: 1024px) { .plant--l { --k: .68; } }
+.plant--l .bl--back img { filter: brightness(.82) saturate(.95) drop-shadow(0 14px 18px rgba(4, 7, 16, .5)); }

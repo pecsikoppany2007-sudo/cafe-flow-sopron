@@ -12,20 +12,14 @@ J = {
   'emelet2':   (R + 'FMZ1127_full-min-scaled.jpg', None),
   'kulonterem':(R + 'FUM3165__szin_full-min-min-scaled.jpeg', None),
   'falfestes': (R + 'FUM3139__szin_full-min-scaled.jpeg', None),
-  'pult2':     (R + 'FUM3147__szin_full-min-min-scaled.jpeg', None),
   'vitrin':    (R + 'FMZ1142_full-min-scaled.jpg', None),
   'sarok':     (R + 'FMZ1128_full-min-scaled.jpg', None),
   'ajto':      (R + 'FMZ1153_full-min-scaled.jpg', None),
   'terasz':    (R + 'Nevtelen-terv-3-min.png', None),
-  'csomagok':  (R + 'FMZ1115_full-min-1-scaled.jpg', None),
   'tukortojas':('raw/flow-up-tukortojas.png', None),  # muapi 4x
   'granola':   ('raw/flow-up-granola.png', None),  # muapi 4x
   'lepeny':    ('raw/flow-up-lepeny.png', None),  # muapi 4x
-  'szendvics': (R + 'FMZ1079_full-min-scaled.jpeg', None),
   'suti':      (R + 'FMZ0974_full-min-scaled.jpg', None),
-  'matcha':    (R + 'FMZ0989_full-min-scaled.jpg', None),
-  'italok':    (R + 'FMZ1067_full-min-scaled.jpg', None),
-  'cappuccino':(R + 'FMZ6697-min-scaled.jpeg', None),
 }
 meta = {}
 import sys

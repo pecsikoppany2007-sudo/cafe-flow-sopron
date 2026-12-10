@@ -60,13 +60,20 @@ sig_a = np.concatenate([np.repeat(glow[:1], E, 0), glow], 0)[..., None]
 sign_img = Image.fromarray((np.dstack([sig_rgb, sig_a]).clip(0, 1) * 255 + .5).astype(np.uint8), 'RGBA')
 H = H + E
 
-for w in (1000, 1600, 2400):
+# v19: 2560 (eredeti) és 2880 (Lanczos + élesítés, Retina 1440-hez; élesebb, mint ha a böngésző nagyítana)
+for w in (1000, 1600, 2400, 2560, 2880):
     h = round(H * w / W)
+    def rs(im):
+        if w == W: return im
+        r = im.resize((w, h), Image.LANCZOS)
+        if w > W:
+            if r.mode == 'RGBA':
+                rgb = r.convert('RGB').filter(ImageFilter.UnsharpMask(1.4, 38, 2)); rgb.putalpha(r.getchannel('A')); return rgb
+            return r.filter(ImageFilter.UnsharpMask(1.4, 38, 2))
+        return r
     for name, im, q in (('on', src, 74), ('off', off_img, 70)):
-        im.resize((w, h), Image.LANCZOS).save(f'site/img/hero-{name}-{w}.webp', quality=q, method=6)
-    sign_img.resize((w, h), Image.LANCZOS).save(f'site/img/hero-sign-{w}.webp', quality=80, method=6)
-off_img.resize((1000, round(H*1000/W))).save('/tmp/claude-0/-home-claude/e3f0d62b-c561-5e49-a9aa-09921a6f53ff/scratchpad/off.jpg')
-Image.alpha_composite(off_img.convert('RGBA'), sign_img).convert('RGB').resize((1000, round(H*1000/W))).save('/tmp/claude-0/-home-claude/e3f0d62b-c561-5e49-a9aa-09921a6f53ff/scratchpad/signon.jpg')
+        rs(im).save(f'site/img/hero-{name}-{w}.webp', quality=q, method=6)
+    rs(sign_img).save(f'site/img/hero-sign-{w}.webp', quality=80, method=6)
 
 # mélységtérkép: ugyanannyi sor fölé, a felső sor elmosott értékével (a fal távol van)
 dm = np.asarray(Image.open('forras/hero-depth-v6.webp').convert('L')).astype(np.float32) / 255

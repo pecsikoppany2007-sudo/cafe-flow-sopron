@@ -226,7 +226,7 @@
         ['Mézes-mustáros csirkés', 'Hähnchen mit Honig-Senf', 'Honey mustard chicken', 2390],
         ['Parajos-fetás', 'Spinat und Feta', 'Spinach and feta', 2290]
       ] }] },
-    { id: 'szendvics', l: ['Saláták, szendvicsek', 'Salate, Sandwiches', 'Salads, sandwiches'], img: 'szendvics', cap: ['Szendvics és desszert', 'Sandwich und Dessert', 'Sandwich and dessert'],
+    { id: 'szendvics', l: ['Saláták, szendvicsek', 'Salate, Sandwiches', 'Salads, sandwiches'], img: 'salata', cap: ['Szendvics és cézár saláta', 'Sandwich und Caesar Salad', 'Sandwich and Caesar salad'],
       g: [{ items: [
         ['Cézár saláta', 'Caesar Salad', 'Caesar salad', 2590, 'Római saláta, paradicsom, parmezán, pirított kenyérkocka, cézár salátaöntet', 'Römersalat, Tomate, Parmesan, Croûtons, Caesar-Dressing', 'Romaine, tomato, parmesan, croutons, Caesar dressing'],
         ['Cézár saláta csirkecsíkokkal', 'Caesar Salad mit Hähnchenstreifen', 'Caesar salad with chicken strips', 3690],
@@ -242,7 +242,7 @@
       ], note: ['Szendvicseinket frissen készítjük.', 'Die Sandwiches machen wir frisch.', 'We make the sandwiches fresh.'] }] },
     { id: 'suti', l: ['Sütemények', 'Kuchen', 'Cakes'], img: 'suti', cap: ['Torta és cappuccino', 'Torte und Cappuccino', 'Cake and cappuccino'],
       g: [{ text: ['A süteményeket a pultnál, a vitrinben választhatod ki. Van vegán és mentes is. A kínálat naponta változik, októberben például somlói galuska, pisztáciás tiramisu, répatorta, citromkrémes málnás szelet és vegán pisztáciás-vaníliás kocka is volt.', 'Die Kuchen suchst du dir an der Theke in der Vitrine aus. Es gibt auch vegane und freie-von Kuchen. Das Angebot wechselt täglich, im Oktober gab es zum Beispiel Somlói Galuska, Pistazien-Tiramisu, Karottenkuchen, Zitronencreme-Himbeer-Schnitte und vegane Pistazien-Vanille-Würfel.', 'You choose cakes at the counter from the display. There are vegan and free-from ones too. The selection changes daily; in October it included Somlói galuska, pistachio tiramisu, carrot cake, lemon cream and raspberry slice, and vegan pistachio vanilla squares.'] }] },
-    { id: 'jeges', l: ['Jeges italok', 'Kalte Getränke', 'Cold drinks'], img: 'matcha', cap: ['Jeges matcha és keksz', 'Eis-Matcha und Kekse', 'Iced matcha and cookies'],
+    { id: 'jeges', l: ['Jeges italok', 'Kalte Getränke', 'Cold drinks'], img: 'jeges', cap: ['Epres, mangós és klasszikus limonádé', 'Erdbeer-, Mango- und klassische Limonade', 'Strawberry, mango and classic lemonade'],
       g: [
         { t: ['Jegeskávék', 'Eiskaffee', 'Iced coffee'], items: [
           ['Klasszikus jegeskávé fagyival', 'Klassischer Eiskaffee mit Eis', 'Classic iced coffee with ice cream', 2390],
@@ -270,7 +270,7 @@
           ['Levendulaszörp', 'Lavendelsirup', 'Lavender cordial', [990, 1290]]
         ] }
       ] },
-    { id: 'forro', l: ['Tea, forró csoki', 'Tee, heiße Schokolade', 'Tea, hot chocolate'], img: 'cappuccino', cap: ['Cappuccino', 'Cappuccino', 'Cappuccino'],
+    { id: 'forro', l: ['Tea, forró csoki', 'Tee, heiße Schokolade', 'Tea, hot chocolate'], img: 'forro', cap: ['Forró csoki tejszínhabbal és citromos tea', 'Heiße Schokolade mit Sahne und Tee mit Zitrone', 'Hot chocolate with whipped cream and tea with lemon'],
       g: [
         { t: ['Forró italok', 'Heißgetränke', 'Hot drinks'], items: [
           ['Chai latte', 'Chai Latte', 'Chai latte', 1390],
@@ -290,7 +290,7 @@
           ['Mandarin gyömbérrel (rooibos)', 'Mandarine mit Ingwer (Rooibos)', 'Mandarin with ginger (rooibos)', 950]
         ] }
       ] },
-    { id: 'koktel', l: ['Koktélok', 'Cocktails', 'Cocktails'], img: 'italok', cap: ['Italok a pultról', 'Getränke von der Theke', 'Drinks from the bar'],
+    { id: 'koktel', l: ['Koktélok', 'Cocktails', 'Cocktails'], img: 'koktel', cap: ['Aperol Spritz és mojito', 'Aperol Spritz und Mojito', 'Aperol Spritz and mojito'],
       g: [
         { t: ['Koktélok, long drinkek 18+', 'Cocktails, Longdrinks 18+', 'Cocktails, long drinks 18+'], items: [
           ['Hugo', 'Hugo', 'Hugo', 1790], ['Gin tonic', 'Gin Tonic', 'Gin and tonic', 1790], ['Uborkás gin tonic', 'Gin Tonic mit Gurke', 'Cucumber gin and tonic', 1990], ['Rosé gin tonic', 'Rosé Gin Tonic', 'Rosé gin and tonic', 1990],
@@ -304,7 +304,7 @@
           ['Virgin piña colada', 'Virgin Piña Colada', 'Virgin piña colada', 1790], ['Virgin mojito', 'Virgin Mojito', 'Virgin mojito', 1690], ['Virgin epres mojito', 'Virgin Erdbeer-Mojito', 'Virgin strawberry mojito', 1690], ['Virgin eper-barack Spritz', 'Virgin Erdbeer-Pfirsich-Spritz', 'Virgin strawberry peach Spritz', 1690]
         ] }
       ] },
-    { id: 'bor', l: ['Bor, sör, üdítő', 'Wein, Bier, Softdrinks', 'Wine, beer, soft drinks'], img: 'pult2', cap: ['A pult és az itallap a falon', 'Die Theke mit der Karte an der Wand', 'The counter with the menu boards'],
+    { id: 'bor', l: ['Bor, sör, üdítő', 'Wein, Bier, Softdrinks', 'Wine, beer, soft drinks'], img: 'bor', cap: ['Fehérbor, sör és kóla', 'Weißwein, Bier und Cola', 'White wine, beer and cola'],
       g: [
         { t: ['Bor és sör 18+', 'Wein und Bier 18+', 'Wine and beer 18+'], items: [
           ['Olaszrizling, száraz (1 dl)', 'Welschriesling, trocken (1 dl)', 'Olaszrizling, dry (1 dl)', 590],
@@ -323,7 +323,7 @@
         ], note: ['A palackos italokra 50 Ft betétdíj jön.', 'Auf Flaschen kommen 50 Ft Pfand.', 'Bottles carry a 50 Ft deposit.'] }
       ] }
   ];
-  var IMG = { tukortojas: [800, 1400, 2000], granola: [800, 1400, 2000], lepeny: [800, 1400, 2000], szendvics: [800, 1400, 2000], suti: [800, 1400, 2000], matcha: [800, 1400, 2000], cappuccino: [800, 1400, 2000], italok: [800, 1400, 2000], pult2: [800, 1400, 2000], latte: [800, 1400, 2000] };
+  var IMG = { tukortojas: [800, 1400, 2000], granola: [800, 1400, 2000], lepeny: [800, 1400, 2000], salata: [800, 1400, 2000], suti: [800, 1400, 2000], jeges: [800, 1400, 2000], forro: [800, 1400, 2000], koktel: [800, 1400, 2000], bor: [800, 1400, 2000], latte: [800, 1400, 2000] };
 
   /* ------------------------------------------------------------------ nyelv */
   var LI = { hu: 0, de: 1, en: 2 };
@@ -487,7 +487,7 @@
   if (photo) { capEl = document.createElement('figcaption'); photo.appendChild(capEl); }
   function imgSet(key) {
     var s = IMG[key];
-    return { src: 'img/' + key + '-' + s[s.length - 1] + '.webp?v=18', srcset: s.map(function (w) { return 'img/' + key + '-' + w + '.webp?v=18 ' + w + 'w'; }).join(', ') };
+    return { src: 'img/' + key + '-' + s[s.length - 1] + '.webp?v=19', srcset: s.map(function (w) { return 'img/' + key + '-' + w + '.webp?v=19 ' + w + 'w'; }).join(', ') };
   }
   function money(p) { return p ? p.toLocaleString('hu-HU').replace(/ /g, ' ') : ''; }
   function itemLi(id, nm, ds, priceHtml) {
@@ -947,7 +947,7 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src);
     }
-    var im = heroOn, dep = new Image(); dep.decoding = 'async'; dep.src = 'img/hero-depth.webp?v=18';
+    var im = heroOn, dep = new Image(); dep.decoding = 'async'; dep.src = 'img/hero-depth.webp?v=19';
     var lastW = 0, lastH = 0;
     function size() {
       var w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -1132,7 +1132,7 @@
       bc.globalAlpha = 1; tc.clearRect(0, 0, CW, CH);
       return true;
     }
-    var img = new Image(); img.decoding = 'async'; img.src = 'img/hero-fog.webp?v=18';
+    var img = new Image(); img.decoding = 'async'; img.src = 'img/hero-fog.webp?v=19';
     var ok = false, vis = true, run = false, dirty = true, hasMask = false, lastWipe = 0, lastDecay = 0, drops = [], nextDrop = 0, autoT = null;
     var hint = $('#heroHint'), wiped = 0, hintOff = false;
     function compose() {
@@ -1474,6 +1474,12 @@
     });
     // v18 képsávok: egérrel (széles képernyőn) a fotó lassabban halad, mint az oldal, a teteje és az alja a szomszéd szakasz
     // színében visszahúzódik, középen a szélekig ér. Érintőképernyőn nincs görgetéshez kötött mozgás, csak a beállás.
+    // Kávé és tea haza: a csomagok egyszer becsúsznak a polcon (vízszintesen, az árnyékukkal együtt), nem görgetésre kötve
+    var packs = $('.house__packs');
+    if (packs) {
+      gsap.set(packs, { x: 56, opacity: 0 });
+      ScrollTrigger.create({ trigger: '.house__shelf', start: 'top 82%', once: true, onEnter: function () { gsap.to(packs, { x: 0, opacity: 1, duration: 1.6, ease: 'power3.out', clearProps: 'transform,opacity' }); } });
+    }
     $$('.band').forEach(function (band) {
       var img = $('.band__img', band), cov = $$('.band__cov', band);
       if (!(canHover && innerWidth >= 1024)) {
@@ -1633,7 +1639,7 @@
     spin.style.transform = 'translateZ(' + (-T3.R).toFixed(1) + 'px) translateY(' + (-y).toFixed(1) + 'px) rotateY(' + (-th * 180 / Math.PI).toFixed(3) + 'deg)';
     // fény szemből: a henger oldalán a csíkok sötétebbek, a perem előtt elhalványulnak (nem látszik élére fordult kép)
     T3.sl.forEach(function (s) {
-      var dd = Math.abs(s.a - th) * 180 / Math.PI, o = Math.max(0, Math.min(1, (88 - dd) / 24)).toFixed(3), m = Math.min(.7, (1 - Math.cos(Math.min(dd, 90) * Math.PI / 180)) * .95).toFixed(3);
+      var dd = Math.abs(s.a - th) * 180 / Math.PI, o = Math.max(0, Math.min(1, (88 - dd) / 24)).toFixed(3), m = Math.min(.82, (1 - Math.cos(Math.min(dd, 90) * Math.PI / 180)) * 1.25).toFixed(3);
       if (o !== s.o) { s.o = o; s.el.style.opacity = o; }
       if (m !== s.m) { s.m = m; s.el.style.setProperty('--dim', m); }
     });
