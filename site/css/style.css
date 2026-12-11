@@ -304,8 +304,18 @@ html.lenis, html.lenis body { height: auto; }
 html.is-curtain main { position: relative; z-index: 1; box-shadow: 0 40px 80px rgba(0, 0, 0, .5); }
 html.is-curtain .foot { position: sticky; bottom: 0; z-index: 0; }
 
-/* neon kör kurzor (csak egérrel) */
-html.has-cursor, html.has-cursor * { cursor: none !important; }
+/* kurzor: a böngésző saját egérmutatója, csak más formával (képek: forras/kurzor.py), így nincs késése.
+   Sorrend számít: alap, világos rész, fotó, link, világos részen link, párás üveg, szövegmező.
+   A második kép a szoros, fény nélküli pár: a nézet szélén a Chrome azt mutatja. */
+@media (hover: hover) and (pointer: fine) {
+  html, html * { cursor: url(../img/kurzor/pont.png?v=21) 12 12, url(../img/kurzor/pont-k.png?v=21) 4 4, auto !important; cursor: -webkit-image-set(url(../img/kurzor/pont.png?v=21) 1x, url(../img/kurzor/pont@2x.png?v=21) 2x) 12 12, -webkit-image-set(url(../img/kurzor/pont-k.png?v=21) 1x, url(../img/kurzor/pont-k@2x.png?v=21) 2x) 4 4, auto !important; cursor: image-set(url(../img/kurzor/pont.png?v=21) 1x, url(../img/kurzor/pont@2x.png?v=21) 2x) 12 12, image-set(url(../img/kurzor/pont-k.png?v=21) 1x, url(../img/kurzor/pont-k@2x.png?v=21) 2x) 4 4, auto !important; }
+  [data-cur="light"], [data-cur="light"] * { cursor: url(../img/kurzor/pont-tinta.png?v=21) 4 4, auto !important; cursor: -webkit-image-set(url(../img/kurzor/pont-tinta.png?v=21) 1x, url(../img/kurzor/pont-tinta@2x.png?v=21) 2x) 4 4, auto !important; cursor: image-set(url(../img/kurzor/pont-tinta.png?v=21) 1x, url(../img/kurzor/pont-tinta@2x.png?v=21) 2x) 4 4, auto !important; }
+  html :is(.tour__ph, .tour__sl, .ph, .intro__ph, .menu__photo, .coffee__photo), html :is(.tour__ph, .tour__sl, .ph, .intro__ph, .menu__photo, .coffee__photo) * { cursor: url(../img/kurzor/foto.png?v=21) 16 16, url(../img/kurzor/foto-k.png?v=21) 7 7, auto !important; cursor: -webkit-image-set(url(../img/kurzor/foto.png?v=21) 1x, url(../img/kurzor/foto@2x.png?v=21) 2x) 16 16, -webkit-image-set(url(../img/kurzor/foto-k.png?v=21) 1x, url(../img/kurzor/foto-k@2x.png?v=21) 2x) 7 7, auto !important; cursor: image-set(url(../img/kurzor/foto.png?v=21) 1x, url(../img/kurzor/foto@2x.png?v=21) 2x) 16 16, image-set(url(../img/kurzor/foto-k.png?v=21) 1x, url(../img/kurzor/foto-k@2x.png?v=21) 2x) 7 7, auto !important; }
+  html :is(a, button, [role="tab"], [role="radio"], label, .foot__sign), html :is(a, button, [role="tab"], [role="radio"], label, .foot__sign) * { cursor: url(../img/kurzor/link.png?v=21) 3 3, auto !important; cursor: -webkit-image-set(url(../img/kurzor/link.png?v=21) 1x, url(../img/kurzor/link@2x.png?v=21) 2x) 3 3, auto !important; cursor: image-set(url(../img/kurzor/link.png?v=21) 1x, url(../img/kurzor/link@2x.png?v=21) 2x) 3 3, auto !important; }
+  html [data-cur="light"] :is(a, button, [role="tab"], [role="radio"], label, .foot__sign), html [data-cur="light"] :is(a, button, [role="tab"], [role="radio"], label, .foot__sign) * { cursor: url(../img/kurzor/link-tinta.png?v=21) 3 3, auto !important; cursor: -webkit-image-set(url(../img/kurzor/link-tinta.png?v=21) 1x, url(../img/kurzor/link-tinta@2x.png?v=21) 2x) 3 3, auto !important; cursor: image-set(url(../img/kurzor/link-tinta.png?v=21) 1x, url(../img/kurzor/link-tinta@2x.png?v=21) 2x) 3 3, auto !important; }
+  html .hero.is-glass, html .hero.is-glass * { cursor: url(../img/kurzor/uveg.png?v=21) 32 32, url(../img/kurzor/uveg-k.png?v=21) 16 16, auto !important; cursor: -webkit-image-set(url(../img/kurzor/uveg.png?v=21) 1x, url(../img/kurzor/uveg@2x.png?v=21) 2x) 32 32, -webkit-image-set(url(../img/kurzor/uveg-k.png?v=21) 1x, url(../img/kurzor/uveg-k@2x.png?v=21) 2x) 16 16, auto !important; cursor: image-set(url(../img/kurzor/uveg.png?v=21) 1x, url(../img/kurzor/uveg@2x.png?v=21) 2x) 32 32, image-set(url(../img/kurzor/uveg-k.png?v=21) 1x, url(../img/kurzor/uveg-k@2x.png?v=21) 2x) 16 16, auto !important; }
+  html :is(input:not([type="radio"]):not([type="checkbox"]):not([type="date"]), textarea) { cursor: text !important; }
+}
 
 /* jobb szél: soproni idő és nyitva/zárva; bal szél: szakaszok */
 
@@ -445,14 +455,6 @@ html[lang="hu"] .rev__note { display: none; }
 }
 
 /* ================================================================ v8: neonos kurzor és linkek (a Café Flow saját nyelve) */
-/* kurzor: kis izzó pont; link fölött összehúzódik (a link saját csöve gyullad ki); fotón kicsit nagyobb, áttetsző */
-.cursor { position: fixed; left: 0; top: 0; z-index: 95; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .4s; will-change: transform; }
-.cursor::before { content: ''; position: absolute; left: 0; top: 0; width: 7px; height: 7px; border-radius: 4px; transform: translate(-50%, -50%); background: #f6f3ec; box-shadow: 0 0 6px rgba(91, 140, 255, .55); transition: width .45s var(--ease), height .45s var(--ease), background-color .35s, box-shadow .35s, opacity .35s; }
-.cursor.is-on { opacity: 1; }
-.cursor.is-link::before { width: 4px; height: 4px; opacity: .55; box-shadow: none; }
-.cursor.is-photo::before { width: 12px; height: 12px; border-radius: 6px; opacity: .75; }
-.cursor.is-light::before { background: var(--ink); box-shadow: none; }
-.cursor.is-light.is-photo::before { background: #f6f3ec; }
 
 /* link: felirat és utána egy kis neoncső nyílheggyel; egérre a cső megnyúlik és felvillanva kigyullad */
 .fl { --tc: rgba(243, 240, 234, .42); --on: #f3f7ff; --glow: drop-shadow(0 0 3px rgba(91, 140, 255, .95)) drop-shadow(0 0 9px rgba(91, 140, 255, .5)); display: inline-flex; align-items: center; gap: 18px; padding: 10px 0; text-decoration: none; color: inherit; background: none; border: 0; font: inherit; cursor: pointer; }
@@ -520,7 +522,6 @@ h3 { font-size: clamp(1.35rem, 1.9vw, 1.65rem); }
 .hero__hint.is-on { opacity: 1; }
 .hero__hint.is-gone { opacity: 0; transition-duration: .8s; }
 .hero__hint::before { content: ''; display: block; width: 26px; height: 1px; margin: 0 0 12px auto; background: rgba(140, 170, 255, .7); box-shadow: 0 0 6px rgba(91, 140, 255, .8); }
-.cursor.is-glass::before { width: 30px; height: 30px; border-radius: 15px; opacity: .9; background: rgba(240, 244, 255, .1); box-shadow: inset 0 0 0 1px rgba(240, 244, 255, .55), 0 0 14px rgba(91, 140, 255, .35); }
 @media (max-width: 767px) {
   .hero__hint { top: calc(66% - 44px); bottom: auto; max-width: 13rem; font-size: 10px; }
 }
@@ -808,3 +809,165 @@ button.fl { background: none; border: 0; border-radius: 0; cursor: pointer; font
   .mlist--c2 li, .mlist--c3 li { font-size: 14px; }
   .mhead--3 { font-size: 11px; }
 }
+/* ================================================================ v18: nagyobb képek és teljes szélességű képsávok (kopi: a díjnyertes oldalakon a képeken van a hangsúly) */
+:root { --edge: max(var(--gut), calc(50vw - 660px)); }
+.intro, .coffee, .menu, .house, .tour { overflow-x: clip; }
+/* képsáv: egy képernyőnyi fotó, rajta kevés szöveg. Egérrel görgetve a kép lassabban halad (parallax),
+   a teteje és az alja a szomszédos szakasz színében visszahúzódik, középen kifut a szélekig */
+.band { position: relative; height: 100vh; height: 100svh; min-height: 560px; max-height: 1200px; overflow: hidden; background: #0c0a08; color: var(--cream); --bt: var(--navy); --bb: var(--navy); }
+.band__ph { position: absolute; inset: 0; z-index: 26; overflow: hidden; }
+.band__img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.band.is-par .band__img { top: -8%; height: 116%; }
+.band__cov { position: absolute; left: 0; right: 0; z-index: 27; height: 13%; transform: scaleY(0); pointer-events: none; }
+.band__cov--t { top: -1px; background: var(--bt); transform-origin: 50% 0; }
+.band__cov--b { bottom: -1px; background: var(--bb); transform-origin: 50% 100%; }
+.band__txt { position: absolute; z-index: 28; left: var(--edge); }
+.band__txt h2 { margin: 0 0 .5em; color: var(--cream); }
+.band__txt p { color: rgba(236, 229, 214, .86); }
+.band__txt .fl { margin-top: 18px; }
+/* étlap: fekete stúdióháttér, a szöveg a fotó üres felső részén */
+.band--menu .band__img { object-position: 50% 100%; }
+.band--menu .band__txt { top: clamp(108px, 17vh, 190px); width: min(31rem, 40vw); }
+.band--menu .band__txt p { max-width: 36ch; }
+/* rendezvény: a csigalépcső; a szöveg bal oldalt, alatta halk sötétítés */
+.band--up { --bt: var(--cream); --bb: var(--night); background: var(--night); }
+.band--up .band__ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9, 13, 26, .8) 0%, rgba(9, 13, 26, .62) 26%, rgba(9, 13, 26, .2) 48%, rgba(9, 13, 26, 0) 62%), linear-gradient(0deg, rgba(9, 13, 26, .35), rgba(9, 13, 26, 0) 30%); }
+.band--up .band__img { object-position: 46% 50%; }
+.band--up .band__txt { top: 50%; transform: translateY(-50%); width: min(30rem, 36vw); }
+@media (max-width: 767px) {
+  .band { min-height: 520px; }
+  .band--menu .band__txt { top: 96px; right: var(--gut); width: auto; }
+  .band--menu .band__img { object-position: 50% 100%; }
+  .band--up .band__ph::after { background: linear-gradient(0deg, rgba(9, 13, 26, .9) 0%, rgba(9, 13, 26, .7) 30%, rgba(9, 13, 26, 0) 60%); }
+  .band--up .band__img { object-position: 50% 50%; }
+  .band--up .band__txt { top: auto; bottom: 44px; right: var(--gut); transform: none; width: auto; }
+}
+/* étlap szakasz: a világos rész a képsáv után */
+.menu { background: var(--cream); }
+.menu__inner { color: var(--paper-text); }
+/* rendezvény szakasz: a képsáv alatt a két terem nagyban */
+.up { padding: 0; }
+.up__body { position: relative; padding: clamp(90px, 10vw, 150px) var(--gut) clamp(130px, 14vw, 200px); }
+.up__text p { max-width: 30rem; }
+@media (min-width: 1024px) {
+  .intro__ph { grid-column: 6 / 13; margin-right: calc(-1 * var(--edge)); aspect-ratio: 11 / 10; }
+  .coffee__photo { grid-column: 8 / 13; margin-right: calc(-1 * var(--edge)); }
+  .coffee__photo img { aspect-ratio: 3 / 4; object-position: 50% 62%; }
+  .mboard { grid-column: 1 / 7; }
+  .menu__inner .menu__photo { grid-column: 7 / 13; margin-right: calc(-1 * var(--edge)); aspect-ratio: 5 / 4; }
+  .house__s { grid-column: 1 / 6; }
+  .house__packs { grid-column: 6 / 13; margin-right: calc(-1 * var(--edge)); }
+  .house__packs img { aspect-ratio: 4 / 3; object-position: 45% 70%; }
+  .up__grid { align-items: start; }
+  .up__b { grid-column: 1 / 9; grid-row: 1 / 3; margin: 0 0 0 calc(-1 * var(--edge)); }
+  .up__b img { aspect-ratio: 3 / 2; }
+  .up__b figcaption { padding-left: var(--edge); }
+  .up__text { grid-column: 9 / 13; grid-row: 1; padding-top: 4px; }
+  .up__a { grid-column: 9 / 13; grid-row: 2 / 4; margin: clamp(36px, 4vw, 60px) calc(-1 * var(--edge)) 0 0; display: block; align-self: start; }
+  .up__a img { flex: none; height: auto; aspect-ratio: 1; }
+}
+@media (max-width: 1023px) {
+  .up__b { grid-column: 1 / 13; grid-row: 1; margin: 0 calc(-1 * var(--gut)); }
+  .up__b img { aspect-ratio: 3 / 2; }
+  .up__text { grid-column: 1 / 13; grid-row: 2; margin-top: 34px; }
+  .up__a { grid-column: 1 / 13; grid-row: 3; margin: 46px calc(-1 * var(--gut)) 0; display: block; align-self: start; }
+  .up__a img { flex: none; height: auto; aspect-ratio: 1; }
+  .up__a figcaption, .up__b figcaption { padding: 0 var(--gut); font-size: 14px; }
+  /* körbenézés listaként: a fekvő képek a képernyő széléig */
+  html:not(.tour-3d) .tour__item--w { width: calc(100% + 2 * var(--gut)); margin: 0 calc(-1 * var(--gut)); }
+  html:not(.tour-3d) .tour__item--w figcaption { padding: 0 var(--gut); }
+  html:not(.tour-3d) .tour__item--t { width: 78%; }
+}
+@media (max-width: 767px) {
+  .intro__ph { margin: 0 calc(-1 * var(--gut)); }
+  .coffee__photo { margin: 26px calc(-1 * var(--gut)) 10px; }
+  .coffee__photo img { aspect-ratio: 4 / 5; object-position: 50% 62%; }
+  .house__packs { margin: 0 calc(-1 * var(--gut)); }
+  .house__packs img { aspect-ratio: 4 / 3; }
+}
+/* v18 aloldalak: nagyobb képek, a szélig kifutva */
+.ep, .ev, .ev-top { overflow-x: clip; }
+@media (min-width: 1024px) {
+  .ep__photo { margin-right: calc(-1 * max(var(--gut), calc(50vw - 660px + var(--gut)))); }
+  .ev-top__ph { margin-right: calc(-1 * var(--edge)); }
+  .ev__a, .ev__c { margin-left: calc(-1 * var(--edge)); }
+  .ev__a figcaption, .ev__c figcaption { padding-left: var(--edge); }
+}
+@media (max-width: 767px) {
+  .ec__ph { margin: 0 calc(-1 * var(--gut)) 22px; }
+  .ev-top__ph, .ev__a, .ev__b, .ev__c, .ev__d { margin-left: calc(-1 * var(--gut)); margin-right: calc(-1 * var(--gut)); }
+  .ev__a figcaption, .ev__b figcaption, .ev__c figcaption, .ev__d figcaption { padding: 0 var(--gut); }
+}
+/* ================================================================ v19: kisebb betűk (kopi 2026-12-10: címek, szövegek, feliratok kb. 12–15%-kal kisebbek; a menüpontok maradnak) */
+body { font-size: 15.5px; }
+.small { font-size: 14px; }
+h2, .up__text h2, .house h2 { font-size: clamp(1.8rem, 2.8vw, 2.7rem); }
+.intro__text h2 { font-size: clamp(1.95rem, 3.3vw, 3rem); }
+h3 { font-size: clamp(1.2rem, 1.6vw, 1.42rem); }
+.coffee__flav h3 { font-size: clamp(1.45rem, 2.2vw, 1.95rem); }
+.fl__t { font-size: clamp(1.15rem, 1.4vw, 1.32rem); }
+.ph figcaption, .menu__photo figcaption, .rq figcaption { font-size: 13px; }
+.tour__item figcaption { font-size: 13.5px; }
+.tour__head p { font-size: 16px; }
+html.tour-3d .tour__now { font-size: 1.25rem; }
+.intro__rating strong { font-size: 2.1rem; }
+.rev__score strong { font-size: 1.65rem; }
+.rq__q { font-size: clamp(1.35rem, 2.3vw, 2rem); }
+.rev__ask p { font-size: 1.2rem; }
+.mboard__list a { font-size: clamp(1.2rem, 1.7vw, 1.55rem); }
+.tabs button, .roast button { font-size: clamp(1.05rem, 1.3vw, 1.25rem); }
+.roast__note, .flav li, .beans li { font-size: 15px; }
+.mlist .ds { font-size: 13px; }
+.htable { font-size: 17px; }
+.msearch input { font-size: 1.15rem; }
+.ep-top h1, .ev-top h1 { font-size: clamp(2.3rem, 4.6vw, 3.8rem); }
+.ec__h { font-size: clamp(1.8rem, 2.7vw, 2.5rem); }
+.ep__idx a { font-size: 1.17rem; }
+.ev__n { font-size: clamp(4.2rem, 8.8vw, 7.6rem); }
+.ev__nl { font-size: 15px; }
+@media (max-width: 767px) {
+  body { font-size: 15.5px; }
+  h2, .up__text h2, .house h2 { font-size: clamp(1.7rem, 7.4vw, 2.1rem); }
+  .intro__text h2 { font-size: clamp(1.8rem, 7.8vw, 2.2rem); }
+  .fl__t { font-size: 1.15rem; }
+  .tabs button { font-size: 1.08rem; }
+  .flav li { font-size: 14px; }
+  .msearch input { font-size: 1.05rem; }
+}
+/* v19 étlap-sáv: a minta és a kék sáv kikerült; alul a világos étlap-rész húzódik bele a képbe, visszafogottabban */
+.band--menu { --bb: var(--cream); }
+.band--menu .band__cov { height: 7%; }
+/* v19 rendezvény: kisebb üres sáv a képek alatt; a bal oldali banántő mindhárom levele a képernyőn belül */
+@media (min-width: 1024px) {
+  .up__a { grid-row: 2; }
+  .up__body { padding-bottom: clamp(212px, 17.4vw, 240px); }
+  .plant { --k: .74; }
+  .plant--l { left: 52px; bottom: 10px; }
+  .plant--r { bottom: 26px; }
+}
+
+/* v19: a csigalépcső beleolvad az éjszakába: a stage teteje, alja és jobb széle sötétbe fut, így a képek a sötétből jönnek elő és oda tűnnek el,
+   nem a képernyő széle vágja el őket. Két rögzített, saját rétegű színátmenet-sáv fent és lent (mask-image helyett: az képkockánként 30 ms volt). */
+html.tour-3d .tour__stage::before, html.tour-3d .tour__stage::after { content: ''; position: absolute; left: 0; right: 0; height: 24%; z-index: 1; pointer-events: none; transform: translateZ(0); }
+html.tour-3d .tour__stage::before { top: 0; background: linear-gradient(to bottom, var(--night) 8%, rgba(14, 20, 36, 0)); }
+html.tour-3d .tour__stage::after { bottom: 0; background: linear-gradient(to top, var(--night) 8%, rgba(14, 20, 36, 0)); }
+
+/* v19: Kávé és tea haza: a kivágott csomagok egy polcon állnak. A polc széle egy 1 px-es sárgaréz vonal a képernyő teljes szélességében,
+   a szöveg ugyanarra a polcra áll. A kép alja (árnyék) a vonal alá lóg, ezért a negatív alsó margó (a kép szélességének %-a). */
+.house__grid { align-items: end; }
+.house__s { grid-column: 1 / 5; grid-row: 1; padding-bottom: 34px; }
+.house__shelf { grid-column: 5 / 13; grid-row: 1; position: relative; margin: 0 calc(-1 * var(--edge)) 0 0; }
+.house__shelf .house__packs { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: fill; margin: 0 0 -2.7%; position: relative; z-index: 1; }
+.house__shelf::after { content: ''; position: absolute; left: -100vw; right: 0; bottom: 0; height: 1px; background: rgba(176, 138, 70, .5); }
+@media (min-width: 1024px) and (max-width: 1279px) { .house__s { grid-column: 1 / 6; } .house__shelf { grid-column: 6 / 13; } }
+@media (max-width: 1023px) {
+  .house__shelf { grid-column: 1 / 13; grid-row: 1; margin: 0 calc(-.5 * var(--gut)); }
+  .house__s { grid-column: 1 / 13; grid-row: 2; margin-top: 0; padding-bottom: 0; }
+  .house__grid { row-gap: clamp(48px, 9vw, 80px); }
+}
+/* a polc vonala választja el a véleményektől: a régi elválasztó vonal nem kell, kevesebb üres hely */
+.house { padding-bottom: clamp(56px, 6vw, 84px); }
+.rev__in { border-top: 0; }
+/* v19: a bal növény három levele legyezőként szétnyílik, egyik sem bújik a kép mögé; a hátsó levél világosabb, hogy látszódjon */
+@media (min-width: 1024px) { .plant--l { --k: .68; } }
+.plant--l .bl--back img { filter: brightness(.82) saturate(.95) drop-shadow(0 14px 18px rgba(4, 7, 16, .5)); }
