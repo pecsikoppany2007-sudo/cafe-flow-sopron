@@ -487,7 +487,7 @@
   if (photo) { capEl = document.createElement('figcaption'); photo.appendChild(capEl); }
   function imgSet(key) {
     var s = IMG[key];
-    return { src: 'img/' + key + '-' + s[s.length - 1] + '.webp?v=20', srcset: s.map(function (w) { return 'img/' + key + '-' + w + '.webp?v=20 ' + w + 'w'; }).join(', ') };
+    return { src: 'img/' + key + '-' + s[s.length - 1] + '.webp?v=21', srcset: s.map(function (w) { return 'img/' + key + '-' + w + '.webp?v=21 ' + w + 'w'; }).join(', ') };
   }
   function money(p) { return p ? p.toLocaleString('hu-HU').replace(/ /g, ' ') : ''; }
   function itemLi(id, nm, ds, priceHtml) {
@@ -947,7 +947,7 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src);
     }
-    var im = heroOn, dep = new Image(); dep.decoding = 'async'; dep.src = 'img/hero-depth.webp?v=20';
+    var im = heroOn, dep = new Image(); dep.decoding = 'async'; dep.src = 'img/hero-depth.webp?v=21';
     var lastW = 0, lastH = 0;
     function size() {
       var w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -1132,7 +1132,7 @@
       bc.globalAlpha = 1; tc.clearRect(0, 0, CW, CH);
       return true;
     }
-    var img = new Image(); img.decoding = 'async'; img.src = 'img/hero-fog.webp?v=20';
+    var img = new Image(); img.decoding = 'async'; img.src = 'img/hero-fog.webp?v=21';
     var ok = false, vis = true, run = false, dirty = true, hasMask = false, lastWipe = 0, lastDecay = 0, drops = [], nextDrop = 0, autoT = null;
     var hint = $('#heroHint'), wiped = 0, hintOff = false;
     function compose() {
@@ -1243,13 +1243,15 @@
     setInterval(function () { if (ok && buildBase()) { dirty = true; compose(); dirty = false; } }, 60000);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) start(); else stop(); }).observe(heroEl);
     if (canHover) {
+      var glassOn = false;
       heroEl.addEventListener('pointermove', function (e) {
         if (e.pointerType !== 'mouse' || !introDone) return;
         wipeAt(e.clientX, e.clientY, 26);
         var c = toC(e.clientX, e.clientY);
-        if (window.__cursor) window.__cursor.classList.toggle('is-glass', !!c && inPane(c[0], c[1], 4) > -1 && !e.target.closest('a, button'));
+        var g = !!c && inPane(c[0], c[1], 4) > -1 && !e.target.closest('a, button');
+        if (g !== glassOn) { glassOn = g; heroEl.classList.toggle('is-glass', g); }
       }, { passive: true });
-      heroEl.addEventListener('pointerleave', function () { last = null; if (window.__cursor) window.__cursor.classList.remove('is-glass'); });
+      heroEl.addEventListener('pointerleave', function () { last = null; glassOn = false; heroEl.classList.remove('is-glass'); });
     } else {
       heroEl.addEventListener('touchstart', function (e) { last = null; if (introDone) wipeAt(e.touches[0].clientX, e.touches[0].clientY, 30); }, { passive: true });
       heroEl.addEventListener('touchmove', function (e) { if (introDone) wipeAt(e.touches[0].clientX, e.touches[0].clientY, 30); }, { passive: true });
@@ -1756,39 +1758,28 @@
     });
   })();
 
-  /* ------------------------------------------------------------------ kurzor: kis pont, linkek fölött vékony kör, fotón nagyobb pont (csak egérrel) */
+  /* ------------------------------------------------------------------ kurzor: a böngésző saját mutatója (CSS, forras/kurzor.py), így késés nélkül mozog.
+     Csak a halvány kék lámpafény jön JS-ből: képkockánként egyszer, közvetlenül az egér helyére áll, lerp nélkül. */
   if (canHover) {
-    var cur = document.createElement('div');
-    cur.className = 'cursor'; cur.setAttribute('aria-hidden', 'true'); window.__cursor = cur;
-    document.body.appendChild(cur);
-    // kis lámpa: halvány kék fény követi az egeret a sötét részeken, kicsit lomhábban, mint a kurzor
     var lamp = document.createElement('div'); lamp.className = 'lamp'; lamp.setAttribute('aria-hidden', 'true'); document.body.appendChild(lamp);
-    var gx = -400, gy = -400;
-    var tx = -100, ty = -100, cx = -100, cy = -100, craf = 0, seen = false;
-    var k = reduced ? 1 : 0.2;
-    var cloop = function () {
-      cx += (tx - cx) * k; cy += (ty - cy) * k;
-      cur.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
-      gx += (tx - gx) * (reduced ? 1 : .085); gy += (ty - gy) * (reduced ? 1 : .085);
-      lamp.style.transform = 'translate3d(' + gx.toFixed(1) + 'px,' + gy.toFixed(1) + 'px,0)';
-      craf = (Math.abs(tx - cx) + Math.abs(ty - cy) + Math.abs(tx - gx) + Math.abs(ty - gy) > 0.15) ? requestAnimationFrame(cloop) : 0;
-    };
-    var kick = function () { if (!craf) craf = requestAnimationFrame(cloop); };
+    var lx = 0, ly = 0, lraf = 0, seen = false;
+    var lpaint = function () { lraf = 0; lamp.style.transform = 'translate3d(' + lx + 'px,' + ly + 'px,0)'; };
     document.addEventListener('mousemove', function (e) {
-      tx = e.clientX; ty = e.clientY;
-      if (!seen) { seen = true; cx = tx; cy = ty; gx = tx; gy = ty; html.classList.add('has-cursor'); cur.classList.add('is-on'); lamp.classList.add('is-on'); }
-      kick();
+      lx = e.clientX; ly = e.clientY;
+      if (!seen) { seen = true; lamp.classList.add('is-on'); }
+      if (!lraf) lraf = requestAnimationFrame(lpaint);
     }, { passive: true });
     document.addEventListener('mouseover', function (e) {
       var el = e.target; if (!el.closest) return;
-      var link = !!el.closest('a, button, [role="tab"], [role="radio"], label');
-      var photo = !link && !!el.closest('.tour__ph, .tour__sl, .ph, .intro__ph, .menu__photo, .coffee__photo');
-      var light = !!el.closest('[data-cur="light"]');
-      cur.classList.toggle('is-link', link); cur.classList.toggle('is-photo', photo);
-      cur.classList.toggle('is-light', light); lamp.classList.toggle('is-light', light);
+      lamp.classList.toggle('is-light', !!el.closest('[data-cur="light"]'));
     });
-    document.documentElement.addEventListener('mouseleave', function () { cur.classList.remove('is-on'); lamp.classList.remove('is-on'); });
-    document.documentElement.addEventListener('mouseenter', function () { if (seen) { cur.classList.add('is-on'); lamp.classList.add('is-on'); } });
+    document.documentElement.addEventListener('mouseleave', function () { lamp.classList.remove('is-on'); });
+    document.documentElement.addEventListener('mouseenter', function () { if (seen) lamp.classList.add('is-on'); });
+    // a többi kurzorkép előre betöltve, hogy az első link fölött se villanjon be a sima nyíl
+    (window.requestIdleCallback || setTimeout)(function () {
+      var d = (window.devicePixelRatio || 1) > 1 ? '@2x' : '';
+      ['pont-k', 'pont-tinta', 'link', 'link-tinta', 'foto', 'foto-k', 'uveg', 'uveg-k'].forEach(function (n) { new Image().src = '/img/kurzor/' + n + d + '.png?v=21'; });
+    });
   }
 
   /* ------------------------------------------------------------------ étlap oldal: görgetéskor a tartalomjegyzék és a fotó követi a részt; érkező hivatkozásnál a sorra ugrik */

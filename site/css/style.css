@@ -304,8 +304,18 @@ html.lenis, html.lenis body { height: auto; }
 html.is-curtain main { position: relative; z-index: 1; box-shadow: 0 40px 80px rgba(0, 0, 0, .5); }
 html.is-curtain .foot { position: sticky; bottom: 0; z-index: 0; }
 
-/* neon kör kurzor (csak egérrel) */
-html.has-cursor, html.has-cursor * { cursor: none !important; }
+/* kurzor: a böngésző saját egérmutatója, csak más formával (képek: forras/kurzor.py), így nincs késése.
+   Sorrend számít: alap, világos rész, fotó, link, világos részen link, párás üveg, szövegmező.
+   A második kép a szoros, fény nélküli pár: a nézet szélén a Chrome azt mutatja. */
+@media (hover: hover) and (pointer: fine) {
+  html, html * { cursor: url(../img/kurzor/pont.png?v=21) 12 12, url(../img/kurzor/pont-k.png?v=21) 4 4, auto !important; cursor: -webkit-image-set(url(../img/kurzor/pont.png?v=21) 1x, url(../img/kurzor/pont@2x.png?v=21) 2x) 12 12, -webkit-image-set(url(../img/kurzor/pont-k.png?v=21) 1x, url(../img/kurzor/pont-k@2x.png?v=21) 2x) 4 4, auto !important; cursor: image-set(url(../img/kurzor/pont.png?v=21) 1x, url(../img/kurzor/pont@2x.png?v=21) 2x) 12 12, image-set(url(../img/kurzor/pont-k.png?v=21) 1x, url(../img/kurzor/pont-k@2x.png?v=21) 2x) 4 4, auto !important; }
+  [data-cur="light"], [data-cur="light"] * { cursor: url(../img/kurzor/pont-tinta.png?v=21) 4 4, auto !important; cursor: -webkit-image-set(url(../img/kurzor/pont-tinta.png?v=21) 1x, url(../img/kurzor/pont-tinta@2x.png?v=21) 2x) 4 4, auto !important; cursor: image-set(url(../img/kurzor/pont-tinta.png?v=21) 1x, url(../img/kurzor/pont-tinta@2x.png?v=21) 2x) 4 4, auto !important; }
+  html :is(.tour__ph, .tour__sl, .ph, .intro__ph, .menu__photo, .coffee__photo), html :is(.tour__ph, .tour__sl, .ph, .intro__ph, .menu__photo, .coffee__photo) * { cursor: url(../img/kurzor/foto.png?v=21) 16 16, url(../img/kurzor/foto-k.png?v=21) 7 7, auto !important; cursor: -webkit-image-set(url(../img/kurzor/foto.png?v=21) 1x, url(../img/kurzor/foto@2x.png?v=21) 2x) 16 16, -webkit-image-set(url(../img/kurzor/foto-k.png?v=21) 1x, url(../img/kurzor/foto-k@2x.png?v=21) 2x) 7 7, auto !important; cursor: image-set(url(../img/kurzor/foto.png?v=21) 1x, url(../img/kurzor/foto@2x.png?v=21) 2x) 16 16, image-set(url(../img/kurzor/foto-k.png?v=21) 1x, url(../img/kurzor/foto-k@2x.png?v=21) 2x) 7 7, auto !important; }
+  html :is(a, button, [role="tab"], [role="radio"], label, .foot__sign), html :is(a, button, [role="tab"], [role="radio"], label, .foot__sign) * { cursor: url(../img/kurzor/link.png?v=21) 3 3, auto !important; cursor: -webkit-image-set(url(../img/kurzor/link.png?v=21) 1x, url(../img/kurzor/link@2x.png?v=21) 2x) 3 3, auto !important; cursor: image-set(url(../img/kurzor/link.png?v=21) 1x, url(../img/kurzor/link@2x.png?v=21) 2x) 3 3, auto !important; }
+  html [data-cur="light"] :is(a, button, [role="tab"], [role="radio"], label, .foot__sign), html [data-cur="light"] :is(a, button, [role="tab"], [role="radio"], label, .foot__sign) * { cursor: url(../img/kurzor/link-tinta.png?v=21) 3 3, auto !important; cursor: -webkit-image-set(url(../img/kurzor/link-tinta.png?v=21) 1x, url(../img/kurzor/link-tinta@2x.png?v=21) 2x) 3 3, auto !important; cursor: image-set(url(../img/kurzor/link-tinta.png?v=21) 1x, url(../img/kurzor/link-tinta@2x.png?v=21) 2x) 3 3, auto !important; }
+  html .hero.is-glass, html .hero.is-glass * { cursor: url(../img/kurzor/uveg.png?v=21) 32 32, url(../img/kurzor/uveg-k.png?v=21) 16 16, auto !important; cursor: -webkit-image-set(url(../img/kurzor/uveg.png?v=21) 1x, url(../img/kurzor/uveg@2x.png?v=21) 2x) 32 32, -webkit-image-set(url(../img/kurzor/uveg-k.png?v=21) 1x, url(../img/kurzor/uveg-k@2x.png?v=21) 2x) 16 16, auto !important; cursor: image-set(url(../img/kurzor/uveg.png?v=21) 1x, url(../img/kurzor/uveg@2x.png?v=21) 2x) 32 32, image-set(url(../img/kurzor/uveg-k.png?v=21) 1x, url(../img/kurzor/uveg-k@2x.png?v=21) 2x) 16 16, auto !important; }
+  html :is(input:not([type="radio"]):not([type="checkbox"]):not([type="date"]), textarea) { cursor: text !important; }
+}
 
 /* jobb szél: soproni idő és nyitva/zárva; bal szél: szakaszok */
 
@@ -445,14 +455,6 @@ html[lang="hu"] .rev__note { display: none; }
 }
 
 /* ================================================================ v8: neonos kurzor és linkek (a Café Flow saját nyelve) */
-/* kurzor: kis izzó pont; link fölött összehúzódik (a link saját csöve gyullad ki); fotón kicsit nagyobb, áttetsző */
-.cursor { position: fixed; left: 0; top: 0; z-index: 95; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .4s; will-change: transform; }
-.cursor::before { content: ''; position: absolute; left: 0; top: 0; width: 7px; height: 7px; border-radius: 4px; transform: translate(-50%, -50%); background: #f6f3ec; box-shadow: 0 0 6px rgba(91, 140, 255, .55); transition: width .45s var(--ease), height .45s var(--ease), background-color .35s, box-shadow .35s, opacity .35s; }
-.cursor.is-on { opacity: 1; }
-.cursor.is-link::before { width: 4px; height: 4px; opacity: .55; box-shadow: none; }
-.cursor.is-photo::before { width: 12px; height: 12px; border-radius: 6px; opacity: .75; }
-.cursor.is-light::before { background: var(--ink); box-shadow: none; }
-.cursor.is-light.is-photo::before { background: #f6f3ec; }
 
 /* link: felirat és utána egy kis neoncső nyílheggyel; egérre a cső megnyúlik és felvillanva kigyullad */
 .fl { --tc: rgba(243, 240, 234, .42); --on: #f3f7ff; --glow: drop-shadow(0 0 3px rgba(91, 140, 255, .95)) drop-shadow(0 0 9px rgba(91, 140, 255, .5)); display: inline-flex; align-items: center; gap: 18px; padding: 10px 0; text-decoration: none; color: inherit; background: none; border: 0; font: inherit; cursor: pointer; }
@@ -520,7 +522,6 @@ h3 { font-size: clamp(1.35rem, 1.9vw, 1.65rem); }
 .hero__hint.is-on { opacity: 1; }
 .hero__hint.is-gone { opacity: 0; transition-duration: .8s; }
 .hero__hint::before { content: ''; display: block; width: 26px; height: 1px; margin: 0 0 12px auto; background: rgba(140, 170, 255, .7); box-shadow: 0 0 6px rgba(91, 140, 255, .8); }
-.cursor.is-glass::before { width: 30px; height: 30px; border-radius: 15px; opacity: .9; background: rgba(240, 244, 255, .1); box-shadow: inset 0 0 0 1px rgba(240, 244, 255, .55), 0 0 14px rgba(91, 140, 255, .35); }
 @media (max-width: 767px) {
   .hero__hint { top: calc(66% - 44px); bottom: auto; max-width: 13rem; font-size: 10px; }
 }
